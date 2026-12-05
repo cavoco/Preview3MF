@@ -18,6 +18,7 @@
 		A100000004 /* ThreeMFParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000010 /* ThreeMFParser.swift */; };
 		A100000091 /* SlicerProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000099 /* SlicerProject.swift */; };
 		A100000094 /* GCodeParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A0 /* GCodeParser.swift */; };
+		A1000000A3 /* BinaryGCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A3 /* BinaryGCode.swift */; };
 		A100000097 /* ToolpathGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A1 /* ToolpathGeometry.swift */; };
 		A1000000A0 /* SharedPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A2 /* SharedPreferences.swift */; };
 		A100000005 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000011 /* SceneBuilder.swift */; };
@@ -25,6 +26,7 @@
 		A100000007 /* ThreeMFParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000010 /* ThreeMFParser.swift */; };
 		A100000092 /* SlicerProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000099 /* SlicerProject.swift */; };
 		A100000095 /* GCodeParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A0 /* GCodeParser.swift */; };
+		A1000000A4 /* BinaryGCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A3 /* BinaryGCode.swift */; };
 		A100000098 /* ToolpathGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A1 /* ToolpathGeometry.swift */; };
 		A1000000A1 /* SharedPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A2 /* SharedPreferences.swift */; };
 		A100000008 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000011 /* SceneBuilder.swift */; };
@@ -41,6 +43,7 @@
 		A100000031 /* ThreeMFParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000010 /* ThreeMFParser.swift */; };
 		A100000093 /* SlicerProject.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000099 /* SlicerProject.swift */; };
 		A100000096 /* GCodeParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A0 /* GCodeParser.swift */; };
+		A1000000A5 /* BinaryGCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A3 /* BinaryGCode.swift */; };
 		A100000099 /* ToolpathGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A1 /* ToolpathGeometry.swift */; };
 		A1000000A2 /* SharedPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000A2 /* SharedPreferences.swift */; };
 		A100000032 /* SceneBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000011 /* SceneBuilder.swift */; };
@@ -102,6 +105,7 @@
 		A200000011 /* SceneBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneBuilder.swift; sourceTree = "<group>"; };
 		A200000099 /* SlicerProject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlicerProject.swift; sourceTree = "<group>"; };
 		A2000000A0 /* GCodeParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GCodeParser.swift; sourceTree = "<group>"; };
+		A2000000A3 /* BinaryGCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryGCode.swift; sourceTree = "<group>"; };
 		A2000000A1 /* ToolpathGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolpathGeometry.swift; sourceTree = "<group>"; };
 		A2000000A2 /* SharedPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedPreferences.swift; sourceTree = "<group>"; };
 		A200000020 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
@@ -201,6 +205,7 @@
 				A200000010 /* ThreeMFParser.swift */,
 				A200000011 /* SceneBuilder.swift */,
 				A200000099 /* SlicerProject.swift */,
+				A2000000A3 /* BinaryGCode.swift */,
 				A2000000A0 /* GCodeParser.swift */,
 				A2000000A1 /* ToolpathGeometry.swift */,
 				A2000000A2 /* SharedPreferences.swift */,
@@ -417,6 +422,7 @@
 				A100000004 /* ThreeMFParser.swift in Sources */,
 				A100000091 /* SlicerProject.swift in Sources */,
 				A100000094 /* GCodeParser.swift in Sources */,
+				A1000000A3 /* BinaryGCode.swift in Sources */,
 				A100000097 /* ToolpathGeometry.swift in Sources */,
 				A1000000A0 /* SharedPreferences.swift in Sources */,
 				A100000005 /* SceneBuilder.swift in Sources */,
@@ -431,6 +437,7 @@
 				A100000007 /* ThreeMFParser.swift in Sources */,
 				A100000092 /* SlicerProject.swift in Sources */,
 				A100000095 /* GCodeParser.swift in Sources */,
+				A1000000A4 /* BinaryGCode.swift in Sources */,
 				A100000098 /* ToolpathGeometry.swift in Sources */,
 				A1000000A1 /* SharedPreferences.swift in Sources */,
 				A100000008 /* SceneBuilder.swift in Sources */,
@@ -457,6 +464,7 @@
 				A100000031 /* ThreeMFParser.swift in Sources */,
 				A100000093 /* SlicerProject.swift in Sources */,
 				A100000096 /* GCodeParser.swift in Sources */,
+				A1000000A5 /* BinaryGCode.swift in Sources */,
 				A100000099 /* ToolpathGeometry.swift in Sources */,
 				A1000000A2 /* SharedPreferences.swift in Sources */,
 				A100000032 /* SceneBuilder.swift in Sources */,

@@ -93,8 +93,6 @@ struct GCodeToolpath {
 enum GCodeParser {
     enum ParseError: Error {
         case unreadable
-        /// PrusaSlicer's binary G-code (`.bgcode`), a compressed format of its own.
-        case binaryGCode
         /// Readable, but nothing in it lays down plastic: a calibration or start-up script.
         case nothingPrinted
         /// More extrusions than the caller can hold. Reading stops at the limit rather than
@@ -135,7 +133,7 @@ enum GCodeParser {
     }
 
     static func embeddedThumbnail(in data: Data) -> EmbeddedThumbnail? {
-        if data.starts(with: Array("GCDE".utf8)) { return nil }
+        if BinaryGCode.isBinary(data) { return BinaryGCode.thumbnail(in: data) }
         var best: EmbeddedThumbnail?
         var current: (width: Int, height: Int, format: Substring, base64: String)?
         // Invalid UTF-8 elsewhere in the header decodes to replacement characters rather
@@ -173,8 +171,8 @@ enum GCodeParser {
         return best
     }
 
-    /// File extensions read as G-code. Binary `.bgcode` isn't one yet.
-    static let fileExtensions: Set<String> = ["gcode", "gco"]
+    /// File extensions read as G-code, PrusaSlicer's binary `.bgcode` included.
+    static let fileExtensions: Set<String> = ["gcode", "gco", "bgcode"]
 
     static func isGCode(_ url: URL) -> Bool {
         fileExtensions.contains(url.pathExtension.lowercased())
@@ -189,10 +187,16 @@ enum GCodeParser {
     }
 
     static func parse(_ data: Data, segmentLimit: Int = .max) throws -> GCodeToolpath {
-        if data.starts(with: Array("GCDE".utf8)) { throw ParseError.binaryGCode }
         var reader = Reader(segmentLimit: segmentLimit)
-        data.withUnsafeBytes { raw in
-            reader.read(raw.bindMemory(to: UInt8.self))
+        if BinaryGCode.isBinary(data) {
+            try BinaryGCode.decode(data) { text in
+                reader.read(text)
+                return !reader.overLimit
+            }
+        } else {
+            data.withUnsafeBytes { raw in
+                reader.read(raw.bindMemory(to: UInt8.self))
+            }
         }
         if reader.overLimit { throw ParseError.tooLarge }
         return reader.finish()

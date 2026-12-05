@@ -338,10 +338,110 @@ final class GCodeParserTests: XCTestCase {
         XCTAssertEqual(path.printSettings?.nozzleDiameter, "0.4")
     }
 
-    func testBinaryGCodeIsRefused() {
-        XCTAssertThrowsError(try GCodeParser.parse(Data("GCDE\u{1}\0\0\0".utf8))) { error in
-            XCTAssertEqual(error as? GCodeParser.ParseError, .binaryGCode)
+    // MARK: Binary G-code
+
+    private func fixture(_ name: String) throws -> URL {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/\(name)")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "fixture missing at \(url.path)")
+        return url
+    }
+
+    func testBinaryGCodeMatchesItsTextExport() throws {
+        // The same cube sliced twice by PrusaSlicer 2.9.7, as .bgcode (Deflate metadata,
+        // heatshrink + MeatPack G-code: the slicer's defaults) and as plain text.
+        let binary = try GCodeParser.parse(fileAt: fixture("colour-cube.bgcode"))
+        let text = try GCodeParser.parse(fileAt: fixture("colour-cube.gcode"))
+        XCTAssertGreaterThan(binary.segmentCount, 1000)
+        XCTAssertEqual(binary.points, text.points)
+        XCTAssertEqual(binary.features, text.features)
+        XCTAssertEqual(binary.layers, text.layers)
+        XCTAssertEqual(binary.slicer, "PrusaSlicer 2.9.7")
+        XCTAssertEqual(binary.slicer, text.slicer)
+        XCTAssertEqual(binary.estimate?.printSeconds, 13 * 60 + 51)
+        XCTAssertEqual(binary.estimate, text.estimate)
+        XCTAssertEqual(binary.printSettings, text.printSettings)
+        XCTAssertEqual(binary.filamentColors, text.filamentColors)
+    }
+
+    func testBinaryGCodeStopsAtTheSegmentLimit() throws {
+        XCTAssertThrowsError(try GCodeParser.parse(fileAt: fixture("colour-cube.bgcode"), segmentLimit: 100)) { error in
+            XCTAssertEqual(error as? GCodeParser.ParseError, .tooLarge)
         }
+    }
+
+    func testDamagedBinaryGCodeIsUnreadable() throws {
+        XCTAssertThrowsError(try GCodeParser.parse(Data("GCDE\u{2}\0\0\0\u{1}\0".utf8))) { error in
+            XCTAssertEqual(error as? GCodeParser.ParseError, .unreadable)
+        }
+        // A file cut short reads as far as it goes rather than failing or crashing.
+        let whole = try Data(contentsOf: fixture("colour-cube.bgcode"))
+        for length in stride(from: 10, to: whole.count, by: 997) {
+            _ = try? GCodeParser.parse(whole.prefix(length))
+        }
+    }
+
+    /// A .bgcode file with no compression: header, then (type, parameters, data) blocks.
+    private func binaryFile(_ blocks: [(type: UInt16, parameters: [UInt16], data: [UInt8])]) -> Data {
+        func le16(_ v: UInt16) -> [UInt8] { [UInt8(v & 0xFF), UInt8(v >> 8)] }
+        func le32(_ v: Int) -> [UInt8] { (0..<4).map { UInt8(v >> (8 * $0) & 0xFF) } }
+        var out = Array("GCDE".utf8) + le32(1) + le16(0)
+        for block in blocks {
+            out += le16(block.type) + le16(0) + le32(block.data.count)
+            out += block.parameters.flatMap(le16) + block.data
+        }
+        return Data(out)
+    }
+
+    func testUncompressedBinaryGCode() throws {
+        let path = try GCodeParser.parse(binaryFile([
+            (0, [0], Array("Producer=PrusaSlicer 2.9.7\n".utf8)),
+            (4, [0], Array("estimated printing time (normal mode)=1h 2m 3s\n".utf8)),
+            // A line split across two blocks.
+            (1, [0], Array(";TYPE:External perimeter\nG1 X0 Y0 Z0.2\nG1 X10 ".utf8)),
+            (1, [0], Array("E1\nG1 Y10 E2\n".utf8)),
+        ]))
+        XCTAssertEqual(path.slicer, "PrusaSlicer 2.9.7")
+        XCTAssertEqual(path.estimate?.printSeconds, 3723)
+        XCTAssertEqual(path.segmentCount, 2)
+        XCTAssertEqual(path.points[1], SIMD3<Float>(10, 0, 0.2))
+    }
+
+    func testBinaryGCodeThumbnailIsTheLargestReadableOne() {
+        let png = Array("PNG!".utf8), jpeg = Array("JPEG".utf8), qoi = Array("QOI!".utf8)
+        let file = binaryFile([
+            (0, [0], Array("Producer=PrusaSlicer 2.9.7\n".utf8)),
+            (5, [0, 16, 16], png),
+            (5, [1, 300, 300], jpeg),
+            (5, [2, 480, 480], qoi),         // QOI: ImageIO can't read it
+            (1, [0], Array("G1 X1 E1\n".utf8)),
+        ])
+        XCTAssertEqual(GCodeParser.embeddedThumbnail(in: file),
+                       .init(width: 300, height: 300, data: Data(jpeg)))
+    }
+
+    func testMeatPack() {
+        // Enable packing and no-spaces mode, then "G1X1\n" in packed nibbles, low first:
+        // G=0xD 1=0x1, X=0xE 1=0x1, then a line break padded with another.
+        let packed: [UInt8] = [0xFF, 0xFF, 251, 0xFF, 0xFF, 247, 0x1D, 0x1E, 0xCC,
+                               // "M84\n": M doesn't pack (0xF, whole byte follows), 8 and 4 do.
+                               0x8F, 0x4D, 0xC4]
+        // 0x8F: low 0xF means the next byte is whole; high 8 is held until after it.
+        XCTAssertEqual(String(decoding: MeatPack.decode(packed), as: UTF8.self), "G1 X1\nM84\n")
+    }
+
+    func testHeatshrink() {
+        // A literal "a", then a match one back, four long: "aaaaa". W=11, L=4.
+        var bits = "1" + "01100001" + "0" + "00000000000" + "0011"
+        while bits.count % 8 != 0 { bits += "0" }
+        let bytes = stride(from: 0, to: bits.count, by: 8).map { start -> UInt8 in
+            let s = bits.index(bits.startIndex, offsetBy: start)
+            return UInt8(bits[s..<bits.index(s, offsetBy: 8)], radix: 2)!
+        }
+        let out = bytes.withUnsafeBufferPointer {
+            BinaryGCode.heatshrink($0, windowBits: 11, lookaheadBits: 4, size: 5)
+        }
+        XCTAssertEqual(String(decoding: out, as: UTF8.self), "aaaaa")
     }
 
     func testDurations() {
@@ -434,7 +534,7 @@ final class GCodeParserTests: XCTestCase {
         XCTAssertTrue(GCodeParser.isGCode(URL(fileURLWithPath: "/tmp/Benchy.gcode")))
         XCTAssertTrue(GCodeParser.isGCode(URL(fileURLWithPath: "/tmp/BENCHY.GCO")))
         XCTAssertFalse(GCodeParser.isGCode(URL(fileURLWithPath: "/tmp/Benchy.3mf")))
-        XCTAssertFalse(GCodeParser.isGCode(URL(fileURLWithPath: "/tmp/Benchy.bgcode")))
+        XCTAssertTrue(GCodeParser.isGCode(URL(fileURLWithPath: "/tmp/Benchy.bgcode")))
     }
 
     func testPrimingLineIsNotPartOfThePrint() throws {

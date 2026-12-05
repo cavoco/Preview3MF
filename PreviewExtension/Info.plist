@@ -61,6 +61,7 @@
 				<array>
 					<string>gcode</string>
 					<string>gco</string>
+					<string>bgcode</string>
 				</array>
 				<key>public.mime-type</key>
 				<array>
