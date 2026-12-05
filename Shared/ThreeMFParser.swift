@@ -22,6 +22,8 @@ struct MeshData {
     /// a triangle, so the totals shown can stay those of the model itself.
     var paintAddedTriangles = 0
     var paintAddedVertices = 0
+    /// The file's triangles that paint split, in order, with how many triangles each gained.
+    var paintSplits: [(triangle: Int, added: Int)] = []
 
     var hasColors: Bool { triangleColors != nil || uniformColor != nil || paintedColors != nil }
 
@@ -31,6 +33,45 @@ struct MeshData {
     /// The colour of a painted triangle's filament slot; a slot the palette lacks reads as unpainted.
     func paintColor(_ slot: UInt8) -> SIMD4<Float> {
         paintColors[Int(slot) < paintColors.count ? Int(slot) : 0]
+    }
+
+    /// Where the file's triangles `range` sit in `triangles`, which paint splits renumber.
+    func triangles(fromFile range: ClosedRange<Int>) -> Range<Int> {
+        var before = 0, within = 0
+        for split in paintSplits {
+            if split.triangle < range.lowerBound { before += split.added }
+            else if split.triangle <= range.upperBound { within += split.added }
+            else { break }
+        }
+        let lower = min(range.lowerBound + before, triangles.count)
+        return lower..<min(max(range.upperBound + 1 + before + within, lower), triangles.count)
+    }
+
+    /// Drops the triangles in `ranges`, and the vertices only they used, which would
+    /// otherwise still count towards the model's bounds.
+    mutating func removeTriangles(in ranges: [Range<Int>]) {
+        var keep = [Bool](repeating: true, count: triangles.count)
+        for range in ranges { for i in range { keep[i] = false } }
+        var vertexMap = [UInt32](repeating: .max, count: vertices.count)
+        var newVertices: [SIMD3<Float>] = []
+        var newTriangles: [(UInt32, UInt32, UInt32)] = []
+        func remap(_ v: UInt32) -> UInt32 {
+            if vertexMap[Int(v)] == .max {
+                vertexMap[Int(v)] = UInt32(newVertices.count)
+                newVertices.append(vertices[Int(v)])
+            }
+            return vertexMap[Int(v)]
+        }
+        for (i, t) in triangles.enumerated() where keep[i] {
+            guard Int(max(t.0, t.1, t.2)) < vertices.count else { continue }
+            newTriangles.append((remap(t.0), remap(t.1), remap(t.2)))
+        }
+        func kept<T>(_ values: [T]) -> [T] { values.indices.filter { keep[$0] }.map { values[$0] } }
+        if let colors = triangleColors { triangleColors = kept(colors) }
+        if let paints = trianglePaints { trianglePaints = kept(paints) }
+        vertices = newVertices
+        triangles = newTriangles
+        paintSplits = []
     }
 
     /// The colours of triangle `index`'s three vertices, or nil for an uncoloured mesh.
@@ -566,7 +607,8 @@ private struct ModelFile {
                     triangleColors: object.triangleColors,
                     trianglePaints: object.trianglePaints,
                     paintAddedTriangles: object.paintAddedTriangles,
-                    paintAddedVertices: object.paintAddedVertices
+                    paintAddedVertices: object.paintAddedVertices,
+                    paintSplits: object.paintSplits
                 )
             }
             // Retain assembly containers even though they carry no mesh of their own.
@@ -680,6 +722,7 @@ private struct Assembly {
         let color = partColor ?? project.color(forObject: key.id) ?? inheritedColor
         var out: [BuildItem] = []
         if var mesh = meshes[key] {
+            if let volumes = project.volumes[key.id] { applyVolumes(volumes, to: &mesh) }
             // Only where the model XML carried no colour of its own — the standard
             // material extensions outrank the slicer's sidecar metadata.
             if !mesh.hasColors, let color {
@@ -705,6 +748,27 @@ private struct Assembly {
             }
         }
         return out
+    }
+
+    /// PrusaSlicer keeps an object's parts in one mesh, each a run of its triangles. A part
+    /// given a filament of its own colours its unpainted triangles; modifiers, negative
+    /// volumes and support blockers or enforcers aren't printed, so they're dropped.
+    private func applyVolumes(_ volumes: [SlicerProject.Volume], to mesh: inout MeshData) {
+        var hidden: [Range<Int>] = []
+        for volume in volumes {
+            let range = mesh.triangles(fromFile: volume.triangles)
+            guard !range.isEmpty else { continue }
+            guard volume.isPrinted else { hidden.append(range); continue }
+            guard mesh.triangleColors == nil, let slot = volume.extruder,
+                  slot >= 1, slot <= min(project.filamentColors.count, 255) else { continue }
+            var paints = mesh.trianglePaints ?? Array(repeating: 0, count: mesh.triangles.count)
+            for i in range where paints[i] == 0 { paints[i] = UInt8(slot) }
+            mesh.trianglePaints = paints
+        }
+        // Everything hidden would leave nothing to show: more likely a misread file.
+        if !hidden.isEmpty, hidden.reduce(0, { $0 + $1.count }) < mesh.triangles.count {
+            mesh.removeTriangles(in: hidden)
+        }
     }
 
     /// Resolves filament slots painted onto a mesh's triangles against the project's
@@ -803,6 +867,7 @@ struct ParsedObject {
     /// Triangles and vertices beyond the file's own, from splitting partly painted triangles.
     var paintAddedTriangles = 0
     var paintAddedVertices = 0
+    var paintSplits: [(triangle: Int, added: Int)] = []
     var components: [ObjectReference] = []
 }
 
@@ -893,6 +958,7 @@ final class FastModelParser {
     private var currentTriangleColors: [(SIMD4<Float>, SIMD4<Float>, SIMD4<Float>)]?
     private var currentTrianglePaints: [UInt8]?
     private var currentPaintAddedTriangles = 0
+    private var currentPaintSplits: [(triangle: Int, added: Int)] = []
     private var currentPaintAddedVertices = 0
     /// The pieces of the triangle being read, when paint covers only part of it.
     private var paintPieces: [PaintPiece] = []
@@ -1030,11 +1096,12 @@ final class FastModelParser {
                                                        trianglePaints: currentTrianglePaints,
                                                        paintAddedTriangles: currentPaintAddedTriangles,
                                                        paintAddedVertices: currentPaintAddedVertices,
+                                                       paintSplits: currentPaintSplits,
                                                        components: currentComponents)
                         }
                         currentObjectID = nil; currentVertices = []; currentTriangles = []
                         currentTriangleColors = nil; currentTrianglePaints = nil; currentComponents = []
-                        currentPaintAddedTriangles = 0; currentPaintAddedVertices = 0
+                        currentPaintAddedTriangles = 0; currentPaintAddedVertices = 0; currentPaintSplits = []
                         objectPID = nil; objectPIndex = nil
                     } else if nameIs(ns, nl, "basematerials") || nameIs(ns, nl, "colorgroup") {
                         if let id = currentGroupID { materialGroups[id] = currentGroupColors }
@@ -1107,6 +1174,9 @@ final class FastModelParser {
                                 currentVertices.append(piece.a); currentVertices.append(piece.b); currentVertices.append(piece.c)
                                 currentTriangles.append((first, first + 1, first + 2))
                             }
+                            // The file's own number for this triangle, before this split.
+                            let fileIndex = currentTriangles.count - added - currentPaintAddedTriangles
+                            currentPaintSplits.append((fileIndex, added - 1))
                             currentPaintAddedTriangles += added - 1
                             currentPaintAddedVertices += added * 3
                         }

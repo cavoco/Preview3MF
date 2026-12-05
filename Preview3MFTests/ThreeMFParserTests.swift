@@ -1139,7 +1139,7 @@ final class ThreeMFParserTests: XCTestCase {
     private func makePrusaProjectArchive(
         config: String,
         objects: [(id: Int, extruder: Int?, paints: [String])],
-        volumeExtruder: Int = 3
+        volumes: [Int: [(triangles: Int, extruder: Int?, type: String)]] = [:]
     ) -> Data {
         var model = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
         model += "<model unit=\"millimeter\" xml:lang=\"en-US\""
@@ -1148,10 +1148,14 @@ final class ThreeMFParserTests: XCTestCase {
         model += "<metadata name=\"Application\">PrusaSlicer-2.9.0</metadata><resources>"
         for object in objects {
             model += "<object id=\"\(object.id)\" type=\"model\"><mesh><vertices>"
-            model += "<vertex x=\"0\" y=\"0\" z=\"0\"/><vertex x=\"1\" y=\"0\" z=\"0\"/><vertex x=\"0\" y=\"1\" z=\"0\"/>"
+            // A triangle of its own for each, one unit higher than the last, so geometry
+            // that should be dropped shows in the bounds.
+            for z in object.paints.indices {
+                model += "<vertex x=\"0\" y=\"0\" z=\"\(z)\"/><vertex x=\"1\" y=\"0\" z=\"\(z)\"/><vertex x=\"0\" y=\"1\" z=\"\(z)\"/>"
+            }
             model += "</vertices><triangles>"
-            for paint in object.paints {
-                model += "<triangle v1=\"0\" v2=\"1\" v3=\"2\""
+            for (i, paint) in object.paints.enumerated() {
+                model += "<triangle v1=\"\(3 * i)\" v2=\"\(3 * i + 1)\" v3=\"\(3 * i + 2)\""
                 model += paint.isEmpty ? "/>" : " slic3rpe:mmu_segmentation=\"\(paint)\"/>"
             }
             model += "</triangles></mesh></object>"
@@ -1169,10 +1173,17 @@ final class ThreeMFParserTests: XCTestCase {
             if let extruder = object.extruder {
                 settings += "  <metadata type=\"object\" key=\"extruder\" value=\"\(extruder)\"/>\n"
             }
-            settings += "  <volume firstid=\"0\" lastid=\"\(object.paints.count - 1)\">\n"
-            // A volume's own extruder must not be read as the object's.
-            settings += "   <metadata type=\"volume\" key=\"extruder\" value=\"\(volumeExtruder)\"/>\n"
-            settings += "  </volume>\n </object>\n"
+            var first = 0
+            for volume in volumes[object.id] ?? [(object.paints.count, nil, "ModelPart")] {
+                settings += "  <volume firstid=\"\(first)\" lastid=\"\(first + volume.triangles - 1)\">\n"
+                settings += "   <metadata type=\"volume\" key=\"volume_type\" value=\"\(volume.type)\"/>\n"
+                if let extruder = volume.extruder {
+                    settings += "   <metadata type=\"volume\" key=\"extruder\" value=\"\(extruder)\"/>\n"
+                }
+                settings += "  </volume>\n"
+                first += volume.triangles
+            }
+            settings += " </object>\n"
         }
         settings += "</config>\n"
 
@@ -1258,10 +1269,61 @@ final class ThreeMFParserTests: XCTestCase {
                       (id: 2, extruder: nil, paints: [""])]
         ))
         let painted = try XCTUnwrap(result.items.first { $0.mesh.trianglePaints != nil }?.mesh)
-        XCTAssertEqual(painted.colors(ofTriangle: 0)?.0, SIMD4<Float>(0, 1, 0, 1), "the object's extruder, not the volume's")
+        XCTAssertEqual(painted.colors(ofTriangle: 0)?.0, SIMD4<Float>(0, 1, 0, 1), "the object's extruder")
         XCTAssertEqual(painted.colors(ofTriangle: 1)?.0, SIMD4<Float>(1, 0, 0, 1))
         let plain = try XCTUnwrap(result.items.first { $0.mesh.trianglePaints == nil }?.mesh)
         XCTAssertEqual(plain.uniformColor, SIMD4<Float>(1, 0, 0, 1), "no extruder of its own: the first")
+    }
+
+    func testPrusaPartsTakeTheirOwnFilament() throws {
+        // One object of two parts: the first given filament 2, the second left on the
+        // object's (0 means the object's, as does no key at all).
+        let result = try parseArchive(makePrusaProjectArchive(
+            config: prusaConfig,
+            objects: [(id: 1, extruder: 3, paints: ["", "", "", ""])],
+            volumes: [1: [(2, 2, "ModelPart"), (1, 0, "ModelPart"), (1, nil, "ModelPart")]]
+        ))
+        let mesh = try XCTUnwrap(result.items.first?.mesh)
+        XCTAssertEqual((0..<4).map { mesh.colors(ofTriangle: $0)?.0 }, [
+            SIMD4<Float>(0, 1, 0, 1), SIMD4<Float>(0, 1, 0, 1),
+            SIMD4<Float>(1, 1, 0, 1), SIMD4<Float>(1, 1, 0, 1),
+        ])
+    }
+
+    func testPrusaPaintOutranksThePartsFilament() throws {
+        let result = try parseArchive(makePrusaProjectArchive(
+            config: prusaConfig,
+            objects: [(id: 1, extruder: nil, paints: ["", "4"])],
+            volumes: [1: [(2, 3, "ModelPart")]]
+        ))
+        XCTAssertEqual(result.items.first?.mesh.trianglePaints, [3, 1])
+    }
+
+    func testPrusaPartsFollowTrianglesThatPaintSplit() throws {
+        // The first triangle is painted in two halves, which shifts the second part's
+        // triangle along by one.
+        let result = try parseArchive(makePrusaProjectArchive(
+            config: prusaConfig,
+            objects: [(id: 1, extruder: nil, paints: ["841", ""])],
+            volumes: [1: [(1, nil, "ModelPart"), (1, 3, "ModelPart")]]
+        ))
+        XCTAssertEqual(result.items.first?.mesh.trianglePaints, [2, 1, 3])
+    }
+
+    func testPrusaModifiersAreNotRendered() throws {
+        // Modifiers, negative volumes and support blockers shape the print but aren't
+        // printed; drawn, they'd be solid blocks through the model.
+        let result = try parseArchive(makePrusaProjectArchive(
+            config: prusaConfig,
+            objects: [(id: 1, extruder: nil, paints: ["", "", "", "", ""])],
+            volumes: [1: [(1, nil, "ParameterModifier"), (2, 2, "ModelPart"), (1, nil, "NegativeVolume"),
+                          (1, nil, "SupportBlocker")]]
+        ))
+        let mesh = try XCTUnwrap(result.items.first?.mesh)
+        XCTAssertEqual(mesh.triangles.count, 2)
+        XCTAssertEqual(mesh.vertices.map(\.z).max(), 2, "the dropped triangles' vertices go too")
+        XCTAssertEqual(mesh.vertices.map(\.z).min(), 1)
+        XCTAssertEqual(mesh.uniformColor, SIMD4<Float>(0, 1, 0, 1), "one filament left: no per-triangle colours")
     }
 
     func testSlicerFilamentColoursApplyPerObject() throws {

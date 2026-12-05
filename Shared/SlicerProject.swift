@@ -27,6 +27,8 @@ struct SlicerProject {
     /// filament; `0` means the part prints with its object's. Part ids are only unique
     /// within their object, so they are kept per object.
     var partExtruder: [Int: [Int: Int]] = [:]
+    /// Object id → its PrusaSlicer volumes: the parts that share the object's one mesh.
+    var volumes: [Int: [Volume]] = [:]
     /// The slot an object without one of its own prints with. PrusaSlicer only records an
     /// extruder an object was given, and prints the rest with the first.
     var defaultExtruder: Int?
@@ -49,8 +51,18 @@ struct SlicerProject {
         var objectIDs: [Int]
     }
 
+    /// A PrusaSlicer volume: one part of an object, stored as a run of the object's mesh.
+    struct Volume: Equatable {
+        /// The file's triangle indices, both ends included (`firstid`…`lastid`).
+        var triangles: ClosedRange<Int>
+        /// Its own 1-based filament slot; nil or 0 prints with the object's.
+        var extruder: Int?
+        /// False for modifiers, negative volumes and support blockers or enforcers.
+        var isPrinted = true
+    }
+
     var isEmpty: Bool {
-        filamentColors.isEmpty && objectExtruder.isEmpty && partExtruder.isEmpty
+        filamentColors.isEmpty && objectExtruder.isEmpty && partExtruder.isEmpty && volumes.isEmpty
             && negativeParts.isEmpty && plates.isEmpty
     }
 
@@ -105,6 +117,7 @@ struct SlicerProject {
                 project.objectExtruder = delegate.objectExtruder
                 project.partExtruder = delegate.partExtruder
                 project.negativeParts = delegate.negativeParts
+                project.volumes = delegate.volumes
                 project.plates = delegate.plates
             }
         }
@@ -326,7 +339,9 @@ final class ModelSettingsDelegate: NSObject, XMLParserDelegate {
     var objectExtruder: [Int: Int] = [:]
     var partExtruder: [Int: [Int: Int]] = [:]
     var negativeParts: [Int: Set<Int>] = [:]
+    var volumes: [Int: [SlicerProject.Volume]] = [:]
     var plates: [SlicerProject.Plate] = []
+    private var currentVolume: SlicerProject.Volume?
 
     private var currentObjectID: Int?
     private var currentPartID: Int?
@@ -350,6 +365,10 @@ final class ModelSettingsDelegate: NSObject, XMLParserDelegate {
             currentPartID = nil
         case "volume":
             inVolume = true
+            if let first = attributes["firstid"].flatMap(Int.init), let last = attributes["lastid"].flatMap(Int.init),
+               first >= 0, last >= first {
+                currentVolume = SlicerProject.Volume(triangles: first...last)
+            }
         case "part":
             currentPartID = attributes["id"].flatMap(Int.init)
             if attributes["subtype"] == "negative_part", let object = currentObjectID, let id = currentPartID {
@@ -369,6 +388,14 @@ final class ModelSettingsDelegate: NSObject, XMLParserDelegate {
                     if let slot = Int(value) { partExtruder[id, default: [:]][part] = slot }
                 } else {
                     objectExtruder[id] = Int(value)
+                }
+            }
+            if inVolume, currentVolume != nil {
+                switch key {
+                case "extruder": currentVolume?.extruder = Int(value)
+                case "volume_type": currentVolume?.isPrinted = value == "ModelPart"
+                case "modifier": if value == "1" { currentVolume?.isPrinted = false }   // before 2.4
+                default: break
                 }
             }
             if key == "object_id", inPlate, inModelInstance, let id = Int(value) {
@@ -399,6 +426,8 @@ final class ModelSettingsDelegate: NSObject, XMLParserDelegate {
             currentPartID = nil
         case "volume":
             inVolume = false
+            if let volume = currentVolume, let id = currentObjectID { volumes[id, default: []].append(volume) }
+            currentVolume = nil
         case "model_instance":
             inModelInstance = false
         case "plate":
