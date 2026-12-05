@@ -11,7 +11,7 @@
             <sparkle:version>32</sparkle:version>
             <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul><li>Preview 3MF files MitCAD has claimed</li><li>Scope negative parts to their object</li><li>Apply filament colours set on individual parts (#16)</li></ul>]]></description>
+            <description><![CDATA[<p>Thanks to Falko Richter for the multi-colour fix in this release!</p><ul><li>Multi-colour models whose parts each use a different filament now show in their real colours (Bambu Studio and OrcaSlicer) (#16)</li><li>Fixed a case where a cut-out part in one object could hide part of another object</li><li>Quick Look previews work again for 3MF files when MitCAD is installed (#17)</li></ul>]]></description>
             <enclosure url="https://github.com/cavoco/Preview3MF/releases/download/v1.1.2/Preview3MF-v1.1.2-universal.zip" sparkle:edSignature="6YVt/9Vq4YwNYECNNuhMR4YGh/Q5IDBGSyDv6DX5t5RxwIRV2hio9sToolNaOPVhPeSUIX4sinIYvgvYHvh6Cw==" length="5374539" type="application/octet-stream"/>
         </item>
         <item>
