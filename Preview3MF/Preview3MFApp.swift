@@ -79,6 +79,10 @@ enum ProjectLinks {
 @main
 struct Preview3MFApp: App {
     @StateObject private var updater = UpdaterModel()
+    /// Shared with the Quick Look extension, so this also decides whether Space-bar
+    /// previews open with the info pill showing.
+    @AppStorage(SharedPreferences.showModelInfoKey, store: SharedPreferences.defaults)
+    private var showModelInfo = true
 
     var body: some Scene {
         WindowGroup {
@@ -90,6 +94,13 @@ struct Preview3MFApp: App {
                     updater.controller.checkForUpdates(nil)
                 }
                 .disabled(!updater.canCheckForUpdates)
+            }
+            CommandGroup(before: .toolbar) {
+                Button(showModelInfo ? "Hide Model Info" : "Show Model Info") {
+                    showModelInfo.toggle()
+                }
+                .keyboardShortcut("i", modifiers: .command)
+                Divider()
             }
             CommandGroup(replacing: .help) {
                 Link("Star on GitHub", destination: ProjectLinks.repository)

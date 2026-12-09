@@ -221,6 +221,16 @@
         }
       }
     },
+    "Hide Model Info" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏模型信息"
+          }
+        }
+      }
+    },
     "Hide model info" : {
       "localizations" : {
         "zh-Hans" : {
@@ -347,6 +357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自动旋转"
+          }
+        }
+      }
+    },
+    "Show Model Info" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示模型信息"
           }
         }
       }
