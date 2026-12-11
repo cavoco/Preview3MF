@@ -51,6 +51,12 @@
             "value" : "%@ de enchimento"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "заполнение %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -107,6 +113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "camadas de %@ mm"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "слои %@ мм"
           }
         },
         "zh-Hans" : {
@@ -167,6 +179,12 @@
             "value" : "bico de %@ mm"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сопло %@ мм"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -223,6 +241,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld h %2$lld min"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld ч %2$lld мин"
           }
         },
         "zh-Hans" : {
@@ -283,6 +307,12 @@
             "value" : "%lld min"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld мин"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -339,6 +369,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "**PreviewExtension** — pré-visualização 3D com a barra de espaço"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**PreviewExtension** — 3D-просмотр по пробелу"
           }
         },
         "zh-Hans" : {
@@ -399,6 +435,12 @@
             "value" : "**ThumbnailExtension** — pré-visualizações nos ícones do Finder"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ThumbnailExtension** — миниатюры в значках Finder"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -455,6 +497,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 em cada %lld camadas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 из %lld слоёв"
           }
         },
         "zh-Hans" : {
@@ -515,6 +563,12 @@
             "value" : "1 em cada %lld linhas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 из %lld линий"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -571,6 +625,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3D/3dmodel.model não encontrado no arquivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В архиве не найден 3D/3dmodel.model"
           }
         },
         "zh-Hans" : {
@@ -631,6 +691,12 @@
             "value" : "<1 min"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 мин"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -687,6 +753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rodar os modelos automaticamente por predefinição"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически вращать модели по умолчанию"
           }
         },
         "zh-Hans" : {
@@ -747,6 +819,12 @@
             "value" : "Não é possível abrir o arquivo .3mf"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся открыть архив .3mf"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -803,6 +881,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Procurar atualizações…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить обновления…"
           }
         },
         "zh-Hans" : {
@@ -863,6 +947,12 @@
             "value" : "Procurar atualizações automaticamente"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически проверять обновления"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -919,6 +1009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cores"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цвета"
           }
         },
         "zh-Hans" : {
@@ -979,6 +1075,12 @@
             "value" : "Descrição"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Описание"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1035,6 +1137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Designer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автор"
           }
         },
         "zh-Hans" : {
@@ -1095,6 +1203,12 @@
             "value" : "Largue aqui um ficheiro .3mf para o pré-visualizar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетащите сюда файл .3mf для просмотра"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1151,6 +1265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ative as duas extensões para usar o Preview3MF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите оба расширения, чтобы пользоваться Preview3MF"
           }
         },
         "zh-Hans" : {
@@ -1211,6 +1331,12 @@
             "value" : "Estimativa"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1267,6 +1393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filamento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Филамент"
           }
         },
         "zh-Hans" : {
@@ -1327,6 +1459,12 @@
             "value" : "Ocultar informações do modelo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть сведения о модели"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1383,6 +1521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar informações do modelo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть сведения о модели"
           }
         },
         "zh-Hans" : {
@@ -1443,6 +1587,12 @@
             "value" : "Placa seguinte"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий стол"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1499,6 +1649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sem enchimento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без заполнения"
           }
         },
         "zh-Hans" : {
@@ -1559,6 +1715,12 @@
             "value" : "sem paredes internas"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без внутренних стенок"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1615,6 +1777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objetos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объекты"
           }
         },
         "zh-Hans" : {
@@ -1675,6 +1843,12 @@
             "value" : "Abrir as extensões de Visualização Rápida nas Definições do Sistema"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть расширения Быстрого просмотра в Системных настройках"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1731,6 +1905,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausar a rotação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить вращение"
           }
         },
         "zh-Hans" : {
@@ -1791,6 +1971,12 @@
             "value" : "Placa %1$lld/%2$lld"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стол %1$lld/%2$lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1847,6 +2033,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Placa anterior"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущий стол"
           }
         },
         "zh-Hans" : {
@@ -1907,6 +2099,12 @@
             "value" : "Impressão"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Печать"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1963,6 +2161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comunicar um problema…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить о проблеме…"
           }
         },
         "zh-Hans" : {
@@ -2023,6 +2227,12 @@
             "value" : "Comunicar um problema"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить о проблеме"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2079,6 +2289,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retomar a rotação"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить вращение"
           }
         },
         "zh-Hans" : {
@@ -2139,6 +2355,12 @@
             "value" : "Mostrar informações do modelo"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать сведения о модели"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2195,6 +2417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar informações do modelo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать сведения о модели"
           }
         },
         "zh-Hans" : {
@@ -2255,6 +2483,12 @@
             "value" : "Dimensões (mm)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер (мм)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2311,6 +2545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dar uma estrela no GitHub"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поставить звезду на GitHub"
           }
         },
         "zh-Hans" : {
@@ -2371,6 +2611,12 @@
             "value" : "As pré-visualizações 3D começam a rodar automaticamente; pode sempre pausar ou retomar a rotação na pré-visualização."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D-просмотр начинает вращаться автоматически; вращение всегда можно остановить или продолжить в окне просмотра."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2427,6 +2673,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suportes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддержки"
           }
         },
         "zh-Hans" : {
@@ -2487,6 +2739,12 @@
             "value" : "Depois, selecione um ficheiro .3mf no Finder e prima a barra de espaço."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Затем выберите любой файл .3mf в Finder и нажмите пробел."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2543,6 +2801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Título"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название"
           }
         },
         "zh-Hans" : {
@@ -2603,6 +2867,12 @@
             "value" : "Triângulos"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Треугольники"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2659,6 +2929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As atualizações são verificadas com a chave de assinatura do Preview3MF antes de serem instaladas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перед установкой обновления проверяются ключом подписи Preview3MF."
           }
         },
         "zh-Hans" : {
@@ -2719,6 +2995,12 @@
             "value" : "Falha ao analisar o XML: %@"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка разбора XML: %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2775,6 +3057,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sim"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да"
           }
         },
         "zh-Hans" : {

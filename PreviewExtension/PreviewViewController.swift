@@ -641,10 +641,8 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         if let dims = result.dimensions {
             geometryGroup.append("\(formatDim(dims.x)) x \(formatDim(dims.y)) x \(formatDim(dims.z)) mm")
         }
-        let objectCount = result.objectCount
-        geometryGroup.append(objectCount == 1
-            ? String(localized: "\(objectCount) object")
-            : String(localized: "\(objectCount) objects"))
+        // One plural-aware string, so languages with more than two forms (Russian) get theirs.
+        geometryGroup.append(String(localized: "\(result.objectCount) objects"))
         let triangleCount = formatNumber(result.totalTriangles)
         geometryGroup.append(String(localized: "\(triangleCount) triangles"))
 
@@ -665,10 +663,7 @@ class PreviewViewController: NSViewController, QLPreviewingController {
             + (path.printSettings?.prioritizedSummary ?? [])
 
         var toolpathGroup: [String] = []
-        let layerCount = formatNumber(path.layers.count)
-        toolpathGroup.append(path.layers.count == 1
-            ? String(localized: "\(layerCount) layer")
-            : String(localized: "\(layerCount) layers"))
+        toolpathGroup.append(String(localized: "\(path.layers.count) layers"))
         if let (lower, upper) = path.bounds {
             let size = upper - lower
             toolpathGroup.append("\(formatDim(size.x)) x \(formatDim(size.y)) x \(formatDim(upper.z)) mm")

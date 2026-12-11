@@ -51,6 +51,12 @@
             "value" : "Formato de fabrico 3D (.3mf)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Формат 3D-производства (.3mf)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -115,6 +121,12 @@
             "value" : "ThumbnailExtension"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ThumbnailExtension"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -171,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ficheiro G-code (.gcode)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл G-кода (.gcode)"
           }
         },
         "zh-Hans" : {
