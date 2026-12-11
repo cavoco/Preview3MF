@@ -6,7 +6,7 @@
 A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sliced **G-code**. Press Space on any `.3mf` or `.gcode` file in Finder to see a 3D preview of the model or the print — no slicer needed.
 
 <p align="center">
-  <img src="docs/preview.png" alt="Preview3MF showing a 3D model on a build-plate grid in Quick Look" width="700">
+  <img src="docs/preview.png" alt="Preview3MF showing a multi-colour knitted reindeer on a build-plate grid in Quick Look" width="700">
 </p>
 
 ## Features
