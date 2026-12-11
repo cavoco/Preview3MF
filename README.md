@@ -28,6 +28,8 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   namespace prefix
 - **Painted colours** — colours brushed onto a model in Bambu Studio, OrcaSlicer or PrusaSlicer show up,
   following the brush even where paint covers only part of a triangle
+- **Per-part filament** — parts of one object set to different filaments in Bambu Studio,
+  OrcaSlicer or PrusaSlicer each show in their own colour; modifiers and negative parts are left out
 - **Light and dark mode** — preview and host app follow the system appearance; light mode uses
   a grey backdrop so pale models stay visible
 - **Finder thumbnails** — rendered icons for `.3mf` and `.gcode` files, reusing the slicer's embedded preview when available
@@ -36,7 +38,7 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   slicer shows it, or by filament for a multi-colour print. A slider down the right edge scrubs through
   the print layer by layer (drag it, or scroll over it), and the info line shows the slicer, layer
   count, size, estimated time and filament, and the print profile. Very large prints are thinned to
-  stay quick, and say so. Binary `.bgcode` isn't supported yet
+  stay quick, and say so. PrusaSlicer's binary `.bgcode` works too
 - **Multi-object support** — handles files with multiple mesh objects (Bambu Studio, PrusaSlicer, etc.)
 - **Slicer project files** — reads Bambu Studio / OrcaSlicer projects properly: filament
   colours per object, one build plate at a time rather than every plate at once, and boolean
@@ -47,6 +49,10 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
 - **Large projects** — only the plate on screen is parsed, the next one is loaded ahead of
   time, and ZIP64 packages open
 - **Drag-and-drop** — drop `.3mf` files into the host app for inline preview
+- **Info on or off** — the ⓘ button, or **View → Hide Model Info** (⌘I) in the app; the app's choice
+  also decides whether Space-bar previews open with the info showing
+- **Languages** — English, Dutch, French, Spanish, Portuguese (Portugal), Finnish, Afrikaans and
+  Simplified Chinese, following your Mac's language
 - **Automatic updates** — signed updates delivered through Sparkle
 - **Help links** — star the project or report a problem from the Help menu or the foot of the
   window; a report opens a GitHub issue with the app and macOS versions filled in
@@ -144,6 +150,7 @@ the slicer embeds at the top of the file, and draw the toolpath when there isn't
 
 Full history and downloads are on the [Releases page](https://github.com/cavoco/Preview3MF/releases). Recent highlights:
 
+- **v1.2.0** — binary G-code (`.bgcode`); PrusaSlicer parts in their own filament colours; View → Hide Model Info (⌘I); six new languages
 - **v1.1.0** — G-code previews and Finder thumbnails, with a layer slider
 - **v1.0.27** — painted colours from Bambu Studio / OrcaSlicer; grey backdrop in light mode; Finder thumbnails fill the whole card
 - **v1.0.26** — large projects load faster (only the shown plate is parsed); ZIP64 packages open; filament colours no longer washed out
