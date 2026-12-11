@@ -9,6 +9,12 @@
             "value" : "%@ invulling"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Füllung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ de remplissage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ di riempimento"
           }
         },
         "nl" : {
@@ -55,6 +67,12 @@
             "value" : "lae van %@ mm"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-mm-Schichten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -71,6 +89,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "couches de %@ mm"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "strati da %@ mm"
           }
         },
         "nl" : {
@@ -101,6 +125,12 @@
             "value" : "spuitstuk van %@ mm"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-mm-Düse"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -117,6 +147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "buse de %@ mm"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ugello da %@ mm"
           }
         },
         "nl" : {
@@ -147,6 +183,12 @@
             "value" : "%1$lld h %2$lld min"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld h %2$lld min"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -160,6 +202,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld h %2$lld min"
+          }
+        },
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld h %2$lld min"
@@ -193,6 +241,12 @@
             "value" : "%lld min"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -206,6 +260,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min"
@@ -239,6 +299,12 @@
             "value" : "**PreviewExtension** — 3D-voorskou met die spasiebalk"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**PreviewExtension** — 3D-Vorschau mit der Leertaste"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -255,6 +321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "**PreviewExtension** — aperçu 3D avec la barre d'espace"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**PreviewExtension** — anteprima 3D con la barra spaziatrice"
           }
         },
         "nl" : {
@@ -285,6 +357,12 @@
             "value" : "**ThumbnailExtension** — voorskoue in Finder-ikone"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ThumbnailExtension** — Vorschaubilder als Finder-Symbole"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -301,6 +379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "**ThumbnailExtension** — aperçus dans les icônes du Finder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ThumbnailExtension** — anteprime nelle icone del Finder"
           }
         },
         "nl" : {
@@ -331,6 +415,12 @@
             "value" : "1 uit elke %lld lae"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jede %lld. Schicht"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -347,6 +437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 couche sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 strato ogni %lld"
           }
         },
         "nl" : {
@@ -377,6 +473,12 @@
             "value" : "1 uit elke %lld lyne"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jede %lld. Linie"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -393,6 +495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 ligne sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 linea ogni %lld"
           }
         },
         "nl" : {
@@ -423,6 +531,12 @@
             "value" : "3D/3dmodel.model nie in die argief gevind nie"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D/3dmodel.model wurde im Archiv nicht gefunden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -439,6 +553,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "3D/3dmodel.model introuvable dans l'archive"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D/3dmodel.model non trovato nell'archivio"
           }
         },
         "nl" : {
@@ -469,6 +589,12 @@
             "value" : "<1 min"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 min"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -482,6 +608,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 min"
+          }
+        },
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "<1 min"
@@ -515,6 +647,12 @@
             "value" : "Draai modelle by verstek outomaties"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelle standardmäßig automatisch drehen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -531,6 +669,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Faire pivoter les modèles automatiquement par défaut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruota automaticamente i modelli per impostazione predefinita"
           }
         },
         "nl" : {
@@ -561,6 +705,12 @@
             "value" : "Kan nie die .3mf-argief oopmaak nie"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".3mf-Archiv kann nicht geöffnet werden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -577,6 +727,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d'ouvrir l'archive .3mf"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire l'archivio .3mf"
           }
         },
         "nl" : {
@@ -607,6 +763,12 @@
             "value" : "Kyk vir opdaterings…"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Updates suchen …"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -623,6 +785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher les mises à jour…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla aggiornamenti…"
           }
         },
         "nl" : {
@@ -653,6 +821,12 @@
             "value" : "Kyk outomaties vir opdaterings"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch nach Updates suchen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -669,6 +843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher automatiquement les mises à jour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla automaticamente gli aggiornamenti"
           }
         },
         "nl" : {
@@ -699,6 +879,12 @@
             "value" : "Kleure"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farben"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -715,6 +901,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couleurs"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colori"
           }
         },
         "nl" : {
@@ -745,6 +937,12 @@
             "value" : "Beskrywing"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -761,6 +959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Description"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrizione"
           }
         },
         "nl" : {
@@ -791,6 +995,12 @@
             "value" : "Ontwerper"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Designer"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -807,6 +1017,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Créateur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Designer"
           }
         },
         "nl" : {
@@ -837,6 +1053,12 @@
             "value" : "Sleep 'n .3mf-lêer hierheen om dit te bekyk"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehe eine .3mf-Datei hierher, um sie anzusehen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -853,6 +1075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déposez un fichier .3mf ici pour l'afficher"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina qui un file .3mf per visualizzarlo"
           }
         },
         "nl" : {
@@ -883,6 +1111,12 @@
             "value" : "Skakel albei uitbreidings aan om Preview3MF te gebruik"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere beide Erweiterungen, um Preview3MF zu verwenden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -899,6 +1133,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activez les deux extensions pour utiliser Preview3MF"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva entrambe le estensioni per usare Preview3MF"
           }
         },
         "nl" : {
@@ -929,6 +1169,12 @@
             "value" : "Skatting"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schätzung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -945,6 +1191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estimation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stima"
           }
         },
         "nl" : {
@@ -975,6 +1227,12 @@
             "value" : "Filament"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filament"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -991,6 +1249,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filament"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filamento"
           }
         },
         "nl" : {
@@ -1021,6 +1285,12 @@
             "value" : "Versteek modelinligting"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modellinfos ausblenden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1037,6 +1307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masquer les infos du modèle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascondi info modello"
           }
         },
         "nl" : {
@@ -1067,6 +1343,12 @@
             "value" : "Versteek modelinligting"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modellinfos ausblenden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1083,6 +1365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Masquer les infos du modèle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascondi info modello"
           }
         },
         "nl" : {
@@ -1113,6 +1401,12 @@
             "value" : "Volgende plaat"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Platte"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1129,6 +1423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plateau suivant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piatto successivo"
           }
         },
         "nl" : {
@@ -1159,6 +1459,12 @@
             "value" : "geen invulling"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ohne Füllung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1175,6 +1481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sans remplissage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "senza riempimento"
           }
         },
         "nl" : {
@@ -1205,6 +1517,12 @@
             "value" : "geen binnemure"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ohne Innenwände"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1221,6 +1539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sans parois internes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "senza pareti interne"
           }
         },
         "nl" : {
@@ -1251,6 +1575,12 @@
             "value" : "Voorwerpe"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekte"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1267,6 +1597,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Objets"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oggetti"
           }
         },
         "nl" : {
@@ -1297,6 +1633,12 @@
             "value" : "Maak Quick Look-uitbreidings in System Settings oop"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersicht-Erweiterungen in den Systemeinstellungen öffnen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1313,6 +1655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir les extensions Coup d'œil dans Réglages Système"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri le estensioni di Visualizzazione rapida in Impostazioni di Sistema"
           }
         },
         "nl" : {
@@ -1343,6 +1691,12 @@
             "value" : "Laat draai stilstaan"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drehung anhalten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1359,6 +1713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suspendre la rotation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti in pausa la rotazione"
           }
         },
         "nl" : {
@@ -1389,6 +1749,12 @@
             "value" : "Plaat %1$lld/%2$lld"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platte %1$lld/%2$lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1405,6 +1771,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plateau %1$lld/%2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piatto %1$lld/%2$lld"
           }
         },
         "nl" : {
@@ -1435,6 +1807,12 @@
             "value" : "Vorige plaat"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorherige Platte"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1451,6 +1829,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plateau précédent"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piatto precedente"
           }
         },
         "nl" : {
@@ -1481,6 +1865,12 @@
             "value" : "Druk"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druck"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1497,6 +1887,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impression"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stampa"
           }
         },
         "nl" : {
@@ -1527,6 +1923,12 @@
             "value" : "Rapporteer 'n probleem…"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem melden …"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1543,6 +1945,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signaler un problème…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala un problema…"
           }
         },
         "nl" : {
@@ -1573,6 +1981,12 @@
             "value" : "Rapporteer 'n probleem"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem melden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1589,6 +2003,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signaler un problème"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala un problema"
           }
         },
         "nl" : {
@@ -1619,6 +2039,12 @@
             "value" : "Hervat draai"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drehung fortsetzen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1635,6 +2061,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reprendre la rotation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprendi la rotazione"
           }
         },
         "nl" : {
@@ -1665,6 +2097,12 @@
             "value" : "Wys modelinligting"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modellinfos einblenden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1681,6 +2119,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher les infos du modèle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra info modello"
           }
         },
         "nl" : {
@@ -1711,6 +2155,12 @@
             "value" : "Wys modelinligting"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modellinfos einblenden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1727,6 +2177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afficher les infos du modèle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra info modello"
           }
         },
         "nl" : {
@@ -1757,6 +2213,12 @@
             "value" : "Grootte (mm)"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe (mm)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1773,6 +2235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dimensions (mm)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensioni (mm)"
           }
         },
         "nl" : {
@@ -1803,6 +2271,12 @@
             "value" : "Gee 'n ster op GitHub"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf GitHub einen Stern geben"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1819,6 +2293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter une étoile sur GitHub"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti una stella su GitHub"
           }
         },
         "nl" : {
@@ -1849,6 +2329,12 @@
             "value" : "3D-voorskoue begin outomaties draai; jy kan dit altyd in 'n voorskou laat stilstaan of hervat."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D-Vorschauen drehen sich automatisch; in der Vorschau kannst du die Drehung jederzeit anhalten oder fortsetzen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1865,6 +2351,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les aperçus 3D tournent automatiquement ; vous pouvez toujours suspendre ou reprendre la rotation dans un aperçu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le anteprime 3D iniziano a ruotare automaticamente; puoi sempre mettere in pausa o riprendere la rotazione nell'anteprima."
           }
         },
         "nl" : {
@@ -1895,6 +2387,12 @@
             "value" : "Stutte"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stützen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1911,6 +2409,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supports"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supporti"
           }
         },
         "nl" : {
@@ -1941,6 +2445,12 @@
             "value" : "Kies dan enige .3mf-lêer in Finder en druk die spasiebalk."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle dann im Finder eine .3mf-Datei aus und drücke die Leertaste."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1957,6 +2467,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sélectionnez ensuite un fichier .3mf dans le Finder et appuyez sur la barre d'espace."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poi seleziona un file .3mf nel Finder e premi la barra spaziatrice."
           }
         },
         "nl" : {
@@ -1987,6 +2503,12 @@
             "value" : "Titel"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titel"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2003,6 +2525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Titre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titolo"
           }
         },
         "nl" : {
@@ -2033,6 +2561,12 @@
             "value" : "Driehoeke"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dreiecke"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2049,6 +2583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Triangles"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triangoli"
           }
         },
         "nl" : {
@@ -2079,6 +2619,12 @@
             "value" : "Opdaterings word met Preview3MF se ondertekeningsleutel geverifieer voordat hulle geïnstalleer word."
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates werden vor der Installation mit dem Signaturschlüssel von Preview3MF geprüft."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2095,6 +2641,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les mises à jour sont vérifiées avec la clé de signature de Preview3MF avant leur installation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli aggiornamenti vengono verificati con la chiave di firma di Preview3MF prima dell'installazione."
           }
         },
         "nl" : {
@@ -2125,6 +2677,12 @@
             "value" : "XML-ontleding het misluk: %@"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XML konnte nicht gelesen werden: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2141,6 +2699,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Échec de l'analyse XML : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analisi XML non riuscita: %@"
           }
         },
         "nl" : {
@@ -2171,6 +2735,12 @@
             "value" : "Ja"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2187,6 +2757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oui"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sì"
           }
         },
         "nl" : {

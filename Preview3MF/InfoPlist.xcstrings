@@ -9,6 +9,12 @@
             "value" : "3D-vervaardigingsformaat (.3mf)"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D-Fertigungsformat (.3mf)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Format de fabrication 3D (.3mf)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato di produzione 3D (.3mf)"
           }
         },
         "nl" : {
@@ -56,6 +68,12 @@
             "value" : "Preview3MF"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -75,6 +93,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF"
+          }
+        },
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preview3MF"
@@ -109,6 +133,12 @@
             "value" : "Preview3MF"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -128,6 +158,12 @@
           }
         },
         "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF"
+          }
+        },
+        "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preview3MF"
@@ -161,6 +197,12 @@
             "value" : "G-code-druklêer (.gcode)"
           }
         },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "G-Code-Druckdatei (.gcode)"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -177,6 +219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fichier G-code (.gcode)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File G-code (.gcode)"
           }
         },
         "nl" : {
