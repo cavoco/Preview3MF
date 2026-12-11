@@ -11,7 +11,7 @@
             <sparkle:version>33</sparkle:version>
             <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul><li>Add German and Italian</li><li>Add Dutch, French, Spanish, Portuguese, Finnish and Afrikaans</li><li>Toggle model info from the View menu (⌘I)</li><li>Colour PrusaSlicer parts by their own filament</li><li>Preview binary G-code (.bgcode)</li></ul>]]></description>
+            <description><![CDATA[<ul><li><b>Binary G-code:</b> PrusaSlicer's .bgcode files (the default for the MK4 and CORE One) now preview and get Finder thumbnails, just like .gcode.</li><li><b>PrusaSlicer per-part colours:</b> parts of one object set to different filaments show in their own colour, and modifiers are no longer drawn.</li><li><b>View → Hide Model Info (⌘I):</b> turn the info off or on from the app's menu; Space-bar previews follow the same setting.</li><li><b>Eight new languages:</b> German, Dutch, French, Spanish, Italian, Portuguese (Portugal), Finnish and Afrikaans, joining English and Chinese.</li></ul>]]></description>
             <enclosure url="https://github.com/cavoco/Preview3MF/releases/download/v1.2.0/Preview3MF-v1.2.0-universal.zip" sparkle:edSignature="RLq4o0sMIsofTr0+8Top6l0NOV0DmtZrQqeY90SDDWirOORCgms2EGCPjWEMW9yJZpojcIJXWuuFDHV0J5muBg==" length="5539340" type="application/octet-stream"/>
         </item>
         <item>
