@@ -558,9 +558,8 @@ enum GCodeParser {
             } else {
                 // Bambu Studio and OrcaSlicer also write an `extruder_colour`, but for the
                 // printer's one nozzle, not per filament.
-                path.filamentColors = SlicerProject.prusaStrings(settings["filament_colour"]).map {
-                    FastModelParser.parseDisplayColor($0) ?? SIMD4<Float>(0.75, 0.75, 0.75, 1.0)
-                }
+                path.filamentColors = SlicerProject.prusaStrings(settings["filament_colour"])
+                    .map(SlicerProject.filamentColor)
             }
 
             let profile = PrintSettings(keyValues: settings)
