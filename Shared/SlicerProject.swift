@@ -154,6 +154,18 @@ struct SlicerProject {
         return data.isEmpty ? nil : data
     }
 
+    /// A filament slot's colour as the preview draws it. Bambu Studio writes translucent
+    /// filaments as `#RRGGBBAA`, and clear ones as `#00000000`: black at zero opacity. The
+    /// mesh is meant to read as solid plastic, so alpha is dropped; a colour that is fully
+    /// transparent *and* black carries no hue at all, so it gets the default grey instead.
+    static func filamentColor(_ hex: String) -> SIMD4<Float> {
+        let fallback = SIMD4<Float>(0.75, 0.75, 0.75, 1.0)
+        guard var color = FastModelParser.parseDisplayColor(hex) else { return fallback }
+        if color.w == 0 && color.x == 0 && color.y == 0 && color.z == 0 { return fallback }
+        color.w = 1
+        return color
+    }
+
     /// `project_settings.config` is JSON despite the extension. Only `filament_colour` is read;
     /// it is a flat array of `#RRGGBB` strings, one per filament slot.
     private static func filamentColors(fromProjectSettings data: Data) -> [SIMD4<Float>] {
@@ -162,7 +174,7 @@ struct SlicerProject {
             return []
         }
         // A slot we cannot parse still has to occupy its index, or every later slot shifts.
-        return raw.map { FastModelParser.parseDisplayColor($0) ?? SIMD4<Float>(0.75, 0.75, 0.75, 1.0) }
+        return raw.map(filamentColor)
     }
 
     /// `Slic3r_PE.config` is PrusaSlicer's flat profile, one `; key = value` line per
@@ -197,8 +209,7 @@ struct SlicerProject {
         return (0..<max(extruders.count, filaments.count)).map { index in
             let own = index < extruders.count ? extruders[index] : ""
             let fallback = index < filaments.count ? filaments[index] : ""
-            return FastModelParser.parseDisplayColor(own.isEmpty ? fallback : own)
-                ?? SIMD4<Float>(0.75, 0.75, 0.75, 1.0)
+            return filamentColor(own.isEmpty ? fallback : own)
         }
     }
 }
