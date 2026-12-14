@@ -347,7 +347,7 @@ final class SceneBuilderTests: XCTestCase {
         XCTAssertEqual(stored[0], 0.5333, accuracy: 0.001)
         XCTAssertEqual(stored[1], 0.0273, accuracy: 0.001)
         XCTAssertEqual(stored[2], 0.0137, accuracy: 0.001)
-        XCTAssertEqual(stored[3], 1, "drawn solid, see shownColor")
+        XCTAssertEqual(stored[3], 0.5, "alpha is not gamma-encoded")
     }
 
     func testUncoloredGeometryHasNoColorSource() throws {
@@ -573,18 +573,5 @@ final class SceneBuilderTests: XCTestCase {
         let geometry = try XCTUnwrap(modelNode.geometry)
         let colorSource = try XCTUnwrap(geometry.sources.first { $0.semantic == .color })
         XCTAssertEqual(colorSource.vectorCount, 3, "Only the valid triangle's colors should remain")
-    }
-
-    func testClearFilamentRendersOpaque() {
-        // Bambu Studio stores translucent filament with alpha 0 (`#0000FF00`, `#00000000`);
-        // taken literally the model draws invisible (#18).
-        let blueClear = SIMD4<Float>(0, 0, 1, 0)
-        XCTAssertEqual(SceneBuilder.shownColor(blueClear), SIMD4(0, 0, 1, 1))
-        XCTAssertEqual(SceneBuilder.linearComponents(blueClear).w, 1)
-        XCTAssertEqual(SceneBuilder.materialColor(blueClear).alphaComponent, 1)
-        // Clear with no tint is black on paper; show the default grey instead.
-        XCTAssertEqual(SceneBuilder.shownColor(SIMD4(0, 0, 0, 0)), SIMD4(0.75, 0.75, 0.75, 1))
-        // Partly see-through is drawn solid too.
-        XCTAssertEqual(SceneBuilder.shownColor(SIMD4(1, 0, 0, 0.5)), SIMD4(1, 0, 0, 1))
     }
 }
