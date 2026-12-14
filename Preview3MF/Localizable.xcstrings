@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@ infill" : {
+      "comment" : "Part of the print-profile line: how solid the inside of the print is. e.g. “15% infill”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -72,6 +73,7 @@
       }
     },
     "%@ mm layers" : {
+      "comment" : "Part of the print-profile line: the height of each printed layer. e.g. “0.2 mm layers”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -142,6 +144,7 @@
       }
     },
     "%@ mm nozzle" : {
+      "comment" : "Part of the print-profile line: the printer nozzle size. e.g. “0.4 mm nozzle”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -212,6 +215,7 @@
       }
     },
     "%lldh %lldm" : {
+      "comment" : "Estimated print time, hours and minutes. Keep it short; it sits in a line with other details. e.g. “2h 14m”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -282,6 +286,7 @@
       }
     },
     "%lldm" : {
+      "comment" : "Estimated print time under an hour, in minutes. e.g. “45m”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -352,6 +357,7 @@
       }
     },
     "**PreviewExtension** — Space-bar 3D preview" : {
+      "comment" : "Setup checklist in the app window. The bold word is the extension's name as macOS shows it in System Settings, so it stays in English.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -422,6 +428,7 @@
       }
     },
     "**ThumbnailExtension** — Finder icon previews" : {
+      "comment" : "Setup checklist in the app window, second item. The bold name stays in English.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -492,6 +499,7 @@
       }
     },
     "1 in %lld layers" : {
+      "comment" : "Very large G-code files are thinned so the preview stays fast. This says only one layer in every N is drawn. Appears after “simplified:”. e.g. “simplified: 1 in 3 layers”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -562,6 +570,7 @@
       }
     },
     "1 in %lld lines" : {
+      "comment" : "As above: only one printed line in every N is drawn. e.g. “simplified: 1 in 2 lines”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -632,6 +641,7 @@
       }
     },
     "3D/3dmodel.model not found in archive" : {
+      "comment" : "Error when a .3mf file is missing its main model. 3D/3dmodel.model is a file path and stays as it is.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -702,6 +712,7 @@
       }
     },
     "<1m" : {
+      "comment" : "Estimated print time shorter than one minute.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -772,6 +783,7 @@
       }
     },
     "Auto-rotate models by default" : {
+      "comment" : "Checkbox in the app's settings.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -842,6 +854,7 @@
       }
     },
     "Cannot open .3mf archive" : {
+      "comment" : "Error when a file is damaged or not really a .3mf. “Archive” means the zip file a .3mf is packed in.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -912,6 +925,7 @@
       }
     },
     "Check for Updates…" : {
+      "comment" : "Menu item in the Preview3MF app menu. Use the wording macOS uses in your language for this item in other apps.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -982,6 +996,7 @@
       }
     },
     "Check for updates automatically" : {
+      "comment" : "Checkbox in the app's settings.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1052,6 +1067,7 @@
       }
     },
     "Colors" : {
+      "comment" : "Label in the model details panel, answered by “Yes” when the file has colours. e.g. “Colors: Yes”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1122,6 +1138,7 @@
       }
     },
     "Description" : {
+      "comment" : "Label in the model details: the description the designer wrote for the model.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1192,6 +1209,7 @@
       }
     },
     "Designer" : {
+      "comment" : "Label in the model details: the person who made the model.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1262,6 +1280,7 @@
       }
     },
     "Drop a .3mf file here to preview" : {
+      "comment" : "Large hint in the empty app window, inviting you to drag a file in.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1332,6 +1351,7 @@
       }
     },
     "Enable both extensions to use Preview3MF" : {
+      "comment" : "Heading of the setup checklist in the app window.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1402,6 +1422,7 @@
       }
     },
     "Estimate" : {
+      "comment" : "Label in the model details, followed by the slicer's estimated print time and filament. e.g. “Estimate: 2h 14m · 38 g”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1472,6 +1493,7 @@
       }
     },
     "Filament" : {
+      "comment" : "Label in the model details, followed by the filament colours and types.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1542,6 +1564,7 @@
       }
     },
     "Hide Model Info" : {
+      "comment" : "Menu item in the View menu (⌘I). Title Case, as macOS menus are in English; use your language's menu style.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1612,6 +1635,7 @@
       }
     },
     "Hide model info" : {
+      "comment" : "Tooltip on the ⓘ button over the 3D view, when the info is showing.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1682,6 +1706,7 @@
       }
     },
     "Next plate" : {
+      "comment" : "Tooltip on the › arrow that moves to the next build plate in a multi-plate project. A “plate” is one bed of the 3D printer.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1752,6 +1777,7 @@
       }
     },
     "no infill" : {
+      "comment" : "A large G-code file was thinned and its infill (inside fill) isn't drawn. Appears after “simplified:”. e.g. “simplified: no infill”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1822,6 +1848,7 @@
       }
     },
     "no inner walls" : {
+      "comment" : "As above: the inner walls aren't drawn. e.g. “simplified: no inner walls, 1 in 2 lines”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1892,6 +1919,7 @@
       }
     },
     "Objects" : {
+      "comment" : "Label in the model details: how many separate objects the file holds. e.g. “Objects: 3”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -1962,6 +1990,7 @@
       }
     },
     "Open Quick Look Extensions in System Settings" : {
+      "comment" : "Button under the setup checklist that opens System Settings. “Quick Look” is Apple's name for the Space-bar preview; use Apple's term in your language.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2032,6 +2061,7 @@
       }
     },
     "Pause rotation" : {
+      "comment" : "Tooltip on the pause button; the model spins slowly until you pause it.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2102,6 +2132,7 @@
       }
     },
     "Plate %lld/%lld" : {
+      "comment" : "Shows which build plate you're looking at, out of how many. e.g. “Plate 2/5”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2172,6 +2203,7 @@
       }
     },
     "Previous plate" : {
+      "comment" : "Tooltip on the ‹ arrow that goes back one build plate.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2242,6 +2274,7 @@
       }
     },
     "Print" : {
+      "comment" : "Label in the model details, followed by the print profile. e.g. “Print: Bambu Lab P1S · 0.4 mm nozzle · 15% infill”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2312,6 +2345,7 @@
       }
     },
     "Report a Problem…" : {
+      "comment" : "Menu item in the Help menu; opens a GitHub issue form.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2382,6 +2416,7 @@
       }
     },
     "Report a problem" : {
+      "comment" : "Small link at the bottom of the app window. Same as the menu item.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2452,6 +2487,7 @@
       }
     },
     "Resume rotation" : {
+      "comment" : "Tooltip on the play button that starts the model spinning again.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2522,6 +2558,7 @@
       }
     },
     "Show Model Info" : {
+      "comment" : "Menu item in the View menu (⌘I) when the info is hidden. Title Case as in English menus.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2592,6 +2629,7 @@
       }
     },
     "Show model info" : {
+      "comment" : "Tooltip on the ⓘ button when the info is hidden.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2662,6 +2700,7 @@
       }
     },
     "Size (mm)" : {
+      "comment" : "Label in the model details: width × depth × height in millimetres. e.g. “Size (mm): 120 × 80 × 45”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2732,6 +2771,7 @@
       }
     },
     "Star on GitHub" : {
+      "comment" : "Help menu item and footer link. “Star” is GitHub's like button; many languages keep “star” or use GitHub's own translation.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2802,6 +2842,7 @@
       }
     },
     "Start 3D previews spinning automatically; you can always pause or resume inside a preview." : {
+      "comment" : "Explanation under the auto-rotate checkbox in settings.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2872,6 +2913,7 @@
       }
     },
     "Supports" : {
+      "comment" : "In the print-profile line: the print uses support material (temporary scaffolding under overhangs). e.g. “PLA · 15% infill · Supports”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -2942,6 +2984,7 @@
       }
     },
     "Then press Space on any .3mf file in Finder." : {
+      "comment" : "Second line of the empty-window hint.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -3012,6 +3055,7 @@
       }
     },
     "Title" : {
+      "comment" : "Label in the model details: the model's name.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -3082,6 +3126,7 @@
       }
     },
     "Triangles" : {
+      "comment" : "Label in the model details: how many triangles the 3D mesh is made of. e.g. “Triangles: 124,560”",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -3152,6 +3197,7 @@
       }
     },
     "Updates are verified against Preview3MF's signing key before they install." : {
+      "comment" : "Small print under the update checkbox in settings.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -3222,6 +3268,7 @@
       }
     },
     "XML parsing failed: %@" : {
+      "comment" : "Error when the model data inside the file is broken. %@ is a technical message, usually English.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -3292,6 +3339,7 @@
       }
     },
     "Yes" : {
+      "comment" : "Value next to “Colors” in the model details. e.g. “Colors: Yes”",
       "localizations" : {
         "af" : {
           "stringUnit" : {

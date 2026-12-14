@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "3D Manufacturing Format" : {
+      "comment" : "Kind of file shown in Finder's Get Info and column view for .3mf files. 3MF's official name; keep it if your language has no common translation.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -72,6 +73,7 @@
       }
     },
     "CFBundleDisplayName" : {
+      "comment" : "The Space-bar preview's name in System Settings → Privacy & Security → Extensions → Quick Look. The setup checklist in the app refers to it as PreviewExtension, so most languages keep that.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -147,7 +149,20 @@
         }
       }
     },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "PreviewExtension"
+          }
+        }
+      }
+    },
     "G-code" : {
+      "comment" : "Kind of file shown in Finder for .gcode files. A technical name; usually stays as is.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -213,6 +228,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "G-code 刀路文件 (.gcode)"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright" : {
+      "comment" : "Copyright (human-readable)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : ""
           }
         }
       }

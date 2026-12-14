@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "3D Manufacturing Format" : {
+      "comment" : "Kind of file shown in Finder's Get Info and column view for .3mf files. 3MF's official name; keep it if your language has no common translation.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -72,7 +73,8 @@
       }
     },
     "CFBundleDisplayName" : {
-      "comment" : "Bundle display name",
+      "comment" : "The app's name in Finder and the Dock. Keep it as Preview3MF.",
+      "extractionState" : "stale",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -149,7 +151,7 @@
       }
     },
     "CFBundleName" : {
-      "comment" : "Bundle name",
+      "comment" : "The app's short name, used by macOS in menus. Keep it as Preview3MF.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -226,6 +228,7 @@
       }
     },
     "G-code" : {
+      "comment" : "Kind of file shown in Finder for .gcode files. A technical name; usually stays as is.",
       "localizations" : {
         "af" : {
           "stringUnit" : {
@@ -291,6 +294,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "G-code 刀路文件 (.gcode)"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright" : {
+      "comment" : "Copyright (human-readable)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : ""
           }
         }
       }
