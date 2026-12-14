@@ -149,18 +149,6 @@
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "PreviewExtension"
-          }
-        }
-      }
-    },
     "G-code" : {
       "comment" : "Kind of file shown in Finder for .gcode files. A technical name; usually stays as is.",
       "localizations" : {
@@ -228,18 +216,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "G-code 刀路文件 (.gcode)"
-          }
-        }
-      }
-    },
-    "NSHumanReadableCopyright" : {
-      "comment" : "Copyright (human-readable)",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : ""
           }
         }
       }
