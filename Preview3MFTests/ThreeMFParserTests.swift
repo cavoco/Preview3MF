@@ -1347,6 +1347,33 @@ final class ThreeMFParserTests: XCTestCase {
         XCTAssertEqual(result.items[0].mesh.uniformColor, SIMD4<Float>(1, 0, 0, 1))
     }
 
+    func testTranslucentFilamentColoursDrawSolid() throws {
+        // Bambu Studio writes clear filament as fully transparent black and translucent ones
+        // with partial alpha; drawn as-is, a clear-PETG model vanishes from the preview.
+        let result = try parseArchive(makeSlicerProjectArchive(
+            filamentColours: ["#00000000", "#FF000080"],
+            objects: [(id: 2, extruder: 1, components: [10]),
+                      (id: 3, extruder: 2, components: [11])],
+            meshes: [10, 11],
+            plates: [[2, 3]]
+        ))
+        XCTAssertEqual(result.items.map(\.mesh.uniformColor), [
+            SIMD4<Float>(0.75, 0.75, 0.75, 1),  // clear: no hue to keep, so the default grey
+            SIMD4<Float>(1, 0, 0, 1),           // translucent red: its colour, made opaque
+        ])
+    }
+
+    func testFilamentColourKeepsHueAndDropsAlpha() {
+        XCTAssertEqual(SlicerProject.filamentColor("#00FF00"), SIMD4<Float>(0, 1, 0, 1))
+        XCTAssertEqual(SlicerProject.filamentColor("#00FF0040"), SIMD4<Float>(0, 1, 0, 1))
+        XCTAssertEqual(SlicerProject.filamentColor("#0000FF00"), SIMD4<Float>(0, 0, 1, 1),
+                       "zero alpha with a hue keeps the hue")
+        XCTAssertEqual(SlicerProject.filamentColor("#00000000"), SIMD4<Float>(0.75, 0.75, 0.75, 1))
+        XCTAssertEqual(SlicerProject.filamentColor("#000000"), SIMD4<Float>(0, 0, 0, 1),
+                       "opaque black filament stays black")
+        XCTAssertEqual(SlicerProject.filamentColor("not a colour"), SIMD4<Float>(0.75, 0.75, 0.75, 1))
+    }
+
     func testPartFilamentColoursOutrankTheObjects() throws {
         // One object printed in three filaments: each part names its own slot, and a part
         // left at 0 prints with the object's.
