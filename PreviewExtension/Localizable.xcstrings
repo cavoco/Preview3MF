@@ -932,7 +932,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "her %lld katmandan 1"
+            "value" : "her %lld katmanda 1"
           }
         },
         "zh-Hans" : {
@@ -1002,7 +1002,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "her %lld çizgiden 1"
+            "value" : "her %lld çizgide 1"
           }
         },
         "zh-Hans" : {
@@ -1352,7 +1352,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilgiyi daralt"
+            "value" : "Bilgileri daralt"
           }
         },
         "zh-Hans" : {
@@ -2052,7 +2052,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm bilgiyi göster"
+            "value" : "Tüm bilgileri göster"
           }
         },
         "zh-Hans" : {

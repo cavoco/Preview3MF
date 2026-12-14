@@ -550,7 +550,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "her %lld katmandan 1"
+            "value" : "her %lld katmanda 1"
           }
         },
         "zh-Hans" : {
@@ -620,7 +620,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "her %lld çizgiden 1"
+            "value" : "her %lld çizgide 1"
           }
         },
         "zh-Hans" : {
@@ -1390,7 +1390,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preview3MF'i kullanmak için iki uzantıyı da etkinleştirin"
+            "value" : "Preview3MF'i kullanmak için iki genişletmeyi de etkinleştirin"
           }
         },
         "zh-Hans" : {
@@ -1460,7 +1460,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tahmin"
+            "value" : "Tahmini süre"
           }
         },
         "zh-Hans" : {
@@ -2020,7 +2020,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hızlı Bakış uzantılarını Sistem Ayarları'nda aç"
+            "value" : "Göz At genişletmelerini Sistem Ayarları'nda aç"
           }
         },
         "zh-Hans" : {
@@ -2860,7 +2860,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "3D önizlemeler otomatik olarak dönmeye başlar; dönmeyi önizlemede istediğiniz zaman duraklatıp sürdürebilirsiniz."
+            "value" : "3D önizlemeleri otomatik olarak dönmeye başlat; dönmeyi önizlemede istediğiniz zaman duraklatıp sürdürebilirsiniz."
           }
         },
         "zh-Hans" : {
