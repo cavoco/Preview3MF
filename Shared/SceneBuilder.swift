@@ -352,15 +352,28 @@ final class SceneBuilder {
     /// working space itself, but takes vertex colours as already linear, so those are
     /// converted here; left alone they render washed out.
     static func linearComponents(_ color: SIMD4<Float>) -> SIMD4<Float> {
+        let color = shownColor(color)
         func channel(_ c: Float) -> Float {
             c <= 0.04045 ? c / 12.92 : powf((c + 0.055) / 1.055, 2.4)
         }
-        return SIMD4(channel(color.x), channel(color.y), channel(color.z), color.w)
+        return SIMD4(channel(color.x), channel(color.y), channel(color.z), 1)
     }
 
     /// A whole-mesh colour as a material colour; renders as the same values do as
     /// vertex colours.
     static func materialColor(_ color: SIMD4<Float>) -> NSColor {
-        NSColor(srgbRed: CGFloat(color.x), green: CGFloat(color.y), blue: CGFloat(color.z), alpha: CGFloat(color.w))
+        let color = shownColor(color)
+        return NSColor(srgbRed: CGFloat(color.x), green: CGFloat(color.y), blue: CGFloat(color.z), alpha: 1)
+    }
+
+    /// Everything is drawn solid. Bambu Studio stores translucent filament with alpha 0
+    /// (`#0000FF00` for clear blue), which taken literally draws nothing at all, and a
+    /// see-through mesh without depth sorting looks broken anyway. Clear with no tint
+    /// (`#00000000`) would come out black, so it gets the default grey instead.
+    static func shownColor(_ color: SIMD4<Float>) -> SIMD4<Float> {
+        if color.w == 0, color.x == 0, color.y == 0, color.z == 0 {
+            return SIMD4(0.75, 0.75, 0.75, 1)
+        }
+        return SIMD4(color.x, color.y, color.z, 1)
     }
 }
