@@ -57,6 +57,12 @@
             "value" : "Формат 3D-производства (.3mf)"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D Üretim Biçimi (.3mf)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -127,6 +133,12 @@
             "value" : "PreviewExtension"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PreviewExtension"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -189,6 +201,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Файл G-кода (.gcode)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "G-code dosyası (.gcode)"
           }
         },
         "zh-Hans" : {

@@ -57,6 +57,12 @@
             "value" : "заполнение %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dolgu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -119,6 +125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "слои %@ мм"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm katman"
           }
         },
         "zh-Hans" : {
@@ -185,6 +197,12 @@
             "value" : "сопло %@ мм"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm nozül"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -247,6 +265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ треуг."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ üçgen"
           }
         },
         "zh-Hans" : {
@@ -446,6 +470,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld слоя"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld katman"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld katman"
                 }
               }
             }
@@ -659,6 +701,24 @@
             }
           }
         },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nesne"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nesne"
+                }
+              }
+            }
+          }
+        },
         "zh-Hans" : {
           "variations" : {
             "plural" : {
@@ -729,6 +789,12 @@
             "value" : "%1$lld ч %2$lld мин"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sa %2$lld dk"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -791,6 +857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld мин"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dk"
           }
         },
         "zh-Hans" : {
@@ -857,6 +929,12 @@
             "value" : "1 из %lld слоёв"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "her %lld katmandan 1"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -919,6 +997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 из %lld линий"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "her %lld çizgiden 1"
           }
         },
         "zh-Hans" : {
@@ -985,6 +1069,12 @@
             "value" : "В архиве не найден 3D/3dmodel.model"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D/3dmodel.model arşivde bulunamadı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1047,6 +1137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "<1 мин"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 dk"
           }
         },
         "zh-Hans" : {
@@ -1113,6 +1209,12 @@
             "value" : "автор: %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tarafından"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1175,6 +1277,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удаётся открыть архив .3mf"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".3mf arşivi açılamıyor"
           }
         },
         "zh-Hans" : {
@@ -1241,6 +1349,12 @@
             "value" : "Свернуть сведения"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilgiyi daralt"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1303,6 +1417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скрыть сведения о модели"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model bilgisini gizle"
           }
         },
         "zh-Hans" : {
@@ -1369,6 +1489,12 @@
             "value" : "Слой"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katman"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1431,6 +1557,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Следующий стол"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki plaka"
           }
         },
         "zh-Hans" : {
@@ -1497,6 +1629,12 @@
             "value" : "без заполнения"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dolgu yok"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1559,6 +1697,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "без внутренних стенок"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iç duvar yok"
           }
         },
         "zh-Hans" : {
@@ -1625,6 +1769,12 @@
             "value" : "Остановить вращение"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönmeyi duraklat"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1687,6 +1837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Стол %1$lld/%2$lld"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaka %1$lld/%2$lld"
           }
         },
         "zh-Hans" : {
@@ -1753,6 +1909,12 @@
             "value" : "Предыдущий стол"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki plaka"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1815,6 +1977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Продолжить вращение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönmeyi sürdür"
           }
         },
         "zh-Hans" : {
@@ -1881,6 +2049,12 @@
             "value" : "Показать все сведения"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm bilgiyi göster"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1943,6 +2117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать сведения о модели"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model bilgisini göster"
           }
         },
         "zh-Hans" : {
@@ -2009,6 +2189,12 @@
             "value" : "упрощено: %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sadeleştirildi: %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2073,6 +2259,12 @@
             "value" : "Поддержки"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destekler"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2135,6 +2327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ошибка разбора XML: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XML ayrıştırılamadı: %@"
           }
         },
         "zh-Hans" : {

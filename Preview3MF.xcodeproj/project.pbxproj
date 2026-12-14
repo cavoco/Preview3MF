@@ -372,6 +372,7 @@
 				nl,
 				"pt-PT",
 				ru,
+				tr,
 				"zh-Hans",
 			);
 			mainGroup = A900000001;

@@ -51,7 +51,7 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
 - **Drag-and-drop** — drop `.3mf` files into the host app for inline preview
 - **Info on or off** — the ⓘ button, or **View → Hide Model Info** (⌘I) in the app; the app's choice
   also decides whether Space-bar previews open with the info showing
-- **Languages** — English, German, Dutch, French, Spanish, Italian, Portuguese (Portugal), Russian,
+- **Languages** — English, German, Dutch, French, Spanish, Italian, Portuguese (Portugal), Russian, Turkish,
   Finnish, Afrikaans and Simplified Chinese, following your Mac's language
 - **Automatic updates** — signed updates delivered through Sparkle
 - **Help links** — star the project or report a problem from the Help menu or the foot of the

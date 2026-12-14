@@ -57,6 +57,12 @@
             "value" : "заполнение %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dolgu"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -119,6 +125,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "слои %@ мм"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm katman"
           }
         },
         "zh-Hans" : {
@@ -185,6 +197,12 @@
             "value" : "сопло %@ мм"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mm nozül"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -247,6 +265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld ч %2$lld мин"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld sa %2$lld dk"
           }
         },
         "zh-Hans" : {
@@ -313,6 +337,12 @@
             "value" : "%lld мин"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dk"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -375,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "**PreviewExtension** — 3D-просмотр по пробелу"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**PreviewExtension** — Boşluk tuşuyla 3D önizleme"
           }
         },
         "zh-Hans" : {
@@ -441,6 +477,12 @@
             "value" : "**ThumbnailExtension** — миниатюры в значках Finder"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**ThumbnailExtension** — Finder simgelerinde önizleme"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -503,6 +545,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 из %lld слоёв"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "her %lld katmandan 1"
           }
         },
         "zh-Hans" : {
@@ -569,6 +617,12 @@
             "value" : "1 из %lld линий"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "her %lld çizgiden 1"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -631,6 +685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "В архиве не найден 3D/3dmodel.model"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D/3dmodel.model arşivde bulunamadı"
           }
         },
         "zh-Hans" : {
@@ -697,6 +757,12 @@
             "value" : "<1 мин"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 dk"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -759,6 +825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Автоматически вращать модели по умолчанию"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelleri varsayılan olarak otomatik döndür"
           }
         },
         "zh-Hans" : {
@@ -825,6 +897,12 @@
             "value" : "Не удаётся открыть архив .3mf"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".3mf arşivi açılamıyor"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -887,6 +965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверить обновления…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeleri Denetle…"
           }
         },
         "zh-Hans" : {
@@ -953,6 +1037,12 @@
             "value" : "Автоматически проверять обновления"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeleri otomatik olarak denetle"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1015,6 +1105,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цвета"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renkler"
           }
         },
         "zh-Hans" : {
@@ -1081,6 +1177,12 @@
             "value" : "Описание"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açıklama"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1143,6 +1245,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Автор"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasarımcı"
           }
         },
         "zh-Hans" : {
@@ -1209,6 +1317,12 @@
             "value" : "Перетащите сюда файл .3mf для просмотра"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önizlemek için buraya bir .3mf dosyası bırakın"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1271,6 +1385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Включите оба расширения, чтобы пользоваться Preview3MF"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF'i kullanmak için iki uzantıyı da etkinleştirin"
           }
         },
         "zh-Hans" : {
@@ -1337,6 +1457,12 @@
             "value" : "Оценка"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahmin"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1399,6 +1525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Филамент"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filament"
           }
         },
         "zh-Hans" : {
@@ -1465,6 +1597,12 @@
             "value" : "Скрыть сведения о модели"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model Bilgisini Gizle"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1527,6 +1665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скрыть сведения о модели"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model bilgisini gizle"
           }
         },
         "zh-Hans" : {
@@ -1593,6 +1737,12 @@
             "value" : "Следующий стол"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonraki plaka"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1655,6 +1805,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "без заполнения"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dolgu yok"
           }
         },
         "zh-Hans" : {
@@ -1721,6 +1877,12 @@
             "value" : "без внутренних стенок"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iç duvar yok"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1783,6 +1945,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Объекты"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nesneler"
           }
         },
         "zh-Hans" : {
@@ -1849,6 +2017,12 @@
             "value" : "Открыть расширения Быстрого просмотра в Системных настройках"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızlı Bakış uzantılarını Sistem Ayarları'nda aç"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1911,6 +2085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Остановить вращение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönmeyi duraklat"
           }
         },
         "zh-Hans" : {
@@ -1977,6 +2157,12 @@
             "value" : "Стол %1$lld/%2$lld"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaka %1$lld/%2$lld"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2039,6 +2225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Предыдущий стол"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önceki plaka"
           }
         },
         "zh-Hans" : {
@@ -2105,6 +2297,12 @@
             "value" : "Печать"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baskı"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2167,6 +2365,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сообщить о проблеме…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun Bildir…"
           }
         },
         "zh-Hans" : {
@@ -2233,6 +2437,12 @@
             "value" : "Сообщить о проблеме"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun bildir"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2295,6 +2505,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Продолжить вращение"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dönmeyi sürdür"
           }
         },
         "zh-Hans" : {
@@ -2361,6 +2577,12 @@
             "value" : "Показать сведения о модели"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model Bilgisini Göster"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2423,6 +2645,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать сведения о модели"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model bilgisini göster"
           }
         },
         "zh-Hans" : {
@@ -2489,6 +2717,12 @@
             "value" : "Размер (мм)"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boyut (mm)"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2551,6 +2785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поставить звезду на GitHub"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub'da yıldız ver"
           }
         },
         "zh-Hans" : {
@@ -2617,6 +2857,12 @@
             "value" : "3D-просмотр начинает вращаться автоматически; вращение всегда можно остановить или продолжить в окне просмотра."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D önizlemeler otomatik olarak dönmeye başlar; dönmeyi önizlemede istediğiniz zaman duraklatıp sürdürebilirsiniz."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2679,6 +2925,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поддержки"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destekler"
           }
         },
         "zh-Hans" : {
@@ -2745,6 +2997,12 @@
             "value" : "Затем выберите любой файл .3mf в Finder и нажмите пробел."
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ardından Finder'da bir .3mf dosyası seçip Boşluk tuşuna basın."
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2807,6 +3065,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Название"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlık"
           }
         },
         "zh-Hans" : {
@@ -2873,6 +3137,12 @@
             "value" : "Треугольники"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üçgenler"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2935,6 +3205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перед установкой обновления проверяются ключом подписи Preview3MF."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemeler yüklenmeden önce Preview3MF'in imza anahtarıyla doğrulanır."
           }
         },
         "zh-Hans" : {
@@ -3001,6 +3277,12 @@
             "value" : "Ошибка разбора XML: %@"
           }
         },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XML ayrıştırılamadı: %@"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3063,6 +3345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Да"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evet"
           }
         },
         "zh-Hans" : {
