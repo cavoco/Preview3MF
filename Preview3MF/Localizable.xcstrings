@@ -934,7 +934,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tarkista päivitykset…"
+            "value" : "Etsi päivityksiä…"
           }
         },
         "fr" : {
@@ -946,7 +946,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controlla aggiornamenti…"
+            "value" : "Verifica aggiornamenti…"
           }
         },
         "nl" : {
@@ -964,7 +964,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверить обновления…"
+            "value" : "Проверить наличие обновлений…"
           }
         },
         "tr" : {
@@ -1978,7 +1978,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir las extensiones de Vista Rápida en Ajustes del Sistema"
+            "value" : "Abrir las extensiones de Vista rápida en Ajustes del Sistema"
           }
         },
         "fi" : {
@@ -2002,13 +2002,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open de Snelle weergave-extensies in Systeeminstellingen"
+            "value" : "Open de extensies voor ‘Geef snel weer’ in Systeeminstellingen"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir as extensões de Visualização Rápida nas Definições do Sistema"
+            "value" : "Abrir as extensões de Vista rápida nas Definições do Sistema"
           }
         },
         "ru" : {
