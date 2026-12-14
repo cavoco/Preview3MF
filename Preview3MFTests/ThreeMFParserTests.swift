@@ -1006,6 +1006,61 @@ final class ThreeMFParserTests: XCTestCase {
         return try ThreeMFParser.parse(fileAt: url)
     }
 
+    // MARK: - Sliced packages (.gcode.3mf)
+
+    /// Shaped like Bambu Studio's "Export plate sliced file": an empty model, and each
+    /// plate's print under Metadata/.
+    private func makeSlicedArchive(plates: [Int: Data]) -> Data {
+        let model = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+            + "<model unit=\"millimeter\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\">"
+            + "<metadata name=\"Application\">BambuStudio-01.07.08.02</metadata><resources></resources><build/></model>"
+        var entries: [MiniZIP.Entry] = [.init(path: "3D/3dmodel.model", data: Data(model.utf8))]
+        for (plate, gcode) in plates.sorted(by: { $0.key < $1.key }) {
+            entries.append(.init(path: "Metadata/plate_\(plate).gcode", data: gcode))
+            entries.append(.init(path: "Metadata/plate_\(plate).gcode.md5", data: Data("0".utf8)))
+        }
+        return MiniZIP.createArchive(entries: entries)
+    }
+
+    private func colourCubeGCode() throws -> Data {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/colour-cube.gcode")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "fixture missing")
+        return try Data(contentsOf: url)
+    }
+
+    func testSlicedPackageHasNoMeshButCarriesItsPrint() throws {
+        let gcode = try colourCubeGCode()
+        let url = try writeTempFile(makeSlicedArchive(plates: [1: gcode]))
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        // No mesh at all: the model parse fails, and the print is what is left to show.
+        XCTAssertThrowsError(try ThreeMFParser.parse(fileAt: url))
+        XCTAssertEqual(try ThreeMFParser.slicedPlates(fileAt: url), [1])
+        let path = try ThreeMFParser.slicedToolpath(fileAt: url, plate: 1)
+        let direct = try GCodeParser.parse(gcode)
+        XCTAssertGreaterThan(path.segmentCount, 1000)
+        XCTAssertEqual(path.points, direct.points)
+        XCTAssertEqual(path.layers, direct.layers)
+    }
+
+    func testSlicedPlatesAreNumberedNotListed() throws {
+        let gcode = Data("G1 X1 Y1 E1\n".utf8)
+        let url = try writeTempFile(makeSlicedArchive(plates: [10: gcode, 2: gcode, 1: gcode]))
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertEqual(try ThreeMFParser.slicedPlates(fileAt: url), [1, 2, 10])
+        XCTAssertNil(ThreeMFParser.slicedPlateNumber("Metadata/plate_1.gcode.md5"))
+        XCTAssertNil(ThreeMFParser.slicedPlateNumber("Metadata/plate_1.png"))
+    }
+
+    func testProjectWithoutGCodeHasNoSlicedPlates() throws {
+        let url = try writeTempFile(makeSlicerProjectArchive(
+            filamentColours: ["#FF0000"], objects: [(id: 2, extruder: 1, components: [10])],
+            meshes: [10], plates: [[2]]))
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertEqual(try ThreeMFParser.slicedPlates(fileAt: url), [])
+    }
+
     func testPaintColorDecodesToFilamentSlot() {
         func slot(_ value: String) -> UInt8 {
             Array(value.utf8).withUnsafeBufferPointer(FastModelParser.paintSlot)

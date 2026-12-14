@@ -259,6 +259,47 @@ final class ThreeMFParser {
         return nil
     }
 
+    // MARK: - Sliced packages
+
+    /// The plates a sliced package carries G-code for, in order.
+    ///
+    /// Bambu Studio and OrcaSlicer write each sliced plate's print as `Metadata/plate_N.gcode`.
+    /// A `.gcode.3mf` (what is sent to the printer, and kept on its SD card) usually holds
+    /// that and no mesh at all, so the print is the only thing there is to show.
+    static func slicedPlates(fileAt url: URL) throws -> [Int] {
+        try openArchive(fileAt: url).compactMap { entry in
+            entry.type == .file ? slicedPlateNumber(entry.path) : nil
+        }.sorted()
+    }
+
+    /// `Metadata/plate_3.gcode` → 3.
+    static func slicedPlateNumber(_ path: String) -> Int? {
+        let prefix = "Metadata/plate_", suffix = ".gcode"
+        guard path.hasPrefix(prefix), path.hasSuffix(suffix) else { return nil }
+        return Int(path.dropFirst(prefix.count).dropLast(suffix.count))
+    }
+
+    /// The print on plate `plate`, read straight out of the package without unpacking it.
+    static func slicedToolpath(fileAt url: URL, plate: Int,
+                               segmentLimit: Int = .max) throws -> GCodeToolpath {
+        let archive = try openArchive(fileAt: url)
+        guard let entry = archive["Metadata/plate_\(plate).gcode"], entry.type == .file else {
+            throw GCodeParser.ParseError.unreadable
+        }
+        /// Ends the extraction early once the parser has seen enough.
+        struct Stop: Error {}
+        return try GCodeParser.parse(segmentLimit: segmentLimit) { consume in
+            do {
+                _ = try archive.extract(entry, bufferSize: 1 << 20) { chunk in
+                    if !consume(chunk) { throw Stop() }
+                }
+            } catch is Stop {
+            } catch {
+                throw GCodeParser.ParseError.unreadable
+            }
+        }
+    }
+
     fileprivate static func openArchive(fileAt url: URL) throws -> Archive {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }

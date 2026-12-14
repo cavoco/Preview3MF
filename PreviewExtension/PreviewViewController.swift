@@ -433,7 +433,22 @@ class PreviewViewController: NSViewController, QLPreviewingController {
                 handler(nil)
                 return
             }
-            let result = try ThreeMFParser.parse(fileAt: url)
+            let result: ParseResult
+            do {
+                result = try ThreeMFParser.parse(fileAt: url)
+            } catch {
+                guard let path = try slicedPrint(url) else { throw error }
+                self.result = nil
+                render(path)
+                handler(nil)
+                return
+            }
+            if result.items.isEmpty, let path = try slicedPrint(url) {
+                self.result = nil
+                render(path)
+                handler(nil)
+                return
+            }
             self.result = result
             pagingDirection = 1
             render(result, animated: true)
@@ -441,6 +456,21 @@ class PreviewViewController: NSViewController, QLPreviewingController {
             prefetchNextPlate()
         } catch {
             handler(error)
+        }
+    }
+
+    /// The print a sliced package carries (its first plate), for a package with no mesh to
+    /// show. Nil when it carries none; a print too big to preview still throws.
+    private func slicedPrint(_ url: URL) throws -> GCodeToolpath? {
+        guard let plate = (try? ThreeMFParser.slicedPlates(fileAt: url))?.first else { return nil }
+        do {
+            let path = try ThreeMFParser.slicedToolpath(
+                fileAt: url, plate: plate, segmentLimit: GCodeParser.previewSegmentLimit)
+            return path.segmentCount > 0 ? path : nil
+        } catch GCodeParser.ParseError.tooLarge {
+            throw GCodeParser.ParseError.tooLarge
+        } catch {
+            return nil
         }
     }
 

@@ -364,6 +364,42 @@ final class GCodeParserTests: XCTestCase {
         XCTAssertEqual(binary.filamentColors, text.filamentColors)
     }
 
+    func testStreamedGCodeMatchesWholeFile() throws {
+        // Out of a zip, chunks split lines anywhere, mid-number included.
+        let data = try Data(contentsOf: fixture("colour-cube.gcode"))
+        let whole = try GCodeParser.parse(data)
+        for size in [1, 7, 4096, 65_537] {
+            let streamed = try GCodeParser.parse { consume in
+                var offset = 0
+                while offset < data.count {
+                    let end = min(offset + size, data.count)
+                    guard consume(data.subdata(in: offset..<end)) else { return }
+                    offset = end
+                }
+            }
+            XCTAssertEqual(streamed.points, whole.points, "chunk size \(size)")
+            XCTAssertEqual(streamed.layers, whole.layers, "chunk size \(size)")
+            XCTAssertEqual(streamed.estimate, whole.estimate, "chunk size \(size)")
+        }
+    }
+
+    func testStreamedGCodeStopsAtTheSegmentLimit() throws {
+        let data = try Data(contentsOf: fixture("colour-cube.gcode"))
+        var chunksRead = 0
+        XCTAssertThrowsError(try GCodeParser.parse(segmentLimit: 100) { consume in
+            var offset = 0
+            while offset < data.count {
+                let end = min(offset + 4096, data.count)
+                chunksRead += 1
+                guard consume(data.subdata(in: offset..<end)) else { return }
+                offset = end
+            }
+        }) { error in
+            XCTAssertEqual(error as? GCodeParser.ParseError, .tooLarge)
+        }
+        XCTAssertLessThan(chunksRead, data.count / 4096, "stops reading once over the limit")
+    }
+
     func testBinaryGCodeStopsAtTheSegmentLimit() throws {
         XCTAssertThrowsError(try GCodeParser.parse(fileAt: fixture("colour-cube.bgcode"), segmentLimit: 100)) { error in
             XCTAssertEqual(error as? GCodeParser.ParseError, .tooLarge)

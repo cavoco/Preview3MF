@@ -38,7 +38,8 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   slicer shows it, or by filament for a multi-colour print. A slider down the right edge scrubs through
   the print layer by layer (drag it, or scroll over it), and the info line shows the slicer, layer
   count, size, estimated time and filament, and the print profile. Very large prints are thinned to
-  stay quick, and say so. PrusaSlicer's binary `.bgcode` works too
+  stay quick, and say so. PrusaSlicer's binary `.bgcode` works too, and so do Bambu Studio's sliced
+  `.gcode.3mf` files (what goes to the printer), which hold the print and no model
 - **Multi-object support** — handles files with multiple mesh objects (Bambu Studio, PrusaSlicer, etc.)
 - **Slicer project files** — reads Bambu Studio / OrcaSlicer projects properly: filament
   colours per object, one build plate at a time rather than every plate at once, and boolean

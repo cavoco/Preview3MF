@@ -202,6 +202,37 @@ enum GCodeParser {
         return reader.finish()
     }
 
+    /// Text G-code arriving in chunks that split lines anywhere, as it does out of a zip.
+    /// `produce` hands each chunk to its argument, and stops early when that returns false.
+    static func parse(segmentLimit: Int = .max,
+                      streaming produce: (_ consume: (Data) -> Bool) throws -> Void) throws -> GCodeToolpath {
+        var reader = Reader(segmentLimit: segmentLimit)
+        // The unfinished last line of the previous chunk.
+        var carry = Data()
+        try produce { chunk in
+            var chunk = chunk
+            if !carry.isEmpty {
+                carry.append(chunk)
+                chunk = carry
+                carry = Data()
+            }
+            guard let lastNewline = chunk.lastIndex(of: 0x0A) else {
+                carry = chunk
+                return true
+            }
+            carry = Data(chunk[chunk.index(after: lastNewline)...])
+            chunk[..<chunk.index(after: lastNewline)].withUnsafeBytes { raw in
+                reader.read(raw.bindMemory(to: UInt8.self))
+            }
+            return !reader.overLimit
+        }
+        if !carry.isEmpty, !reader.overLimit {
+            carry.withUnsafeBytes { raw in reader.read(raw.bindMemory(to: UInt8.self)) }
+        }
+        if reader.overLimit { throw ParseError.tooLarge }
+        return reader.finish()
+    }
+
     /// Seconds in a slicer duration: "1d 2h 3m 4s", "40m 26s", "33s".
     static func parseDuration(_ text: String) -> Int? {
         var total = 0
