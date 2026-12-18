@@ -153,6 +153,7 @@ the slicer embeds at the top of the file, and draw the toolpath when there isn't
 
 Full history and downloads are on the [Releases page](https://github.com/cavoco/Preview3MF/releases). Recent highlights:
 
+- **v1.2.1** — Bambu Studio's sliced `.gcode.3mf` files, with plate paging; Russian and Turkish; translucent filaments no longer draw invisible
 - **v1.2.0** — binary G-code (`.bgcode`); PrusaSlicer parts in their own filament colours; View → Hide Model Info (⌘I); eight new languages
 - **v1.1.0** — G-code previews and Finder thumbnails, with a layer slider
 - **v1.0.27** — painted colours from Bambu Studio / OrcaSlicer; grey backdrop in light mode; Finder thumbnails fill the whole card
