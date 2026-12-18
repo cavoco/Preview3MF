@@ -96,7 +96,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ mm kerrokset"
+            "value" : "kerroskorkeus %@ mm"
           }
         },
         "fr" : {
