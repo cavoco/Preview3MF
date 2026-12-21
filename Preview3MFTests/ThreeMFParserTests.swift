@@ -1053,6 +1053,21 @@ final class ThreeMFParserTests: XCTestCase {
         XCTAssertNil(ThreeMFParser.slicedPlateNumber("Metadata/plate_1.png"))
     }
 
+    func testSlicedPackageOfALaterPlateUsesThatPlatesPicture() throws {
+        let model = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+            + "<model unit=\"millimeter\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\">"
+            + "<resources></resources><build/></model>"
+        let url = try writeTempFile(MiniZIP.createArchive(entries: [
+            .init(path: "3D/3dmodel.model", data: Data(model.utf8)),
+            .init(path: "Metadata/plate_3.gcode", data: Data("G1 X1 Y1 E1\n".utf8)),
+            .init(path: "Metadata/plate_3_small.png", data: Data("small".utf8)),
+            .init(path: "Metadata/plate_3.png", data: Data("three".utf8)),
+            .init(path: "Metadata/plate_12.png", data: Data("twelve".utf8)),
+        ]))
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertEqual(try ThreeMFParser.extractEmbeddedThumbnail(fileAt: url), Data("three".utf8))
+    }
+
     func testProjectWithoutGCodeHasNoSlicedPlates() throws {
         let url = try writeTempFile(makeSlicerProjectArchive(
             filamentColours: ["#FF0000"], objects: [(id: 2, extruder: 1, components: [10])],

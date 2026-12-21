@@ -244,6 +244,14 @@ final class ThreeMFParser {
             "Metadata/plate_no_light_1.png",
             "Metadata/top_1.png",
         ])
+        // A package holding only a later plate (one plate of a project, exported sliced)
+        // has that plate's render and no plate_1.
+        let laterPlates = archive.compactMap { entry -> Int? in
+            let prefix = "Metadata/plate_", suffix = ".png"
+            guard entry.path.hasPrefix(prefix), entry.path.hasSuffix(suffix) else { return nil }
+            return Int(entry.path.dropFirst(prefix.count).dropLast(suffix.count))
+        }.sorted()
+        candidates.append(contentsOf: laterPlates.map { "Metadata/plate_\($0).png" })
 
         var seen = Set<String>()
         for path in candidates where seen.insert(path).inserted {

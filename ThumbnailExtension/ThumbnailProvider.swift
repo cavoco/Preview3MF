@@ -40,13 +40,35 @@ class ThumbnailProvider: QLThumbnailProvider {
             return
         }
 
+        // A sliced package (.gcode.3mf) has no mesh to draw. Without a picture from the
+        // slicer either, its icon is its print, as a G-code file's is.
+        let parsed = Result { try ThreeMFParser.parse(fileAt: url) }
+        if (try? parsed.get().items.isEmpty) ?? true, let path = slicedPrint(url) {
+            let scene = SceneBuilder.buildScene(from: path, showBuildPlate: false,
+                                                tubeBudget: Self.thumbnailTubeBudget)
+            handler(snapshotReply(scene, maximumSize: maximumSize, scale: scale), nil)
+            return
+        }
+
         do {
-            let result = try ThreeMFParser.parse(fileAt: url)
+            let result = try parsed.get()
             let scene = SceneBuilder.buildScene(from: result.items, showBuildPlate: false)
             handler(snapshotReply(scene, maximumSize: maximumSize, scale: scale), nil)
         } catch {
             handler(nil, error)
         }
+    }
+
+    /// The first print in a sliced package that can be drawn within a thumbnail's limits.
+    private func slicedPrint(_ url: URL) -> GCodeToolpath? {
+        for plate in (try? ThreeMFParser.slicedPlates(fileAt: url)) ?? [] {
+            if let path = try? ThreeMFParser.slicedToolpath(
+                fileAt: url, plate: plate, segmentLimit: Self.thumbnailSegmentLimit),
+               path.segmentCount > 0 {
+                return path
+            }
+        }
+        return nil
     }
 
     /// A still of the scene on a white card.
