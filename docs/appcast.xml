@@ -11,7 +11,7 @@
             <sparkle:version>35</sparkle:version>
             <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<ul><li>Open G-code in the app window</li><li>Give every sliced .gcode.3mf a Finder icon</li></ul>]]></description>
+            <description><![CDATA[<ul><li><b>G-code in the app window:</b> drop a .gcode, .bgcode or sliced .gcode.3mf file onto the Preview3MF window to see the print, with the layer slider, the print's details and plate paging. Until now the window only took .3mf models.</li><li><b>Finder icons for every sliced .gcode.3mf:</b> one the slicer saved without a picture now shows its print instead of a blank icon.</li></ul>]]></description>
             <enclosure url="https://github.com/cavoco/Preview3MF/releases/download/v1.2.2/Preview3MF-v1.2.2-universal.zip" sparkle:edSignature="RP12xwp2GWe+HjsDZfKdPmKL2Hpn1Xb2sutBi35AwLxTBvQdrz4XZPS1kFp2ovwEz1xxc9ssFBWkN274WFvWDw==" length="5822313" type="application/octet-stream"/>
         </item>
         <item>
