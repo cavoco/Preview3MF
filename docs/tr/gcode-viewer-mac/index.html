@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ücretsiz Mac G-code Görüntüleyici — Göz At'ta .gcode ve .bgcode | Preview3MF</title>
+  <meta name="description" content="Mac için ücretsiz, doğrudan Finder'da çalışan bir G-code görüntüleyici. Bir .gcode, .bgcode veya .gcode.3mf dosyasında Boşluk tuşuna basın, Göz At (Quick Look) ile dilimlenmiş baskıyı 3D olarak görün, katman katman gezin, baskı süresini ve filamentini okuyun. Dilimleyici gerekmez.">
+  <meta property="og:title" content="Ücretsiz Mac G-code Görüntüleyici — Göz At'ta .gcode ve .bgcode | Preview3MF">
+  <meta property="og:description" content="Finder'da bir .gcode, .bgcode veya .gcode.3mf dosyasında Boşluk tuşuna basın, dilimlenmiş baskıyı 3D olarak, katman katman görün. Ücretsiz ve açık kaynak.">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/gcode-preview.png">
+  <meta property="og:image:alt" content="Preview3MF, Göz At'ta bir .gcode.3mf dosyasındaki dilimlenmiş 3DBenchy'yi katman kaydırıcısı, plaka geçişi ve baskı ayrıntılarıyla gösteriyor">
+  <meta property="og:url" content="https://cavoco.github.io/Preview3MF/tr/gcode-viewer-mac/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ücretsiz Mac G-code Görüntüleyici — Göz At'ta .gcode ve .bgcode | Preview3MF">
+  <meta name="twitter:description" content="Finder'da bir .gcode, .bgcode veya .gcode.3mf dosyasında Boşluk tuşuna basın, dilimlenmiş baskıyı 3D olarak, katman katman görün. Ücretsiz ve açık kaynak.">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/gcode-preview.png">
+  <link rel="canonical" href="https://cavoco.github.io/Preview3MF/tr/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="it" href="https://cavoco.github.io/Preview3MF/it/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="nl" href="https://cavoco.github.io/Preview3MF/nl/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="fi" href="https://cavoco.github.io/Preview3MF/fi/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="tr" href="https://cavoco.github.io/Preview3MF/tr/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="af" href="https://cavoco.github.io/Preview3MF/af/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="ru" href="https://cavoco.github.io/Preview3MF/ru/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="x-default" href="https://cavoco.github.io/Preview3MF/gcode-viewer-mac/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="../../gcode-preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": "G-code viewer for Mac",
+    "description": "macOS için ücretsiz, Göz At'ın (Quick Look) içinde çalışan bir G-code görüntüleyici. Finder'da bir .gcode, .bgcode veya .gcode.3mf dosyasında Boşluk tuşuna basın, dilimlenmiş baskıyı 3D olarak görün, katmanları arasında gezin, baskı süresini ve filamentini okuyun.",
+    "inLanguage": "tr",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/gcode-preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/gcode-preview.png",
+    "url": "/Preview3MF/tr/",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Mac için ücretsiz bir G-code görüntüleyici var mı?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Preview3MF ücretsizdir ve MIT Lisansı altında açık kaynaklıdır. G-code'u Finder'dan önizler: bir .gcode, .bgcode veya .gcode.3mf dosyasında Boşluk tuşuna basın, baskıyı 3D olarak görün ve katman katman gezin." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mac'te G-code dosyası dilimleyici olmadan nasıl açılır?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Preview3MF'i kurun, Finder'da dosyayı seçin ve Boşluk tuşuna basın. Göz At, baskının katman kaydırıcılı bir 3D görünümünü açar. PrusaSlicer, Bambu Studio, OrcaSlicer veya Cura'nın açık olması da, kurulu olması da gerekmez." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hangi dilimleyicilerin G-code'uyla çalışır?",
+        "acceptedAnswer": { "@type": "Answer", "text": "PrusaSlicer, Bambu Studio, OrcaSlicer ve Cura'dan çıkan G-code ile çalışır; PrusaSlicer'ın ikili .bgcode dosyaları ile Bambu Studio ve OrcaSlicer'ın yazıcıya gönderdiği .gcode.3mf dosyaları da buna dahildir." }
+      },
+      {
+        "@type": "Question",
+        "name": "Bir G-code dosyasının baskı süresini ve filamentini görebilir miyim?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Önizlemenin bilgi satırı tahmini baskı süresini ve filamenti; yanında da yazıcıyı, nozülü, katman yüksekliğini, malzemeyi ve dolguyu, dilimleyicinin dosyaya kaydettiği şekliyle gösterir." }
+      },
+      {
+        "@type": "Question",
+        "name": "G-code'u düzenleyebilir veya yazıcıma gönderebilir mi?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Dilimlenmiş bir dosyayı kontrol etmek için bir görüntüleyicidir; düzenleyici veya dilimleyici değildir. G-code'u değiştirmez, yazıcıya da göndermez." }
+      },
+      {
+        "@type": "Question",
+        "name": "3MF modellerini de açıyor mu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Preview3MF bir 3MF görüntüleyici olarak yola çıktı: bir .3mf dosyasında Boşluk tuşuna basın, modeli filament renkleriyle görün. 3MF önizlemeleri hakkında bilgi alın." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">macOS için ücretsiz G-code görüntüleyici</div>
+      <h1>Boşluk tuşuyla açılan, Mac için G-code görüntüleyici</h1>
+      <p class="tagline">Finder'da bir <code>.gcode</code>, <code>.bgcode</code> veya <code>.gcode.3mf</code> dosyası seçip <strong>Boşluk</strong> tuşuna basın. Preview3MF dilimlenmiş baskıyı 3D olarak, <strong>katman katman</strong>, baskı süresi ve filamentiyle birlikte gösterir; dilimleyici açmanız gerekmez.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ macOS için indir</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">GitHub'da görüntüle</a>
+      </div>
+      <p class="req">Ücretsiz ve açık kaynak · Universal (Apple Silicon + Intel) · İmzalı ve noter onaylı · macOS 13+</p>
+      <div class="shot">
+        <picture>
+          <source srcset="../../gcode-preview.webp" type="image/webp">
+          <img src="../../gcode-preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="Preview3MF, Göz At'ta bir .gcode.3mf dosyasındaki dilimlenmiş 3DBenchy'yi katman kaydırıcısı, plaka geçişi ve baskı ayrıntılarıyla gösteriyor">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Boşluk tuşuna bastığınızda ne görürsünüz?</h2>
+      <p class="section-sub">Bir sayfa dolusu metin değil, yazıcıdan çıkacağı hâliyle baskının kendisi.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🧵</div><h3>3D olarak çizilmiş baskı</h3><p>Her ekstrüzyon, yazıcının kendi tablası üzerinde bir plastik şeridi olarak çizilir ve çizgi türüne göre renklendirilir (duvarlar, dolgu, destekler, üst yüzeyler); tıpkı dilimleyicinizin önizlemesindeki gibi.</p></div>
+        <div class="feature"><div class="ico">🥞</div><h3>Katman kaydırıcısı</h3><p>Kaydırıcıyı sürükleyin veya üzerinde kaydırma yapın; baskının herhangi bir katmandaki hâlini, yanında katman numarası ve yüksekliğiyle birlikte görün.</p></div>
+        <div class="feature"><div class="ico">⏱️</div><h3>Baskı süresi ve filament</h3><p>Bilgi satırı tahmini baskı süresini ve filamenti gösterir; ikisi de dilimleyicinin dosyaya yazdığı bilgilerden okunur.</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>Baskının ayarları</h3><p>Yazıcı, nozül, katman yüksekliği, malzeme ve dolgu; ayrıca katman sayısı ve baskının boyutu.</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>Finder küçük resimleri</h3><p>G-code dosyalarının simgesinde bir resim görünür: varsa dilimleyicinin dosyaya gömdüğü önizleme kullanılır, yoksa takım yolu çizilir.</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>Çevirme ve yakınlaştırma</h3><p>Baskıyı doğrudan Göz At penceresinde fare veya izleme dörtgeniyle çevirin, yakınlaştırın.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Açtığı G-code dosyaları</h2>
+      <p class="section-sub">Düz, ikili ve paketlenmiş: günümüz dilimleyicilerinin yazdığı üç tür.</p>
+      <div class="how">
+        <p><strong><code>.gcode</code> — düz G-code.</strong> PrusaSlicer, Bambu Studio, OrcaSlicer ve Cura'nın yazdığı metin dosyası.</p>
+        <p><strong><code>.bgcode</code> — PrusaSlicer ikili G-code.</strong> MK4 ve CORE One gibi yazıcılarda varsayılandır. Sıkıştırılmış olduğundan metin düzenleyicide okunabilir bir şey görünmez; Preview3MF bu dosyayı çözer ve düz G-code gibi önizler.</p>
+        <p><strong><code>.gcode.3mf</code> — Bambu Studio ve OrcaSlicer'ın dilimlenmiş dosyaları.</strong> Yazıcıya gönderilen ve SD kartında saklanan dosya. Dilimlenen her plakanın G-code'unu içerir ama 3D model içermez; bu yüzden çoğu 3MF görüntüleyici hiçbir şey göstermez. Preview3MF baskıyı gösterir; birden fazla plaka varsa plakalar arasında geçiş yapar.</p>
+        <p>Çok büyük baskılar hızlı kalması için sadeleştirilir ve önizleme nelerin atlandığını belirtir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Finder'da bir görüntüleyici ne zaman işe yarar?</h2>
+      <div class="how" style="margin-top: 36px">
+        <p><strong>Baskıdan önce.</strong> Göndermek üzere olduğunuz dosyanın gerçekten istediğiniz dosya olduğunu kontrol edin: doğru model, doğru katman yüksekliği, beklediğiniz yerlerde destekler.</p>
+        <p><strong>Bu SD kartta ne var?</strong> Eski G-code dosyalarıyla dolu bir klasör, dosya adlarıyla size hiçbir şey söylemez. Küçük resimler ve Boşluk tuşuyla açılan önizleme sayesinde her baskıyı dilimleyiciye yüklemeden görebilirsiniz.</p>
+        <p><strong>Ne kadar sürer, ne kadar filament gider?</strong> Dilimleyicinin yazdığı tahmin önizlemede yer alır; öğrenmek için yeniden dilimlemeniz gerekmez.</p>
+        <p><strong>Uygulama penceresinde de.</strong> Bir G-code dosyasını Preview3MF penceresine bırakın ve orada inceleyin; katman kaydırıcısı ve baskı ayrıntıları aynıdır.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>Kurulum</h2>
+        <p class="section-sub">Yaklaşık bir dakika sürer.</p>
+        <ol class="steps">
+          <li>En son sürümü indirin, zip arşivini açın ve <strong>Preview3MF.app</strong> uygulamasını <code>/Applications</code> (Uygulamalar) klasörüne taşıyın. Ya da Homebrew ile: <code>brew install --cask cavoco/tap/preview3mf</code></li>
+          <li>Uygulamayı bir kez açın; böylece Göz At genişletmeleri sisteme kaydedilir.</li>
+          <li><strong>Sistem Ayarları → Genel → Oturum Açma Öğeleri ve Genişletmeler</strong> bölümüne gidin, <strong>Preview3MF</strong>'in yanındaki ⓘ simgesini tıklayın ve hem <strong>PreviewExtension</strong> hem de <strong>ThumbnailExtension</strong> seçeneğini açın. macOS 13 ve 14'te bu ayar <strong>Gizlilik ve Güvenlik → Genişletmeler → Göz At</strong> altındadır.</li>
+          <li>Hepsi bu kadar. Finder'da herhangi bir <code>.3mf</code> veya G-code dosyasını seçip Boşluk tuşuna basın.</li>
+        </ol>
+        <p class="tip">💡 Göz At genişletmeyi hemen algılamazsa Göz At önbelleğini sıfırlamak için Terminal'de <code>qlmanage -r</code> komutunu çalıştırın.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>G-code görüntüleyici hakkında sorular</h2>
+      <div class="faq" style="margin-top: 36px">
+        <details>
+          <summary>Mac için ücretsiz bir G-code görüntüleyici var mı?</summary>
+          <div class="answer">
+            <p>Evet. Preview3MF ücretsizdir ve MIT Lisansı altında açık kaynaklıdır. G-code'u Finder'dan önizler: bir <code>.gcode</code>, <code>.bgcode</code> veya <code>.gcode.3mf</code> dosyasında <strong>Boşluk</strong> tuşuna basın, baskıyı 3D olarak görün ve katman katman gezin.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mac'te G-code dosyası dilimleyici olmadan nasıl açılır?</summary>
+          <div class="answer">
+            <p>Preview3MF'i kurun, Finder'da dosyayı seçin ve <strong>Boşluk</strong> tuşuna basın. Göz At, baskının katman kaydırıcılı bir 3D görünümünü açar. PrusaSlicer, Bambu Studio, OrcaSlicer veya Cura'nın açık olması da, kurulu olması da gerekmez.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Hangi dilimleyicilerin G-code'uyla çalışır?</summary>
+          <div class="answer">
+            <p>PrusaSlicer, Bambu Studio, OrcaSlicer ve Cura'dan çıkan G-code ile çalışır; PrusaSlicer'ın ikili <code>.bgcode</code> dosyaları ile Bambu Studio ve OrcaSlicer'ın yazıcıya gönderdiği <code>.gcode.3mf</code> dosyaları da buna dahildir.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Bir G-code dosyasının baskı süresini ve filamentini görebilir miyim?</summary>
+          <div class="answer">
+            <p>Evet. Önizlemenin bilgi satırı tahmini baskı süresini ve filamenti; yanında da yazıcıyı, nozülü, katman yüksekliğini, malzemeyi ve dolguyu, dilimleyicinin dosyaya kaydettiği şekliyle gösterir.</p>
+          </div>
+        </details>
+        <details>
+          <summary>G-code'u düzenleyebilir veya yazıcıma gönderebilir mi?</summary>
+          <div class="answer">
+            <p>Hayır. Dilimlenmiş bir dosyayı kontrol etmek için bir görüntüleyicidir; düzenleyici veya dilimleyici değildir. G-code'u değiştirmez, yazıcıya da göndermez.</p>
+          </div>
+        </details>
+        <details>
+          <summary>3MF modellerini de açıyor mu?</summary>
+          <div class="answer">
+            <p>Evet. Preview3MF bir 3MF görüntüleyici olarak yola çıktı: bir <code>.3mf</code> dosyasında Boşluk tuşuna basın, modeli filament renkleriyle görün. <a href="/Preview3MF/tr/">3MF önizlemeleri hakkında bilgi alın</a>.</p>
+          </div>
+        </details>
+      </div>
+      <p class="section-sub" style="margin: 40px auto 0">Preview3MF, <code>.3mf</code> modellerini de filament renkleriyle önizler. <a href="/Preview3MF/tr/">Tüm özelliklerini görün →</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Preview3MF ücretsiz ve açık kaynaklıdır; MIT Lisansı altında yayımlanır.</p>
+      <p><a href="https://github.com/cavoco/Preview3MF">GitHub</a> · <a href="https://github.com/cavoco/Preview3MF/releases/latest">Sürümler</a> · <a href="https://github.com/cavoco/Preview3MF/issues">Sorun bildir</a></p>
+      <p class="langs"><a href="/Preview3MF/gcode-viewer-mac/" hreflang="en" lang="en">English</a> <a href="/Preview3MF/de/gcode-viewer-mac/" hreflang="de" lang="de">Deutsch</a> <a href="/Preview3MF/es/gcode-viewer-mac/" hreflang="es" lang="es">Español</a> <a href="/Preview3MF/fr/gcode-viewer-mac/" hreflang="fr" lang="fr">Français</a> <a href="/Preview3MF/it/gcode-viewer-mac/" hreflang="it" lang="it">Italiano</a> <a href="/Preview3MF/nl/gcode-viewer-mac/" hreflang="nl" lang="nl">Nederlands</a> <a href="/Preview3MF/pt-br/gcode-viewer-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/Preview3MF/pt-pt/gcode-viewer-mac/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/Preview3MF/fi/gcode-viewer-mac/" hreflang="fi" lang="fi">Suomi</a> <strong>Türkçe</strong> <a href="/Preview3MF/af/gcode-viewer-mac/" hreflang="af" lang="af">Afrikaans</a> <a href="/Preview3MF/ru/gcode-viewer-mac/" hreflang="ru" lang="ru">Русский</a> <a href="/Preview3MF/zh-hans/gcode-viewer-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    </div>
+  </footer>
+</body>
+</html>

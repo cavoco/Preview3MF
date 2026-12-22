@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visor de G-code gratis para Mac — .gcode y .bgcode en Vista rápida | Preview3MF</title>
+  <meta name="description" content="Un visor de G-code gratuito para Mac que funciona desde el Finder, con Vista rápida (Quick Look). Pulsa la barra espaciadora sobre un archivo .gcode, .bgcode o .gcode.3mf para ver la impresión laminada en 3D, recorrerla capa a capa y consultar su tiempo de impresión y su filamento. Sin necesidad de laminador (slicer).">
+  <meta property="og:title" content="Visor de G-code gratis para Mac — .gcode y .bgcode en Vista rápida | Preview3MF">
+  <meta property="og:description" content="Pulsa la barra espaciadora sobre un archivo .gcode, .bgcode o .gcode.3mf en el Finder para ver la impresión laminada en 3D, capa a capa. Gratis y de código abierto.">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/gcode-preview.png">
+  <meta property="og:image:alt" content="Preview3MF mostrando un 3DBenchy laminado de un archivo .gcode.3mf en Vista rápida, con el regulador de capas, el cambio de placa y los datos de la impresión">
+  <meta property="og:url" content="https://cavoco.github.io/Preview3MF/es/gcode-viewer-mac/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Visor de G-code gratis para Mac — .gcode y .bgcode en Vista rápida | Preview3MF">
+  <meta name="twitter:description" content="Pulsa la barra espaciadora sobre un archivo .gcode, .bgcode o .gcode.3mf en el Finder para ver la impresión laminada en 3D, capa a capa. Gratis y de código abierto.">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/gcode-preview.png">
+  <link rel="canonical" href="https://cavoco.github.io/Preview3MF/es/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="it" href="https://cavoco.github.io/Preview3MF/it/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="nl" href="https://cavoco.github.io/Preview3MF/nl/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="fi" href="https://cavoco.github.io/Preview3MF/fi/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="tr" href="https://cavoco.github.io/Preview3MF/tr/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="af" href="https://cavoco.github.io/Preview3MF/af/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="ru" href="https://cavoco.github.io/Preview3MF/ru/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/gcode-viewer-mac/">
+  <link rel="alternate" hreflang="x-default" href="https://cavoco.github.io/Preview3MF/gcode-viewer-mac/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="../../gcode-preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": "G-code viewer for Mac",
+    "description": "Un visor de G-code gratuito para macOS, integrado en Vista rápida. Pulsa la barra espaciadora sobre un archivo .gcode, .bgcode o .gcode.3mf en el Finder para ver la impresión laminada en 3D, recorrer sus capas y consultar su tiempo de impresión y su filamento.",
+    "inLanguage": "es",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/gcode-preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/gcode-preview.png",
+    "url": "/Preview3MF/es/",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Hay algún visor de G-code gratuito para Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Preview3MF es gratuito y de código abierto, con licencia MIT. Previsualiza el G-code desde el Finder: pulsa la barra espaciadora sobre un archivo .gcode, .bgcode o .gcode.3mf para ver la impresión en 3D y recorrerla capa a capa." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo abrir un archivo G-code en Mac sin laminador?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Instala Preview3MF, selecciona el archivo en el Finder y pulsa la barra espaciadora. Vista rápida abre una vista 3D de la impresión con un regulador de capas. No necesitas tener PrusaSlicer, Bambu Studio, OrcaSlicer ni Cura abiertos, ni siquiera instalados." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Con el G-code de qué laminadores (slicers) funciona?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Con el G-code de PrusaSlicer, Bambu Studio, OrcaSlicer y Cura, incluidos los .bgcode binarios de PrusaSlicer y los archivos .gcode.3mf que Bambu Studio y OrcaSlicer envían a la impresora." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo ver el tiempo de impresión y el filamento de un archivo G-code?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. La línea de información de la vista previa muestra el tiempo de impresión estimado y el filamento, junto a la impresora, la boquilla, la altura de capa, el material y el relleno, tal como el laminador los registró en el archivo." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puede editar el G-code o enviarlo a mi impresora?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Es un visor para revisar un archivo laminado, no un editor ni un laminador: no modifica el G-code ni lo envía a una impresora." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿También abre modelos 3MF?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Preview3MF nació como visor 3MF: pulsa la barra espaciadora sobre un archivo .3mf para ver el modelo con los colores de su filamento. Más sobre las vistas previas de 3MF." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">Visor de G-code gratuito para macOS</div>
+      <h1>Un visor de G-code para Mac que se abre con la barra espaciadora</h1>
+      <p class="tagline">Selecciona un archivo <code>.gcode</code>, <code>.bgcode</code> o <code>.gcode.3mf</code> en el Finder y pulsa la <strong>barra espaciadora</strong>. Preview3MF muestra la impresión laminada en 3D, <strong>capa a capa</strong>, con su tiempo de impresión y su filamento, sin abrir un laminador.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ Descargar para macOS</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">Ver en GitHub</a>
+      </div>
+      <p class="req">Gratis y de código abierto · Universal (Apple Silicon + Intel) · Firmada y notarizada · macOS 13+</p>
+      <div class="shot">
+        <picture>
+          <source srcset="../../gcode-preview.webp" type="image/webp">
+          <img src="../../gcode-preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="Preview3MF mostrando un 3DBenchy laminado de un archivo .gcode.3mf en Vista rápida, con el regulador de capas, el cambio de placa y los datos de la impresión">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Qué ves al pulsar la barra espaciadora</h2>
+      <p class="section-sub">La impresión tal como saldrá de la impresora, no una página de texto.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🧵</div><h3>La impresión, dibujada en 3D</h3><p>Cada extrusión se dibuja como un cordón de plástico sobre la cama de la propia impresora, coloreado por tipo de línea (paredes, relleno, soportes, superficies superiores), tal como lo muestra la vista previa de tu laminador.</p></div>
+        <div class="feature"><div class="ico">🥞</div><h3>Un regulador de capas</h3><p>Arrastra el regulador, o desplázate sobre él, para ver cómo queda la impresión en cualquier capa, con el número y la altura de la capa al lado.</p></div>
+        <div class="feature"><div class="ico">⏱️</div><h3>Tiempo de impresión y filamento</h3><p>La línea de información indica el tiempo de impresión estimado y el filamento, leídos de lo que el laminador escribió en el archivo.</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>Los ajustes de la impresión</h3><p>La impresora, la boquilla, la altura de capa, el material y el relleno, además del número de capas y el tamaño de la impresión.</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>Miniaturas en el Finder</h3><p>Los archivos G-code tienen una imagen en su icono: la vista previa incrustada por el laminador cuando la hay y, cuando no, la trayectoria dibujada.</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>Orbita y haz zoom</h3><p>Gira la impresión y acércate con el ratón o el trackpad, en la misma ventana de Vista rápida.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Los archivos G-code que abre</h2>
+      <p class="section-sub">De texto, binario y empaquetado: los tres tipos que escriben los laminadores actuales.</p>
+      <div class="how">
+        <p><strong><code>.gcode</code>: G-code de texto.</strong> El archivo de texto que escriben PrusaSlicer, Bambu Studio, OrcaSlicer y Cura.</p>
+        <p><strong><code>.bgcode</code>: G-code binario de PrusaSlicer.</strong> El formato por defecto de impresoras como la MK4 y la CORE One. Está comprimido, así que un editor de texto no muestra nada legible; Preview3MF lo decodifica y lo previsualiza como el G-code normal.</p>
+        <p><strong><code>.gcode.3mf</code>: archivos laminados de Bambu Studio y OrcaSlicer.</strong> El archivo que se envía a la impresora y se guarda en su tarjeta SD. Contiene el G-code de cada placa laminada y ningún modelo 3D, por lo que la mayoría de los visores 3MF no muestran nada. Preview3MF muestra la impresión y pasa de una placa a otra cuando hay varias.</p>
+        <p>Las impresiones muy grandes se simplifican para mantener la fluidez, y la vista previa indica qué se ha omitido.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Cuándo ayuda tener un visor en el Finder</h2>
+      <div class="how" style="margin-top: 36px">
+        <p><strong>Antes de imprimir.</strong> Comprueba que el archivo que vas a enviar es el que querías: el modelo correcto, la altura de capa correcta, los soportes donde los esperabas.</p>
+        <p><strong>¿Qué hay en esta tarjeta SD?</strong> Una carpeta de archivos G-code antiguos no te dice nada por sus nombres. Con las miniaturas y la vista previa de la barra espaciadora puedes ver cada impresión sin cargarla en un laminador.</p>
+        <p><strong>¿Cuánto tarda y cuánto filamento gasta?</strong> La estimación que escribió el laminador está en la vista previa, así que no tienes que volver a laminar para saberlo.</p>
+        <p><strong>También en la ventana de la app.</strong> Suelta un archivo G-code sobre la ventana de Preview3MF para verlo ahí, con el mismo regulador de capas y los mismos datos de la impresión.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>Instalación</h2>
+        <p class="section-sub">Se tarda más o menos un minuto.</p>
+        <ol class="steps">
+          <li>Descarga la última versión, descomprímela y mueve <strong>Preview3MF.app</strong> a <code>/Applications</code>. O bien, con Homebrew: <code>brew install --cask cavoco/tap/preview3mf</code></li>
+          <li>Ábrela una vez: así se registran las extensiones de Vista rápida.</li>
+          <li>Ve a <strong>Ajustes del Sistema → General → Ítems de inicio y extensiones</strong>, haz clic en la ⓘ junto a <strong>Preview3MF</strong> y activa tanto <strong>PreviewExtension</strong> como <strong>ThumbnailExtension</strong>. En macOS 13 y 14 está en <strong>Privacidad y seguridad → Extensiones → Vista rápida</strong>.</li>
+          <li>Listo: pulsa la barra espaciadora sobre cualquier archivo <code>.3mf</code> o G-code en el Finder.</li>
+        </ol>
+        <p class="tip">💡 Si Vista rápida no lo detecta enseguida, ejecuta <code>qlmanage -r</code> en Terminal para restablecer la caché de Vista rápida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Preguntas sobre el visor de G-code</h2>
+      <div class="faq" style="margin-top: 36px">
+        <details>
+          <summary>¿Hay algún visor de G-code gratuito para Mac?</summary>
+          <div class="answer">
+            <p>Sí. Preview3MF es gratuito y de código abierto, con licencia MIT. Previsualiza el G-code desde el Finder: pulsa la <strong>barra espaciadora</strong> sobre un archivo <code>.gcode</code>, <code>.bgcode</code> o <code>.gcode.3mf</code> para ver la impresión en 3D y recorrerla capa a capa.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cómo abrir un archivo G-code en Mac sin laminador?</summary>
+          <div class="answer">
+            <p>Instala Preview3MF, selecciona el archivo en el Finder y pulsa la <strong>barra espaciadora</strong>. Vista rápida abre una vista 3D de la impresión con un regulador de capas. No necesitas tener PrusaSlicer, Bambu Studio, OrcaSlicer ni Cura abiertos, ni siquiera instalados.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Con el G-code de qué laminadores (slicers) funciona?</summary>
+          <div class="answer">
+            <p>Con el G-code de PrusaSlicer, Bambu Studio, OrcaSlicer y Cura, incluidos los <code>.bgcode</code> binarios de PrusaSlicer y los archivos <code>.gcode.3mf</code> que Bambu Studio y OrcaSlicer envían a la impresora.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Puedo ver el tiempo de impresión y el filamento de un archivo G-code?</summary>
+          <div class="answer">
+            <p>Sí. La línea de información de la vista previa muestra el tiempo de impresión estimado y el filamento, junto a la impresora, la boquilla, la altura de capa, el material y el relleno, tal como el laminador los registró en el archivo.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Puede editar el G-code o enviarlo a mi impresora?</summary>
+          <div class="answer">
+            <p>No. Es un visor para revisar un archivo laminado, no un editor ni un laminador: no modifica el G-code ni lo envía a una impresora.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿También abre modelos 3MF?</summary>
+          <div class="answer">
+            <p>Sí. Preview3MF nació como visor 3MF: pulsa la barra espaciadora sobre un archivo <code>.3mf</code> para ver el modelo con los colores de su filamento. <a href="/Preview3MF/es/">Más sobre las vistas previas de 3MF</a>.</p>
+          </div>
+        </details>
+      </div>
+      <p class="section-sub" style="margin: 40px auto 0">Preview3MF también previsualiza modelos <code>.3mf</code> con los colores de su filamento. <a href="/Preview3MF/es/">Descubre todo lo que hace →</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Preview3MF es gratuito y de código abierto, publicado bajo la licencia MIT.</p>
+      <p><a href="https://github.com/cavoco/Preview3MF">GitHub</a> · <a href="https://github.com/cavoco/Preview3MF/releases/latest">Versiones</a> · <a href="https://github.com/cavoco/Preview3MF/issues">Informar de un problema</a></p>
+      <p class="langs"><a href="/Preview3MF/gcode-viewer-mac/" hreflang="en" lang="en">English</a> <a href="/Preview3MF/de/gcode-viewer-mac/" hreflang="de" lang="de">Deutsch</a> <strong>Español</strong> <a href="/Preview3MF/fr/gcode-viewer-mac/" hreflang="fr" lang="fr">Français</a> <a href="/Preview3MF/it/gcode-viewer-mac/" hreflang="it" lang="it">Italiano</a> <a href="/Preview3MF/nl/gcode-viewer-mac/" hreflang="nl" lang="nl">Nederlands</a> <a href="/Preview3MF/pt-br/gcode-viewer-mac/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/Preview3MF/pt-pt/gcode-viewer-mac/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/Preview3MF/fi/gcode-viewer-mac/" hreflang="fi" lang="fi">Suomi</a> <a href="/Preview3MF/tr/gcode-viewer-mac/" hreflang="tr" lang="tr">Türkçe</a> <a href="/Preview3MF/af/gcode-viewer-mac/" hreflang="af" lang="af">Afrikaans</a> <a href="/Preview3MF/ru/gcode-viewer-mac/" hreflang="ru" lang="ru">Русский</a> <a href="/Preview3MF/zh-hans/gcode-viewer-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    </div>
+  </footer>
+</body>
+</html>
