@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="m9sMwKGgnUYRvpNPA6xim8i6-lfr7zzsQnmdZpkmvWY">
+  <title>Preview3MF — Mac'te 3MF ve G-code Önizleme: Göz At (Quick Look)</title>
+  <meta name="description" content="Mac için ücretsiz 3MF ve G-code Göz At (Quick Look) eklentisi. Finder'da Boşluk tuşuna basın: .3mf modellerini filament renkleriyle, dilimlenmiş .gcode, .bgcode ve .gcode.3mf baskılarını katman katman 3D olarak önizleyin. Üstelik her simgede gerçek küçük resimler. Dilimleyici gerekmez.">
+  <meta property="og:title" content="Preview3MF — Mac'te 3MF ve G-code Önizleme: Göz At (Quick Look)">
+  <meta property="og:description" content="Finder'da bir .3mf veya G-code dosyasını seçip Boşluk tuşuna basın, 3D önizlemesini görün: Bambu, Orca ve Prusa projelerinde modeller tam renkli, baskılar katman katman. Dilimleyici gerekmez.">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <meta property="og:image:alt" content="Preview3MF, Göz At'ta baskı tablası ızgarası üzerinde bir 3D modeli gösteriyor">
+  <meta property="og:url" content="https://cavoco.github.io/Preview3MF/tr/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preview3MF — Mac'te 3MF ve G-code Önizleme: Göz At (Quick Look)">
+  <meta name="twitter:description" content="Finder'da bir .3mf veya G-code dosyasını seçip Boşluk tuşuna basın, 3D önizlemesini görün: Bambu, Orca ve Prusa projelerinde modeller tam renkli, baskılar katman katman. Dilimleyici gerekmez.">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <link rel="canonical" href="https://cavoco.github.io/Preview3MF/tr/">
+  <link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/">
+  <link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/">
+  <link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/">
+  <link rel="alternate" hreflang="it" href="https://cavoco.github.io/Preview3MF/it/">
+  <link rel="alternate" hreflang="nl" href="https://cavoco.github.io/Preview3MF/nl/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/">
+  <link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/">
+  <link rel="alternate" hreflang="fi" href="https://cavoco.github.io/Preview3MF/fi/">
+  <link rel="alternate" hreflang="tr" href="https://cavoco.github.io/Preview3MF/tr/">
+  <link rel="alternate" hreflang="af" href="https://cavoco.github.io/Preview3MF/af/">
+  <link rel="alternate" hreflang="ru" href="https://cavoco.github.io/Preview3MF/ru/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="../preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": ["Mac için 3MF Göz At (Quick Look) eklentisi", "Mac için G-code görüntüleyici"],
+    "description": ".3mf dosyaları ve dilimlenmiş G-code için macOS Göz At (Quick Look) genişletmesi. Finder'da Boşluk tuşuna basarak her modelin 3D önizlemesini görün; Bambu Studio, OrcaSlicer ve PrusaSlicer projeleri filament renklerinizle çizilir. .gcode, .bgcode ve .gcode.3mf baskılarını da katman katman önizleyin. Her Finder simgesinde gerçek küçük resimler. Dilimleyici gerekmez.",
+    "inLanguage": "tr",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/preview.png",
+    "url": "https://cavoco.github.io/Preview3MF/tr/",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Bambu Studio veya OrcaSlicer projemdeki renkleri gösteriyor mu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Bambu Studio ve OrcaSlicer, filament paletini ve her nesnenin filament yuvasını model verilerinden ayrı olarak, .3mf dosyasının içindeki kendi dosyalarında saklar. Preview3MF bunları okur; böylece çok renkli bir model düz gri yerine sizin atadığınız renklerle önizlenir. Standart 3MF Materials & Properties uzantısını kullanan dosyalar da çalışır. Boyama fırçasıyla boyanan renkler de, PrusaSlicer'ın parça renkleri ve boyanmış renkleri de görünür." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mac'te .3mf dosyası nasıl önizlenir?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Preview3MF'i kurun, ardından Finder'da bir .3mf dosyası seçip Boşluk tuşuna basın. Göz At, modelin çevirip yakınlaştırabileceğiniz gerçek bir 3D önizlemesini açar; dilimleyiciye de, açılacak başka bir uygulamaya da gerek yoktur." }
+      },
+      {
+        "@type": "Question",
+        "name": ".3mf dosyalarım Finder'da neden küçük resim göstermiyor?",
+        "acceptedAnswer": { "@type": "Answer", "text": "macOS, .3mf dosyalarını nasıl çizeceğini kendiliğinden bilmez; bu yüzden dosyalar genel bir simgeyle görünür. Preview3MF, Finder'da düzgün bir 3MF küçük resmi çizen bir küçük resim genişletmesi ekler: dilimleyicinin gömdüğü önizleme görüntüsü varsa onu kullanır, yoksa mesh'i kendisi çizer. Simgeler hemen yenilenmezse Göz At önbelleğini sıfırlamak için Terminal'de qlmanage -r komutunu çalıştırın." }
+      },
+      {
+        "@type": "Question",
+        "name": "Bir .3mf dosyasını açmak için Bambu Studio veya PrusaSlicer gerekir mi?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Preview3MF, .3mf dosyalarını doğrudan okur; böylece Bambu Studio, PrusaSlicer veya Orca'yı açmadan bir modeli açıp inceleyebilirsiniz. Çok nesneli plakalar ve bileşen montajları dahil, bunların hepsinden dışa aktarılan dosyaları açar." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mac'te G-code dosyası önizlenebilir mi?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Finder'da PrusaSlicer, Bambu Studio, OrcaSlicer veya Cura ile oluşturulmuş bir .gcode dosyası seçip Boşluk tuşuna basın: Preview3MF takım yolunu, çizgi türüne göre renklendirilmiş baskı çizgileri olarak çizer; baskıyı katman katman gezmek için bir kaydırıcı, ayrıca tahmini baskı süresi, filament ve baskı profili de görünür. PrusaSlicer'ın ikili .bgcode dosyaları ve Bambu Studio'nun dilimlenmiş .gcode.3mf dosyaları da aynı şekilde çalışır. Finder bunlar için de küçük resim gösterir (varsa dilimleyicinin gömdüğü önizlemeyi kullanarak) ve hepsini Preview3MF penceresine bırakabilirsiniz." }
+      },
+      {
+        "@type": "Question",
+        "name": ".gcode.3mf dosyası nedir ve Mac'te nasıl açılır?",
+        "acceptedAnswer": { "@type": "Answer", "text": ".gcode.3mf dosyası, Bambu Studio veya OrcaSlicer'dan çıkan dilimlenmiş bir baskıdır: yazıcıya gönderilen ve SD kartında saklanan dosya. Dilimlenen her plakanın G-code'unu içerir ama 3D model içermez; bu yüzden çoğu 3MF görüntüleyici hiçbir şey göstermez. Preview3MF kuruluyken Finder'da dosyayı seçip Boşluk tuşuna basın: baskının kendisini görür, katmanları arasında gezer, birden fazla plaka varsa plakalar arasında geçiş yaparsınız." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mac'te .bgcode dosyası nasıl açılır?",
+        "acceptedAnswer": { "@type": "Answer", "text": ".bgcode dosyası PrusaSlicer'ın ikili G-code biçimidir; MK4 ve CORE One gibi yazıcılarda varsayılandır. Sıkıştırılmış olduğundan metin düzenleyicide okunabilir bir şey görünmez. Preview3MF bu dosyayı çözer: Finder'da bir .bgcode dosyası seçip Boşluk tuşuna basın, takım yolunu tıpkı düz bir .gcode dosyasında olduğu gibi 3D olarak ve katman kaydırıcısıyla görün." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mac için ücretsiz bir G-code görüntüleyici var mı?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet. Preview3MF ücretsiz ve açık kaynaklıdır; G-code'u dilimleyici açmadan önizler: Finder'da bir .gcode, .bgcode veya .gcode.3mf dosyası seçip Boşluk tuşuna basın, baskıyı 3D olarak görün ve katman katman gezin. Dilimlenmiş bir dosyayı kontrol etmek için bir görüntüleyicidir; düzenleyici veya dilimleyici değildir. G-code'u değiştirmez, yazıcıya da göndermez." }
+      },
+      {
+        "@type": "Question",
+        "name": "Preview3MF hangi dilimleyicilerle çalışır?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Bambu Studio, OrcaSlicer ve PrusaSlicer proje dosyaları (.3mf) filament renkleri, plakaları ve baskı ayarlarıyla önizlenir; başka uygulamalardan gelen standart 3MF dosyaları ise düz model olarak görünür. PrusaSlicer, Bambu Studio, OrcaSlicer ve Cura'dan çıkan G-code, baskının kendisi olarak önizlenir; PrusaSlicer'ın ikili .bgcode dosyaları ve Bambu Studio'nun dilimlenmiş .gcode.3mf dosyaları da buna dahildir." }
+      },
+      {
+        "@type": "Question",
+        "name": "Dilimleyiciyi açmadan bir dosyanın baskı süresini ve filament miktarını görebilir miyim?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet, dosya dilimlenmişse. Bir G-code dosyasında veya plakaları dilimlenmiş bir Bambu Studio ya da OrcaSlicer projesinde, önizlemenin bilgi satırı dilimleyicinin hesapladığı tahmini baskı süresini ve filament ağırlığını; yanında da yazıcıyı, nozülü, katman yüksekliğini, malzemeyi ve dolguyu gösterir. Dilimlenmemiş bir modelde gösterilecek bir tahmin yoktur; yalnızca boyutu ve baskı ayarları görünür." }
+      },
+      {
+        "@type": "Question",
+        "name": ".3mf dosyası nedir?",
+        "acceptedAnswer": { "@type": "Answer", "text": "3MF (3D Manufacturing Format), 3D baskı için modern bir dosya biçimidir: mesh'i renkler, malzemeler ve baskı meta verileriyle birlikte saklayan, XML içeren bir ZIP arşivi. Bambu Studio ve PrusaSlicer gibi dilimleyicilerin varsayılan proje biçimidir ve .stl dosyasından farklı olarak tek bir dosyada birden fazla nesne, renk ve birim taşıyabilir." }
+      },
+      {
+        "@type": "Question",
+        "name": "Preview3MF ücretsiz mi?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Evet; tamamen ücretsizdir ve MIT Lisansı altında açık kaynaklıdır. Sürümler sayfasındaki derlemeler imzalıdır ve Apple'ın noter onayından geçmiştir; bu yüzden Gatekeeper onları uyarı göstermeden açar." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hangi Mac'ler ve macOS sürümleri destekleniyor? macOS Tahoe'da çalışıyor mu?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Preview3MF, macOS 13 (Ventura) ve sonrasında çalışır; Sonoma, Sequoia ve geliştirmenin de sürdüğü macOS 26 Tahoe buna dahildir. Universal ikili olarak dağıtılır, yani hem Apple Silicon hem de Intel Mac'lerde yerel olarak çalışır." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">macOS Göz At (Quick Look) genişletmesi</div>
+      <h1><code style="font-size:.8em">.3mf</code> dosyalarını Mac'te anında önizleyin</h1>
+      <p class="tagline">Göz At'ın içinde çalışan bir <strong>Mac için 3MF görüntüleyici</strong>. Mac'te bir <code>.3mf</code> dosyasını açmak için <strong>Boşluk</strong> tuşuna basın ve modelin 3D önizlemesini görün; Bambu Studio, OrcaSlicer ve PrusaSlicer projeleri gerçek <strong>filament renklerinizle</strong> görünür. Aynı zamanda bir <strong>G-code görüntüleyici</strong>: dilimlenmiş <code>.gcode</code>, <code>.bgcode</code> ve <code>.gcode.3mf</code> baskıları da aynı şekilde, katman katman açılır. Dilimleyici gerekmez.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ macOS için indir</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">GitHub'da görüntüle</a>
+      </div>
+      <p class="req">Ücretsiz ve açık kaynak · Universal (Apple Silicon + Intel) · İmzalı ve noter onaylı · macOS 13+</p>
+      <div class="shot">
+        <picture>
+          <source srcset="../preview.webp" type="image/webp">
+          <img src="../preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="Preview3MF, Göz At'ta baskı tablası ızgarası üzerinde çok renkli örgü bir ren geyiğini gösteriyor">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Bir baskının içine göz atmak için gereken her şey</h2>
+      <p class="section-sub">Doğrudan Finder'da ve Göz At'ta gerçek bir 3D önizleme. Yalnızca ham mesh'leri değil, dilimleyici projelerini de anlar. Üstelik Finder'daki her simgede bir <strong>3MF küçük resmi</strong>.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🔎</div><h3>Göz At entegrasyonu</h3><p>Finder'da Boşluk tuşuna basın, model karşınızda. Uygulama açmaya gerek yok.</p></div>
+        <div class="feature"><div class="ico">🧊</div><h3>Gerçek 3D görüntü</h3><p>Düzgün aydınlatma, gölgelendirme ve malzemelerle SceneKit.</p></div>
+        <div class="feature"><div class="ico">🌀</div><h3>Otomatik döndürme</h3><p>Model dikey eksen etrafında döner, her yanını görürsünüz.</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>Etkileşimli denetimler</h3><p>Önizlemede fare veya izleme dörtgeniyle modeli çevirin, yakınlaştırın.</p></div>
+        <div class="feature"><div class="ico">🎨</div><h3>Filament renkleriniz</h3><p>Renk paletini Bambu Studio, OrcaSlicer ve PrusaSlicer projelerinden okur; parça parça atanmış renkler de boyanmış renkler de dahil. Böylece çok renkli bir model gri bir kütle gibi değil, baskının kendisi gibi görünür. Standart 3MF renk grupları da desteklenir.</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>Model bilgisi</h3><p>Boyutlar, üçgen ve nesne sayıları; dilimlenmiş Bambu Studio ve OrcaSlicer projelerinde ayrıca plaka başına tahmini baskı süresi ve filament ağırlığı.</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>Finder küçük resimleri</h3><p><code>.3mf</code>, <code>.gcode</code> ve <code>.bgcode</code> dosyaları için çizilmiş simgeler; varsa dilimleyicinin dosyaya gömdüğü önizleme kullanılır.</p></div>
+        <div class="feature"><div class="ico">🧵</div><h3>G-code önizlemeleri</h3><p>Bir <code>.gcode</code> dosyasında, ikili <code>.bgcode</code> dosyasında veya dilimlenmiş <code>.gcode.3mf</code> dosyasında Boşluk tuşuna basın: basılan her çizgiyi, dilimleyicinizdeki gibi çizgi türüne göre renklendirilmiş olarak görün ve baskıyı katman katman gezin.</p></div>
+        <div class="feature"><div class="ico">🧩</div><h3>Çoklu nesneler ve montajlar</h3><p>Bambu Studio ve PrusaSlicer dosyalarını, bileşenlerden oluşan montajları açar.</p></div>
+        <div class="feature"><div class="ico">🗂️</div><h3>Plaka plaka</h3><p>Üç plakalı bir projede plakalar, sizin verdiğiniz adlarla birer birer gösterilir; hepsi aynı anda tablaya saçılmış hâlde değil.</p></div>
+        <div class="feature"><div class="ico">🌗</div><h3>Koyu mod ve sizin diliniz</h3><p>Mac'inizin görünümüne ve diline uyar: İngilizce, Almanca, Felemenkçe, Fransızca, İspanyolca, İtalyanca, Portekizce, Rusça, Türkçe, Fince, Afrikaanca ve Çince.</p></div>
+        <div class="feature"><div class="ico">⬆️</div><h3>Otomatik güncellemeler</h3><p>Yeni sürümler kendiliğinden gelir; yüklenmeden önce imzaları doğrulanır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcode">
+    <div class="wrap">
+      <h2>Mac için G-code görüntüleyici, Göz At'ın içinde</h2>
+      <p class="section-sub">Dilimlenmiş bir baskıyı yazıcıya göndermeden önce kontrol edin; dilimleyiciyi yeniden açmanız gerekmez.</p>
+      <div class="shot" style="margin: 0 auto 44px">
+        <picture>
+          <source srcset="../gcode-preview.webp" type="image/webp">
+          <img src="../gcode-preview.png" width="1844" height="1510" loading="lazy" decoding="async"
+               alt="Preview3MF, Göz At'ta bir .gcode.3mf dosyasındaki dilimlenmiş 3DBenchy'yi katman kaydırıcısı, plaka geçişi ve baskı ayrıntılarıyla gösteriyor">
+        </picture>
+      </div>
+      <div class="how">
+        <p><strong>Bir baskıda Boşluk tuşuna basın.</strong> Finder'da bir <code>.gcode</code> dosyası seçip Boşluk tuşuna basın. Preview3MF her ekstrüzyonu, yazıcının kendi tablası üzerinde bir plastik şeridi olarak çizer ve çizgi türüne göre renklendirir (duvarlar, dolgu, destekler, üst yüzeyler); tıpkı dilimleyicinizin önizlemesindeki gibi.</p>
+        <p><strong>Katmanlar arasında gezin.</strong> Katman kaydırıcısını sürükleyin veya üzerinde kaydırma yapın; baskının herhangi bir katmandaki hâlini, yanında katman numarası ve yüksekliğiyle birlikte görün.</p>
+        <p><strong>Önemli olan rakamlar.</strong> Bilgi satırında tahmini baskı süresi ve filament, yazıcı, nozül, katman yüksekliği, malzeme ve dolgu, katman sayısı ve baskının boyutu yer alır; hepsi dilimleyicinin dosyaya yazdığı bilgilerden okunur.</p>
+        <p><strong>PrusaSlicer ikili G-code.</strong> MK4 ve CORE One'da varsayılan olan <code>.bgcode</code> dosyaları çözülür ve düz G-code gibi önizlenir.</p>
+        <p><strong>Bambu Studio ve OrcaSlicer'ın dilimlenmiş dosyaları.</strong> Bir <code>.gcode.3mf</code> dosyası, yani yazıcıya gönderilen ve SD kartında saklanan dosya, baskıyı içerir ama modeli içermez. Preview3MF baskıyı gösterir; dosyada birden fazla plaka varsa plakalar arasında geçiş yapabilirsiniz.</p>
+        <p><strong>Finder simgeleri ve uygulama penceresi.</strong> G-code dosyaları Finder'da küçük resimle görünür; dilerseniz bir dosyayı Preview3MF penceresine bırakıp orada da inceleyebilirsiniz. Çok büyük baskılar hızlı kalması için sadeleştirilir ve önizleme nelerin atlandığını belirtir.</p>
+        <p><strong>Kullandığınız dilimleyicilerden.</strong> PrusaSlicer, Bambu Studio, OrcaSlicer ve Cura'nın ürettiği G-code ile çalışır.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>Kurulum</h2>
+        <p class="section-sub">Yaklaşık bir dakika sürer.</p>
+        <ol class="steps">
+          <li>En son sürümü indirin, zip arşivini açın ve <strong>Preview3MF.app</strong> uygulamasını <code>/Applications</code> (Uygulamalar) klasörüne taşıyın. Ya da Homebrew ile: <code>brew install --cask cavoco/tap/preview3mf</code></li>
+          <li>Uygulamayı bir kez açın; böylece Göz At genişletmeleri sisteme kaydedilir.</li>
+          <li><strong>Sistem Ayarları → Genel → Oturum Açma Öğeleri ve Genişletmeler</strong> bölümüne gidin, <strong>Preview3MF</strong>'in yanındaki ⓘ simgesini tıklayın ve hem <strong>PreviewExtension</strong> hem de <strong>ThumbnailExtension</strong> seçeneğini açın. macOS 13 ve 14'te bu ayar <strong>Gizlilik ve Güvenlik → Genişletmeler → Göz At</strong> altındadır.</li>
+          <li>Hepsi bu kadar. Finder'da herhangi bir <code>.3mf</code> veya G-code dosyasını seçip Boşluk tuşuna basın.</li>
+        </ol>
+        <p class="tip">💡 Göz At genişletmeyi hemen algılamazsa Göz At önbelleğini sıfırlamak için Terminal'de <code>qlmanage -r</code> komutunu çalıştırın.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Nasıl çalışır?</h2>
+      <p class="section-sub">Bir <code>.3mf</code> dosyası, XML model verilerinden oluşan bir ZIP arşividir.</p>
+      <div class="how">
+        <p><strong>Modern bir Göz At eklentisi.</strong> Preview3MF, eski tip bir <code>.qlgenerator</code> paketi olarak değil, macOS 13 ve sonrasının kullandığı türden bir Göz At <em>uygulama genişletmesi</em> olarak gelir. Bu yüzden kurmak için <code>Library/QuickLook</code> klasörüne dosya atmazsınız; uygulamayı bir kez açmanız yeterlidir.</p>
+        <p><strong>Çıkarma ve ayrıştırma.</strong> Preview3MF, arşivdeki <code>.model</code> dosyalarını çıkarır; köşe noktalarını, üçgenleri, yapı öğelerini, malzemeleri ve meta verileri okur.</p>
+        <p><strong>Montajların çözülmesi.</strong> Bileşen referansları açılır; böylece montaj nesneleri, dönüşümleri birleştirilmiş parça mesh'lerine dönüşür.</p>
+        <p><strong>Dilimleyicinin kendi meta verileri.</strong> Bambu Studio ve OrcaSlicer; filament paletini, plaka yerleşimini ve hangi parçaların boolean kesme aracı olduğunu modelin yanındaki ayrı dosyalarda tutar. Preview3MF bunları okur; böylece nesneler doğru renkte, plaka plaka ve hiç basılması amaçlanmamış negatif parçalar olmadan görünür.</p>
+        <p><strong>Çizim.</strong> Düz gölgelendirme için yüzey başına normaller içeren SceneKit geometrisi, bir baskı tablası ızgarası, üç noktalı aydınlatma ve modeli otomatik olarak kadraja alan bir kamera oluşturur.</p>
+        <p><strong>Küçük resimler.</strong> Dilimleyiciler genellikle pakete hazır bir PNG görüntüsü gömer; küçük resim genişletmesi hızlı yol olarak bunu kullanır ve yalnızca böyle bir görüntü yoksa SceneKit'e başvurur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Sık sorulan sorular</h2>
+      <p class="section-sub">Mac'te <code>.3mf</code> ve G-code dosyalarını önizleme ve açma hakkında her şey.</p>
+      <div class="faq">
+        <details>
+          <summary>Bambu Studio veya OrcaSlicer projemdeki renkleri gösteriyor mu?</summary>
+          <div class="answer">
+            <p>Evet. Bambu Studio ve OrcaSlicer, filament paletini ve her nesnenin filament yuvasını model verilerinden ayrı olarak, <code>.3mf</code> dosyasının içindeki kendi dosyalarında saklar. Preview3MF bunları okur; böylece çok renkli bir model düz gri yerine sizin atadığınız renklerle önizlenir. Standart 3MF Materials &amp; Properties uzantısını kullanan dosyalar da çalışır.</p>
+            <p>Boyama fırçasıyla boyanan renkler de, PrusaSlicer'ın parça renkleri ve boyanmış renkleri de görünür.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mac'te .3mf dosyası nasıl önizlenir?</summary>
+          <div class="answer">
+            <p>Preview3MF'i kurun, ardından Finder'da bir <code>.3mf</code> dosyası seçip <strong>Boşluk</strong> tuşuna basın. Göz At, modelin çevirip yakınlaştırabileceğiniz gerçek bir 3D önizlemesini açar; dilimleyiciye de, açılacak başka bir uygulamaya da gerek yoktur.</p>
+          </div>
+        </details>
+        <details>
+          <summary>.3mf dosyalarım Finder'da neden küçük resim göstermiyor?</summary>
+          <div class="answer">
+            <p>macOS, <code>.3mf</code> dosyalarını nasıl çizeceğini kendiliğinden bilmez; bu yüzden dosyalar genel bir simgeyle görünür. Preview3MF, Finder'da düzgün bir <strong>3MF küçük resmi</strong> çizen bir küçük resim genişletmesi ekler: dilimleyicinin gömdüğü önizleme görüntüsü varsa onu kullanır, yoksa mesh'i kendisi çizer.</p>
+            <p>Simgeler hemen yenilenmezse Göz At önbelleğini sıfırlamak için Terminal'de <code>qlmanage -r</code> komutunu çalıştırın.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Bir .3mf dosyasını açmak için Bambu Studio veya PrusaSlicer gerekir mi?</summary>
+          <div class="answer">
+            <p>Hayır. Preview3MF, <code>.3mf</code> dosyalarını doğrudan okur; böylece Bambu Studio, PrusaSlicer veya Orca'yı açmadan bir modeli açıp inceleyebilirsiniz. Çok nesneli plakalar ve bileşen montajları dahil, bunların hepsinden dışa aktarılan dosyaları açar.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mac'te G-code dosyası önizlenebilir mi?</summary>
+          <div class="answer">
+            <p>Evet. Finder'da PrusaSlicer, Bambu Studio, OrcaSlicer veya Cura ile oluşturulmuş bir <code>.gcode</code> dosyası seçip <strong>Boşluk</strong> tuşuna basın: Preview3MF takım yolunu, çizgi türüne göre renklendirilmiş baskı çizgileri olarak çizer; baskıyı katman katman gezmek için bir kaydırıcı, ayrıca tahmini baskı süresi, filament ve baskı profili de görünür.</p>
+            <p>PrusaSlicer'ın ikili <code>.bgcode</code> dosyaları ve Bambu Studio'nun dilimlenmiş <code>.gcode.3mf</code> dosyaları da aynı şekilde çalışır. Finder bunlar için de küçük resim gösterir (varsa dilimleyicinin gömdüğü önizlemeyi kullanarak) ve hepsini Preview3MF penceresine bırakabilirsiniz.</p>
+          </div>
+        </details>
+        <details>
+          <summary>.gcode.3mf dosyası nedir ve Mac'te nasıl açılır?</summary>
+          <div class="answer">
+            <p><code>.gcode.3mf</code> dosyası, Bambu Studio veya OrcaSlicer'dan çıkan dilimlenmiş bir baskıdır: yazıcıya gönderilen ve SD kartında saklanan dosya. Dilimlenen her plakanın G-code'unu içerir ama 3D model içermez; bu yüzden çoğu 3MF görüntüleyici hiçbir şey göstermez.</p>
+            <p>Preview3MF kuruluyken Finder'da dosyayı seçip <strong>Boşluk</strong> tuşuna basın: baskının kendisini görür, katmanları arasında gezer, birden fazla plaka varsa plakalar arasında geçiş yaparsınız.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mac'te .bgcode dosyası nasıl açılır?</summary>
+          <div class="answer">
+            <p><code>.bgcode</code> dosyası PrusaSlicer'ın ikili G-code biçimidir; MK4 ve CORE One gibi yazıcılarda varsayılandır. Sıkıştırılmış olduğundan metin düzenleyicide okunabilir bir şey görünmez.</p>
+            <p>Preview3MF bu dosyayı çözer: Finder'da bir <code>.bgcode</code> dosyası seçip <strong>Boşluk</strong> tuşuna basın, takım yolunu tıpkı düz bir <code>.gcode</code> dosyasında olduğu gibi 3D olarak ve katman kaydırıcısıyla görün.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mac için ücretsiz bir G-code görüntüleyici var mı?</summary>
+          <div class="answer">
+            <p>Evet. Preview3MF ücretsiz ve açık kaynaklıdır; G-code'u dilimleyici açmadan önizler: Finder'da bir <code>.gcode</code>, <code>.bgcode</code> veya <code>.gcode.3mf</code> dosyası seçip <strong>Boşluk</strong> tuşuna basın, baskıyı 3D olarak görün ve katman katman gezin.</p>
+            <p>Dilimlenmiş bir dosyayı kontrol etmek için bir görüntüleyicidir; düzenleyici veya dilimleyici değildir. G-code'u değiştirmez, yazıcıya da göndermez.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Preview3MF hangi dilimleyicilerle çalışır?</summary>
+          <div class="answer">
+            <p>Bambu Studio, OrcaSlicer ve PrusaSlicer proje dosyaları (<code>.3mf</code>) filament renkleri, plakaları ve baskı ayarlarıyla önizlenir; başka uygulamalardan gelen standart 3MF dosyaları ise düz model olarak görünür.</p>
+            <p>PrusaSlicer, Bambu Studio, OrcaSlicer ve Cura'dan çıkan G-code, baskının kendisi olarak önizlenir; PrusaSlicer'ın ikili <code>.bgcode</code> dosyaları ve Bambu Studio'nun dilimlenmiş <code>.gcode.3mf</code> dosyaları da buna dahildir.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Dilimleyiciyi açmadan bir dosyanın baskı süresini ve filament miktarını görebilir miyim?</summary>
+          <div class="answer">
+            <p>Evet, dosya dilimlenmişse. Bir G-code dosyasında veya plakaları dilimlenmiş bir Bambu Studio ya da OrcaSlicer projesinde, önizlemenin bilgi satırı dilimleyicinin hesapladığı tahmini baskı süresini ve filament ağırlığını; yanında da yazıcıyı, nozülü, katman yüksekliğini, malzemeyi ve dolguyu gösterir.</p>
+            <p>Dilimlenmemiş bir modelde gösterilecek bir tahmin yoktur; yalnızca boyutu ve baskı ayarları görünür.</p>
+          </div>
+        </details>
+        <details>
+          <summary>.3mf dosyası nedir?</summary>
+          <div class="answer">
+            <p>3MF (3D Manufacturing Format), 3D baskı için modern bir dosya biçimidir: mesh'i renkler, malzemeler ve baskı meta verileriyle birlikte saklayan, XML içeren bir ZIP arşivi. Bambu Studio ve PrusaSlicer gibi dilimleyicilerin varsayılan proje biçimidir ve <code>.stl</code> dosyasından farklı olarak tek bir dosyada birden fazla nesne, renk ve birim taşıyabilir.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Preview3MF ücretsiz mi?</summary>
+          <div class="answer">
+            <p>Evet; tamamen ücretsizdir ve MIT Lisansı altında açık kaynaklıdır. Sürümler sayfasındaki derlemeler imzalıdır ve Apple'ın noter onayından geçmiştir; bu yüzden Gatekeeper onları uyarı göstermeden açar.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Hangi Mac'ler ve macOS sürümleri destekleniyor? macOS Tahoe'da çalışıyor mu?</summary>
+          <div class="answer">
+            <p>Preview3MF, <strong>macOS 13 (Ventura) ve sonrasında</strong> çalışır; Sonoma, Sequoia ve geliştirmenin de sürdüğü <strong>macOS 26 Tahoe</strong> buna dahildir. Universal ikili olarak dağıtılır, yani hem Apple Silicon hem de Intel Mac'lerde yerel olarak çalışır.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Preview3MF ücretsiz ve açık kaynaklıdır; MIT Lisansı altında yayımlanır.</p>
+      <p><a href="https://github.com/cavoco/Preview3MF">GitHub</a> · <a href="https://github.com/cavoco/Preview3MF/releases/latest">Sürümler</a> · <a href="https://github.com/cavoco/Preview3MF/issues">Sorun bildir</a></p>
+      <p class="langs"><a href="/Preview3MF/" hreflang="en" lang="en">English</a> <a href="/Preview3MF/de/" hreflang="de" lang="de">Deutsch</a> <a href="/Preview3MF/es/" hreflang="es" lang="es">Español</a> <a href="/Preview3MF/fr/" hreflang="fr" lang="fr">Français</a> <a href="/Preview3MF/it/" hreflang="it" lang="it">Italiano</a> <a href="/Preview3MF/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/Preview3MF/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/Preview3MF/pt-pt/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/Preview3MF/fi/" hreflang="fi" lang="fi">Suomi</a> <strong>Türkçe</strong> <a href="/Preview3MF/af/" hreflang="af" lang="af">Afrikaans</a> <a href="/Preview3MF/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/Preview3MF/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    </div>
+  </footer>
+</body>
+</html>

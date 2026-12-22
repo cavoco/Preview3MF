@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="m9sMwKGgnUYRvpNPA6xim8i6-lfr7zzsQnmdZpkmvWY">
+  <title>Preview3MF — 3MF &amp; G-code op Mac bekijken: Geef snel weer (Quick Look)</title>
+  <meta name="description" content="Een gratis plug-in voor 3MF en G-code in ‘Geef snel weer’ (Quick Look) op de Mac. Druk in de Finder op de spatiebalk voor een 3D-voorvertoning van elk .3mf-model in zijn filamentkleuren, of van een geslicete .gcode-, .bgcode- of .gcode.3mf-print, laag voor laag — plus echte miniaturen op elk symbool. Geen slicer nodig.">
+  <meta property="og:title" content="Preview3MF — 3MF &amp; G-code op Mac bekijken: Geef snel weer (Quick Look)">
+  <meta property="og:description" content="Druk in de Finder op de spatiebalk bij een .3mf- of G-code-bestand voor een 3D-voorvertoning: modellen in kleur voor projecten uit Bambu, Orca en Prusa, prints laag voor laag — geen slicer nodig.">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <meta property="og:image:alt" content="Preview3MF toont een 3D-model op een printbedraster in ‘Geef snel weer’">
+  <meta property="og:url" content="https://cavoco.github.io/Preview3MF/nl/">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preview3MF — 3MF &amp; G-code op Mac bekijken: Geef snel weer (Quick Look)">
+  <meta name="twitter:description" content="Druk in de Finder op de spatiebalk bij een .3mf- of G-code-bestand voor een 3D-voorvertoning: modellen in kleur voor projecten uit Bambu, Orca en Prusa, prints laag voor laag — geen slicer nodig.">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <link rel="canonical" href="https://cavoco.github.io/Preview3MF/nl/">
+  <link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/">
+  <link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/">
+  <link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/">
+  <link rel="alternate" hreflang="it" href="https://cavoco.github.io/Preview3MF/it/">
+  <link rel="alternate" hreflang="nl" href="https://cavoco.github.io/Preview3MF/nl/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/">
+  <link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/">
+  <link rel="alternate" hreflang="fi" href="https://cavoco.github.io/Preview3MF/fi/">
+  <link rel="alternate" hreflang="tr" href="https://cavoco.github.io/Preview3MF/tr/">
+  <link rel="alternate" hreflang="af" href="https://cavoco.github.io/Preview3MF/af/">
+  <link rel="alternate" hreflang="ru" href="https://cavoco.github.io/Preview3MF/ru/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="../preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": ["3MF-plug-in voor Geef snel weer (Quick Look) op de Mac", "G-code-viewer voor Mac"],
+    "description": "Een macOS-extensie voor ‘Geef snel weer’ (Quick Look) voor .3mf-bestanden en geslicete G-code. Druk in de Finder op de spatiebalk voor een 3D-voorvertoning van elk model — weergegeven in je filamentkleuren voor projecten uit Bambu Studio, OrcaSlicer en PrusaSlicer — of van een .gcode-, .bgcode- of .gcode.3mf-print, laag voor laag. Echte miniaturen op elk Finder-symbool. Geen slicer nodig.",
+    "inLanguage": "nl",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/preview.png",
+    "url": "https://cavoco.github.io/Preview3MF/nl/",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Zie ik de kleuren uit mijn project van Bambu Studio of OrcaSlicer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja. Bambu Studio en OrcaSlicer bewaren het filamentpalet en het filamentslot van elk object in eigen bestanden binnen de .3mf, los van de modelgegevens. Preview3MF leest die, zodat je een meerkleurig model ziet in de kleuren die jij hebt toegewezen en niet in egaal grijs. Bestanden die de standaard 3MF-extensie Materials & Properties gebruiken, werken ook. Kleuren die je met de kwast hebt aangebracht zijn ook te zien, net als de kleuren per onderdeel en de geschilderde kleuren van PrusaSlicer." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe bekijk ik een .3mf-bestand op de Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Installeer Preview3MF, selecteer een .3mf-bestand in de Finder en druk op de spatiebalk. ‘Geef snel weer’ opent een echte 3D-voorvertoning van het model, die je kunt draaien en waarop je kunt zoomen — zonder slicer en zonder een extra app te starten." }
+      },
+      {
+        "@type": "Question",
+        "name": "Waarom hebben mijn .3mf-bestanden geen miniatuur in de Finder?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Standaard weet macOS niet hoe het .3mf-bestanden moet weergeven, dus krijgen ze een algemeen symbool. Preview3MF voegt een miniatuurextensie toe die een echte 3MF-miniatuur in de Finder tekent — met de ingebouwde voorvertoning van de slicer als die er is, en anders door de mesh zelf te renderen. Worden de symbolen niet meteen bijgewerkt? Voer dan qlmanage -r uit in Terminal om de cache van ‘Geef snel weer’ te legen." }
+      },
+      {
+        "@type": "Question",
+        "name": "Heb ik Bambu Studio of PrusaSlicer nodig om een .3mf-bestand te openen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nee. Preview3MF leest .3mf-bestanden rechtstreeks, dus je kunt een model openen en bekijken zonder Bambu Studio, PrusaSlicer of Orca te starten. Het kan overweg met bestanden uit al die programma's, ook met platen met meerdere objecten en samenstellingen van componenten." }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan ik G-code bekijken op een Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja. Selecteer in de Finder een .gcode-bestand uit PrusaSlicer, Bambu Studio, OrcaSlicer of Cura en druk op de spatiebalk: Preview3MF tekent de toolpath als geprinte lijnen, gekleurd per lijntype, met een schuifregelaar om laag voor laag door de print te lopen, plus de geschatte printtijd, het filament en het printprofiel. De binaire .bgcode-bestanden van PrusaSlicer en de geslicete .gcode.3mf-bestanden van Bambu Studio werken op dezelfde manier. Ook daarvoor toont de Finder een miniatuur, met de ingebouwde voorvertoning van de slicer als die er is, en je kunt ze allemaal naar het venster van Preview3MF slepen." }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is een .gcode.3mf-bestand en hoe open ik het op een Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Een .gcode.3mf is een geslicete print uit Bambu Studio of OrcaSlicer: het bestand dat naar de printer wordt gestuurd en op de SD-kaart ervan blijft staan. Het bevat de G-code voor elke geslicete plaat en geen 3D-model, waardoor de meeste 3MF-viewers niets laten zien. Is Preview3MF geïnstalleerd, druk dan in de Finder op de spatiebalk bij het bestand om de print zelf te zien, door de lagen te lopen en tussen de platen te bladeren als er meer dan één is." }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe open ik een .bgcode-bestand op een Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Een .bgcode-bestand is de binaire G-code van PrusaSlicer, de standaard voor printers als de MK4 en de CORE One. Het is gecomprimeerd, dus in een teksteditor zie je niets leesbaars. Preview3MF decodeert het: druk in de Finder op de spatiebalk bij een .bgcode-bestand om de toolpath in 3D te zien met een laagschuifregelaar, net als bij een gewoon .gcode-bestand." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is er een gratis G-code-viewer voor Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja. Preview3MF is gratis en open source, en toont G-code zonder dat je een slicer opent: druk in de Finder op de spatiebalk bij een .gcode-, .bgcode- of .gcode.3mf-bestand om de print in 3D te zien en er laag voor laag doorheen te lopen. Het is een viewer om een geslicet bestand te controleren, geen editor of slicer: het verandert de G-code niet en stuurt die niet naar een printer." }
+      },
+      {
+        "@type": "Question",
+        "name": "Met welke slicers werkt Preview3MF?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Projectbestanden (.3mf) uit Bambu Studio, OrcaSlicer en PrusaSlicer zie je met hun filamentkleuren, platen en printinstellingen, en standaard 3MF-bestanden uit elke andere app als gewone modellen. G-code uit PrusaSlicer, Bambu Studio, OrcaSlicer en Cura zie je als de print, ook de binaire .bgcode van PrusaSlicer en de geslicete .gcode.3mf van Bambu Studio." }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan ik de printtijd en het filament van een bestand zien zonder de slicer te openen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja, zodra het geslicet is. Bij een G-code-bestand, of een project uit Bambu Studio of OrcaSlicer met geslicete platen, toont de inforegel van de voorvertoning de geschatte printtijd en het filamentgewicht die de slicer heeft berekend, naast de printer, de nozzle, de laaghoogte, het materiaal en de vulling. Voor een model dat nog niet geslicet is, valt er geen schatting te tonen, alleen de afmetingen en de printinstellingen." }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is een .3mf-bestand?",
+        "acceptedAnswer": { "@type": "Answer", "text": "3MF (3D Manufacturing Format) is een modern bestandsformaat voor 3D-printen — een zip-archief met XML waarin de mesh staat, samen met kleuren, materialen en printmetadata. Het is het standaard projectformaat van slicers als Bambu Studio en PrusaSlicer, en anders dan .stl kan het meerdere objecten, kleuren en eenheden in één bestand bevatten." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Preview3MF gratis?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja — het is helemaal gratis en open source onder de MIT-licentie. De builds op de releasepagina zijn ondertekend en door Apple genotariseerd, dus Gatekeeper opent ze zonder waarschuwingen." }
+      },
+      {
+        "@type": "Question",
+        "name": "Welke Macs en macOS-versies worden ondersteund? Werkt het op macOS Tahoe?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Preview3MF draait op macOS 13 (Ventura) en nieuwer — ook op Sonoma, Sequoia en macOS 26 Tahoe, waarop het actief wordt ontwikkeld. Het wordt geleverd als universal binary, dus het draait native op Macs met Apple Silicon én op Intel-Macs." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">macOS-extensie voor ‘Geef snel weer’ (Quick Look)</div>
+      <h1>Bekijk <code style="font-size:.8em">.3mf</code>-bestanden direct op je Mac</h1>
+      <p class="tagline">Een <strong>3MF-viewer voor Mac</strong>, ingebouwd in ‘Geef snel weer’. Druk op de <strong>spatiebalk</strong> om een <code>.3mf</code>-bestand op je Mac te openen en een 3D-voorvertoning van het model te zien — in je echte <strong>filamentkleuren</strong> voor projecten uit Bambu Studio, OrcaSlicer en PrusaSlicer. Het is ook een <strong>G-code-viewer</strong>: geslicete <code>.gcode</code>-, <code>.bgcode</code>- en <code>.gcode.3mf</code>-prints open je op dezelfde manier, laag voor laag. Geen slicer nodig.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ Download voor macOS</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">Bekijk op GitHub</a>
+      </div>
+      <p class="req">Gratis &amp; open source · Universal (Apple Silicon + Intel) · Ondertekend &amp; genotariseerd · macOS 13+</p>
+      <div class="shot">
+        <picture>
+          <source srcset="../preview.webp" type="image/webp">
+          <img src="../preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="Preview3MF toont een veelkleurig gebreid rendier op een printbedraster in ‘Geef snel weer’">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Alles wat je nodig hebt om even in een print te kijken</h2>
+      <p class="section-sub">Een volwaardige 3D-voorvertoning, gewoon in de Finder en in ‘Geef snel weer’ — eentje die slicerprojecten begrijpt en niet alleen kale meshes — plus een <strong>3MF-miniatuur</strong> op elk symbool in de Finder.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🔎</div><h3>Werkt in ‘Geef snel weer’</h3><p>Druk in de Finder op de spatiebalk — het model verschijnt, zonder een app te openen.</p></div>
+        <div class="feature"><div class="ico">🧊</div><h3>Echte 3D-weergave</h3><p>SceneKit met goede belichting, schaduwen en materialen.</p></div>
+        <div class="feature"><div class="ico">🌀</div><h3>Draait automatisch</h3><p>Draait om de verticale as, zodat je elke kant ziet.</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>Interactieve bediening</h3><p>Draai en zoom in de voorvertoning met je muis of trackpad.</p></div>
+        <div class="feature"><div class="ico">🎨</div><h3>Je filamentkleuren</h3><p>Leest het kleurenpalet uit projecten van Bambu Studio, OrcaSlicer en PrusaSlicer — per onderdeel en geschilderd — zodat een meerkleurig model eruitziet als de print en niet als een grijze klomp. Standaard 3MF-kleurgroepen werken ook.</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>Modelinfo in beeld</h3><p>Afmetingen, aantallen driehoeken en objecten, en voor geslicete projecten uit Bambu Studio en OrcaSlicer de geschatte printtijd en het filamentgewicht per plaat.</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>Miniaturen in de Finder</h3><p>Gerenderde symbolen voor <code>.3mf</code>-, <code>.gcode</code>- en <code>.bgcode</code>-bestanden, met de ingebouwde voorvertoning van de slicer als die er is.</p></div>
+        <div class="feature"><div class="ico">🧵</div><h3>G-code-voorvertoningen</h3><p>Druk op de spatiebalk bij een <code>.gcode</code>-bestand, een binair <code>.bgcode</code>-bestand of een geslicet <code>.gcode.3mf</code>-bestand en je ziet elke geprinte lijn, gekleurd per lijntype zoals je slicer dat doet. Blader er laag voor laag doorheen.</p></div>
+        <div class="feature"><div class="ico">🧩</div><h3>Meerdere objecten &amp; samenstellingen</h3><p>Kan overweg met Bambu Studio, PrusaSlicer en samenstellingen van componenten.</p></div>
+        <div class="feature"><div class="ico">🗂️</div><h3>Plaat voor plaat</h3><p>Een project met drie platen toont één plaat tegelijk, met de naam die jij eraan gaf — niet alle platen tegelijk verspreid over het printbed.</p></div>
+        <div class="feature"><div class="ico">🌗</div><h3>Donkere modus &amp; jouw taal</h3><p>Volgt de weergave en taal van je Mac: Engels, Duits, Nederlands, Frans, Spaans, Italiaans, Portugees, Russisch, Turks, Fins, Afrikaans en Chinees.</p></div>
+        <div class="feature"><div class="ico">⬆️</div><h3>Automatische updates</h3><p>Nieuwe versies komen vanzelf binnen en hun handtekening wordt vóór de installatie gecontroleerd.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcode">
+    <div class="wrap">
+      <h2>Een G-code-viewer voor Mac, in ‘Geef snel weer’</h2>
+      <p class="section-sub">Controleer een geslicete print voordat hij naar de printer gaat — zonder de slicer opnieuw te openen.</p>
+      <div class="shot" style="margin: 0 auto 44px">
+        <picture>
+          <source srcset="../gcode-preview.webp" type="image/webp">
+          <img src="../gcode-preview.png" width="1844" height="1510" loading="lazy" decoding="async"
+               alt="Preview3MF toont een geslicete 3DBenchy uit een .gcode.3mf-bestand in ‘Geef snel weer’, met de laagschuifregelaar, het bladeren door platen en de printgegevens">
+        </picture>
+      </div>
+      <div class="how">
+        <p><strong>Druk op de spatiebalk bij een print.</strong> Selecteer een <code>.gcode</code>-bestand in de Finder en druk op de spatiebalk. Preview3MF tekent elke extrusie als een rupsje plastic op het eigen printbed van de printer, gekleurd per lijntype — wanden, vulling, supports, bovenvlakken — zoals de voorvertoning van je slicer dat laat zien.</p>
+        <p><strong>Loop door de lagen.</strong> Sleep de laagschuifregelaar, of scrol erboven, om te zien hoe de print er bij een bepaalde laag bij staat, met het laagnummer en de hoogte ernaast.</p>
+        <p><strong>De cijfers die ertoe doen.</strong> De inforegel geeft de geschatte printtijd en het filament, de printer, de nozzle, de laaghoogte, het materiaal en de vulling, het aantal lagen en de afmetingen van de print, gelezen uit wat de slicer in het bestand heeft gezet.</p>
+        <p><strong>Binaire G-code van PrusaSlicer.</strong> <code>.bgcode</code>-bestanden, de standaard voor de MK4 en de CORE One, worden gedecodeerd en weergegeven als gewone G-code.</p>
+        <p><strong>Geslicete bestanden van Bambu Studio en OrcaSlicer.</strong> Een <code>.gcode.3mf</code> — het bestand dat naar de printer wordt gestuurd en op de SD-kaart ervan blijft staan — bevat de print en geen model. Preview3MF toont de print en bladert door de platen als het bestand er meerdere heeft.</p>
+        <p><strong>Finder-symbolen en het appvenster.</strong> G-code-bestanden krijgen een miniatuur in de Finder, en je kunt er een naar het venster van Preview3MF slepen om het daar te bekijken. Heel grote prints worden uitgedund om alles vlot te houden, en de voorvertoning meldt wat er is weggelaten.</p>
+        <p><strong>Uit de slicers die jij gebruikt.</strong> Werkt met G-code uit PrusaSlicer, Bambu Studio, OrcaSlicer en Cura.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>Installatie</h2>
+        <p class="section-sub">Duurt ongeveer een minuut.</p>
+        <ol class="steps">
+          <li>Download de nieuwste release, pak hem uit en zet <strong>Preview3MF.app</strong> in <code>/Applications</code>. Of met Homebrew: <code>brew install --cask cavoco/tap/preview3mf</code></li>
+          <li>Start de app één keer — daarmee worden de extensies voor ‘Geef snel weer’ geregistreerd.</li>
+          <li>Ga naar <strong>Systeeminstellingen → Algemeen → Inlogonderdelen en extensies</strong>, klik op de ⓘ naast <strong>Preview3MF</strong> en schakel zowel <strong>PreviewExtension</strong> als <strong>ThumbnailExtension</strong> in. In macOS 13 en 14 staat dit onder <strong>Privacy en beveiliging → Extensies → Geef snel weer</strong>.</li>
+          <li>Klaar — druk in de Finder op de spatiebalk bij een <code>.3mf</code>- of G-code-bestand.</li>
+        </ol>
+        <p class="tip">💡 Pakt ‘Geef snel weer’ het niet meteen op? Voer dan <code>qlmanage -r</code> uit in Terminal om de cache van ‘Geef snel weer’ te legen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Hoe het werkt</h2>
+      <p class="section-sub">Een <code>.3mf</code>-bestand is een zip-archief met XML-modelgegevens.</p>
+      <div class="how">
+        <p><strong>Een moderne Quick Look-plug-in.</strong> Preview3MF wordt geleverd als <em>appextensie</em> voor ‘Geef snel weer’ — het soort dat macOS 13 en nieuwer gebruiken — en niet als een verouderde <code>.qlgenerator</code>-bundel. Daarom installeer je het door de app één keer te starten, in plaats van een bestand in een map <code>Library/QuickLook</code> te zetten.</p>
+        <p><strong>Uitpakken &amp; inlezen.</strong> Preview3MF haalt de <code>.model</code>-bestanden uit het archief en leest de hoekpunten, driehoeken, build-items, materialen en metadata.</p>
+        <p><strong>Samenstellingen uitwerken.</strong> Verwijzingen naar componenten worden uitgewerkt, zodat samengestelde objecten de meshes van hun onderdelen worden, met gecombineerde transformaties.</p>
+        <p><strong>De eigen metadata van de slicer lezen.</strong> Bambu Studio en OrcaSlicer bewaren het filamentpalet, de indeling van de platen en welke onderdelen booleaanse snijgereedschappen zijn in aparte bestanden naast het model. Preview3MF leest die, zodat objecten in de juiste kleur verschijnen, één plaat tegelijk, zonder de negatieve onderdelen die nooit bedoeld waren om te printen.</p>
+        <p><strong>Renderen.</strong> Het bouwt SceneKit-geometrie met normalen per vlak voor vlakke shading, een printbedraster, driepuntsverlichting en een camera die het model automatisch in beeld brengt.</p>
+        <p><strong>Miniaturen.</strong> Slicers stoppen meestal een gerenderde PNG in het pakket — de miniatuurextensie gebruikt die als snelle route en valt alleen terug op SceneKit als die ontbreekt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Veelgestelde vragen</h2>
+      <p class="section-sub">Alles over het bekijken en openen van <code>.3mf</code>- en G-code-bestanden op een Mac.</p>
+      <div class="faq">
+        <details>
+          <summary>Zie ik de kleuren uit mijn project van Bambu Studio of OrcaSlicer?</summary>
+          <div class="answer">
+            <p>Ja. Bambu Studio en OrcaSlicer bewaren het filamentpalet en het filamentslot van elk object in eigen bestanden binnen de <code>.3mf</code>, los van de modelgegevens. Preview3MF leest die, zodat je een meerkleurig model ziet in de kleuren die jij hebt toegewezen en niet in egaal grijs. Bestanden die de standaard 3MF-extensie Materials &amp; Properties gebruiken, werken ook.</p>
+            <p>Kleuren die je met de kwast hebt aangebracht zijn ook te zien, net als de kleuren per onderdeel en de geschilderde kleuren van PrusaSlicer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Hoe bekijk ik een .3mf-bestand op de Mac?</summary>
+          <div class="answer">
+            <p>Installeer Preview3MF, selecteer een <code>.3mf</code>-bestand in de Finder en druk op de <strong>spatiebalk</strong>. ‘Geef snel weer’ opent een echte 3D-voorvertoning van het model, die je kunt draaien en waarop je kunt zoomen — zonder slicer en zonder een extra app te starten.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Waarom hebben mijn .3mf-bestanden geen miniatuur in de Finder?</summary>
+          <div class="answer">
+            <p>Standaard weet macOS niet hoe het <code>.3mf</code>-bestanden moet weergeven, dus krijgen ze een algemeen symbool. Preview3MF voegt een miniatuurextensie toe die een echte <strong>3MF-miniatuur</strong> in de Finder tekent — met de ingebouwde voorvertoning van de slicer als die er is, en anders door de mesh zelf te renderen.</p>
+            <p>Worden de symbolen niet meteen bijgewerkt? Voer dan <code>qlmanage -r</code> uit in Terminal om de cache van ‘Geef snel weer’ te legen.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Heb ik Bambu Studio of PrusaSlicer nodig om een .3mf-bestand te openen?</summary>
+          <div class="answer">
+            <p>Nee. Preview3MF leest <code>.3mf</code>-bestanden rechtstreeks, dus je kunt een model openen en bekijken zonder Bambu Studio, PrusaSlicer of Orca te starten. Het kan overweg met bestanden uit al die programma's, ook met platen met meerdere objecten en samenstellingen van componenten.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Kan ik G-code bekijken op een Mac?</summary>
+          <div class="answer">
+            <p>Ja. Selecteer in de Finder een <code>.gcode</code>-bestand uit PrusaSlicer, Bambu Studio, OrcaSlicer of Cura en druk op de <strong>spatiebalk</strong>: Preview3MF tekent de toolpath als geprinte lijnen, gekleurd per lijntype, met een schuifregelaar om laag voor laag door de print te lopen, plus de geschatte printtijd, het filament en het printprofiel.</p>
+            <p>De binaire <code>.bgcode</code>-bestanden van PrusaSlicer en de geslicete <code>.gcode.3mf</code>-bestanden van Bambu Studio werken op dezelfde manier. Ook daarvoor toont de Finder een miniatuur, met de ingebouwde voorvertoning van de slicer als die er is, en je kunt ze allemaal naar het venster van Preview3MF slepen.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Wat is een .gcode.3mf-bestand en hoe open ik het op een Mac?</summary>
+          <div class="answer">
+            <p>Een <code>.gcode.3mf</code> is een geslicete print uit Bambu Studio of OrcaSlicer: het bestand dat naar de printer wordt gestuurd en op de SD-kaart ervan blijft staan. Het bevat de G-code voor elke geslicete plaat en geen 3D-model, waardoor de meeste 3MF-viewers niets laten zien.</p>
+            <p>Is Preview3MF geïnstalleerd, druk dan in de Finder op de <strong>spatiebalk</strong> bij het bestand om de print zelf te zien, door de lagen te lopen en tussen de platen te bladeren als er meer dan één is.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Hoe open ik een .bgcode-bestand op een Mac?</summary>
+          <div class="answer">
+            <p>Een <code>.bgcode</code>-bestand is de binaire G-code van PrusaSlicer, de standaard voor printers als de MK4 en de CORE One. Het is gecomprimeerd, dus in een teksteditor zie je niets leesbaars.</p>
+            <p>Preview3MF decodeert het: druk in de Finder op de <strong>spatiebalk</strong> bij een <code>.bgcode</code>-bestand om de toolpath in 3D te zien met een laagschuifregelaar, net als bij een gewoon <code>.gcode</code>-bestand.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is er een gratis G-code-viewer voor Mac?</summary>
+          <div class="answer">
+            <p>Ja. Preview3MF is gratis en open source, en toont G-code zonder dat je een slicer opent: druk in de Finder op de <strong>spatiebalk</strong> bij een <code>.gcode</code>-, <code>.bgcode</code>- of <code>.gcode.3mf</code>-bestand om de print in 3D te zien en er laag voor laag doorheen te lopen.</p>
+            <p>Het is een viewer om een geslicet bestand te controleren, geen editor of slicer: het verandert de G-code niet en stuurt die niet naar een printer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Met welke slicers werkt Preview3MF?</summary>
+          <div class="answer">
+            <p>Projectbestanden (<code>.3mf</code>) uit Bambu Studio, OrcaSlicer en PrusaSlicer zie je met hun filamentkleuren, platen en printinstellingen, en standaard 3MF-bestanden uit elke andere app als gewone modellen.</p>
+            <p>G-code uit PrusaSlicer, Bambu Studio, OrcaSlicer en Cura zie je als de print, ook de binaire <code>.bgcode</code> van PrusaSlicer en de geslicete <code>.gcode.3mf</code> van Bambu Studio.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Kan ik de printtijd en het filament van een bestand zien zonder de slicer te openen?</summary>
+          <div class="answer">
+            <p>Ja, zodra het geslicet is. Bij een G-code-bestand, of een project uit Bambu Studio of OrcaSlicer met geslicete platen, toont de inforegel van de voorvertoning de geschatte printtijd en het filamentgewicht die de slicer heeft berekend, naast de printer, de nozzle, de laaghoogte, het materiaal en de vulling.</p>
+            <p>Voor een model dat nog niet geslicet is, valt er geen schatting te tonen, alleen de afmetingen en de printinstellingen.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Wat is een .3mf-bestand?</summary>
+          <div class="answer">
+            <p>3MF (3D Manufacturing Format) is een modern bestandsformaat voor 3D-printen — een zip-archief met XML waarin de mesh staat, samen met kleuren, materialen en printmetadata. Het is het standaard projectformaat van slicers als Bambu Studio en PrusaSlicer, en anders dan <code>.stl</code> kan het meerdere objecten, kleuren en eenheden in één bestand bevatten.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is Preview3MF gratis?</summary>
+          <div class="answer">
+            <p>Ja — het is helemaal gratis en open source onder de MIT-licentie. De builds op de releasepagina zijn ondertekend en door Apple genotariseerd, dus Gatekeeper opent ze zonder waarschuwingen.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Welke Macs en macOS-versies worden ondersteund? Werkt het op macOS Tahoe?</summary>
+          <div class="answer">
+            <p>Preview3MF draait op <strong>macOS 13 (Ventura) en nieuwer</strong> — ook op Sonoma, Sequoia en <strong>macOS 26 Tahoe</strong>, waarop het actief wordt ontwikkeld. Het wordt geleverd als universal binary, dus het draait native op Macs met Apple Silicon én op Intel-Macs.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Preview3MF is gratis en open source, uitgebracht onder de MIT-licentie.</p>
+      <p><a href="https://github.com/cavoco/Preview3MF">GitHub</a> · <a href="https://github.com/cavoco/Preview3MF/releases/latest">Releases</a> · <a href="https://github.com/cavoco/Preview3MF/issues">Meld een probleem</a></p>
+      <p class="langs"><a href="/Preview3MF/" hreflang="en" lang="en">English</a> <a href="/Preview3MF/de/" hreflang="de" lang="de">Deutsch</a> <a href="/Preview3MF/es/" hreflang="es" lang="es">Español</a> <a href="/Preview3MF/fr/" hreflang="fr" lang="fr">Français</a> <a href="/Preview3MF/it/" hreflang="it" lang="it">Italiano</a> <strong>Nederlands</strong> <a href="/Preview3MF/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/Preview3MF/pt-pt/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <a href="/Preview3MF/fi/" hreflang="fi" lang="fi">Suomi</a> <a href="/Preview3MF/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/Preview3MF/af/" hreflang="af" lang="af">Afrikaans</a> <a href="/Preview3MF/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/Preview3MF/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -30,8 +30,14 @@ LANGUAGES = {
     "de": ("de", "de_DE", "Deutsch"),
     "es": ("es", "es_ES", "Español"),
     "fr": ("fr", "fr_FR", "Français"),
+    "it": ("it", "it_IT", "Italiano"),
+    "nl": ("nl", "nl_NL", "Nederlands"),
     "pt-BR": ("pt-br", "pt_BR", "Português (Brasil)"),
     "pt-PT": ("pt-pt", "pt_PT", "Português (Portugal)"),
+    "fi": ("fi", "fi_FI", "Suomi"),
+    "tr": ("tr", "tr_TR", "Türkçe"),
+    "af": ("af", "af_ZA", "Afrikaans"),
+    "ru": ("ru", "ru_RU", "Русский"),
     "zh-Hans": ("zh-hans", "zh_CN", "简体中文"),
 }
 

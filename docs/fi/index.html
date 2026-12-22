@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="m9sMwKGgnUYRvpNPA6xim8i6-lfr7zzsQnmdZpkmvWY">
+  <title>Preview3MF — 3MF- ja G-code-esikatselu Macille: Pikakatselu (Quick Look)</title>
+  <meta name="description" content="Ilmainen Pikakatselu-laajennus (Quick Look) 3MF- ja G-code-tiedostoille Macissa. Paina Finderissa välilyöntiä, niin näet minkä tahansa .3mf-mallin 3D-esikatselun filamenttiväreissään tai viipaloidun .gcode-, .bgcode- tai .gcode.3mf-tulosteen kerros kerrokselta – ja jokaisessa symbolissa on oikea esikatselukuva. Viipalointiohjelmaa ei tarvita.">
+  <meta property="og:title" content="Preview3MF — 3MF- ja G-code-esikatselu Macille: Pikakatselu (Quick Look)">
+  <meta property="og:description" content="Paina Finderissa välilyöntiä minkä tahansa .3mf- tai G-code-tiedoston kohdalla, niin näet 3D-esikatselun: Bambu-, Orca- ja Prusa-projektien mallit täysissä väreissä ja tulosteet kerros kerrokselta – viipalointiohjelmaa ei tarvita.">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <meta property="og:image:alt" content="Preview3MF näyttää 3D-mallin alustan ruudukolla Pikakatselussa">
+  <meta property="og:url" content="https://cavoco.github.io/Preview3MF/fi/">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preview3MF — 3MF- ja G-code-esikatselu Macille: Pikakatselu (Quick Look)">
+  <meta name="twitter:description" content="Paina Finderissa välilyöntiä minkä tahansa .3mf- tai G-code-tiedoston kohdalla, niin näet 3D-esikatselun: Bambu-, Orca- ja Prusa-projektien mallit täysissä väreissä ja tulosteet kerros kerrokselta – viipalointiohjelmaa ei tarvita.">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <link rel="canonical" href="https://cavoco.github.io/Preview3MF/fi/">
+  <link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/">
+  <link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/">
+  <link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/">
+  <link rel="alternate" hreflang="it" href="https://cavoco.github.io/Preview3MF/it/">
+  <link rel="alternate" hreflang="nl" href="https://cavoco.github.io/Preview3MF/nl/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/">
+  <link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/">
+  <link rel="alternate" hreflang="fi" href="https://cavoco.github.io/Preview3MF/fi/">
+  <link rel="alternate" hreflang="tr" href="https://cavoco.github.io/Preview3MF/tr/">
+  <link rel="alternate" hreflang="af" href="https://cavoco.github.io/Preview3MF/af/">
+  <link rel="alternate" hreflang="ru" href="https://cavoco.github.io/Preview3MF/ru/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="../preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": ["3MF-tiedostojen Pikakatselu-laajennus Macille", "G-code-katseluohjelma Macille"],
+    "description": "macOS:n Pikakatselu-laajennus (Quick Look) .3mf-tiedostoille ja viipaloidulle G-codelle. Paina Finderissa välilyöntiä, niin näet minkä tahansa mallin 3D-esikatselun – Bambu Studion, OrcaSlicerin ja PrusaSlicerin projekteissa omissa filamenttiväreissäsi – tai .gcode-, .bgcode- tai .gcode.3mf-tulosteen kerros kerrokselta. Oikeat esikatselukuvat jokaisessa Finderin symbolissa. Viipalointiohjelmaa ei tarvita.",
+    "inLanguage": "fi",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/preview.png",
+    "url": "https://cavoco.github.io/Preview3MF/fi/",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Näkyvätkö Bambu Studion tai OrcaSlicerin projektini värit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Kyllä. Bambu Studio ja OrcaSlicer tallentavat filamenttipaletin ja kunkin kappaleen filamenttipaikan omiin tiedostoihinsa .3mf-tiedoston sisälle, erilleen mallin tiedoista. Preview3MF lukee ne, joten monivärinen malli näkyy esikatselussa valitsemissasi väreissä eikä tasaisen harmaana. Myös tiedostot, jotka käyttävät 3MF-standardin Materials & Properties -laajennusta, toimivat. Myös siveltimellä maalatut värit näkyvät, samoin PrusaSlicerin osakohtaiset ja maalatut värit." }
+      },
+      {
+        "@type": "Question",
+        "name": "Miten esikatselen .3mf-tiedostoa Macilla?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Asenna Preview3MF, valitse sitten mikä tahansa .3mf-tiedosto Finderissa ja paina välilyöntiä. Pikakatselu avaa mallista aidon 3D-esikatselun, jota voit kiertää ja zoomata – ilman viipalointiohjelmaa ja ilman erikseen avattavaa appia." }
+      },
+      {
+        "@type": "Question",
+        "name": "Miksi .3mf-tiedostoissani ei näy esikatselukuvia Finderissa?",
+        "acceptedAnswer": { "@type": "Answer", "text": "macOS ei oletuksena osaa renderöidä .3mf-tiedostoja, joten niissä näkyy vain yleinen symboli. Preview3MF lisää esikatselukuvalaajennuksen, joka piirtää Finderiin kunnollisen 3MF-esikatselukuvan – se käyttää viipalointiohjelman upottamaa esikatselukuvaa, jos sellainen on, ja renderöi verkon itse, jos ei ole. Jos symbolit eivät päivity heti, tyhjennä Pikakatselun välimuisti suorittamalla Päätteessä qlmanage -r." }
+      },
+      {
+        "@type": "Question",
+        "name": "Tarvitsenko Bambu Studion tai PrusaSlicerin .3mf-tiedoston avaamiseen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Et. Preview3MF lukee .3mf-tiedostot suoraan, joten voit avata mallin ja tutkia sitä käynnistämättä Bambu Studiota, PrusaSliceria tai Orcaa. Se käsittelee niiden kaikkien viemät tiedostot, myös usean kappaleen alustat ja komponenttikokoonpanot." }
+      },
+      {
+        "@type": "Question",
+        "name": "Voiko G-codea esikatsella Macilla?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Kyllä. Valitse PrusaSlicerin, Bambu Studion, OrcaSlicerin tai Curan .gcode-tiedosto Finderissa ja paina välilyöntiä: Preview3MF piirtää tulostusradan tulostettuina viivoina tyypin mukaan väritettynä. Liukusäätimellä voit selata tulostetta kerros kerrokselta, ja lisäksi näet arvioidun tulostusajan, filamentin ja tulostusprofiilin. PrusaSlicerin binääriset .bgcode-tiedostot ja Bambu Studion viipaloidut .gcode.3mf-tiedostot toimivat samalla tavalla. Finder näyttää niillekin esikatselukuvan – viipalointiohjelman upottaman, jos sellainen on – ja voit vetää minkä tahansa niistä Preview3MF:n ikkunaan." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mikä on .gcode.3mf-tiedosto, ja miten sen saa auki Macilla?",
+        "acceptedAnswer": { "@type": "Answer", "text": ".gcode.3mf on Bambu Studiolla tai OrcaSlicerilla viipaloitu tuloste: tiedosto, joka lähetetään tulostimelle ja säilyy sen SD-kortilla. Se sisältää kunkin viipaloidun alustan G-coden mutta ei 3D-mallia, joten useimmat 3MF-katseluohjelmat eivät näytä mitään. Kun Preview3MF on asennettu, paina tiedoston kohdalla Finderissa välilyöntiä, niin näet itse tulosteen, voit selata sen kerroksia ja vaihtaa alustaa, jos niitä on useampi." }
+      },
+      {
+        "@type": "Question",
+        "name": "Miten avaan .bgcode-tiedoston Macilla?",
+        "acceptedAnswer": { "@type": "Answer", "text": ".bgcode-tiedosto on PrusaSlicerin binääristä G-codea, joka on oletusmuoto esimerkiksi MK4- ja CORE One -tulostimissa. Se on pakattu, joten tekstieditorissa ei näy mitään luettavaa. Preview3MF purkaa sen: paina välilyöntiä .bgcode-tiedoston kohdalla Finderissa, niin näet tulostusradan 3D:nä ja kerrosliukusäätimen, aivan kuten tavallisessa .gcode-tiedostossa." }
+      },
+      {
+        "@type": "Question",
+        "name": "Onko Macille ilmaista G-code-katseluohjelmaa?",
+        "acceptedAnswer": { "@type": "Answer", "text": "On. Preview3MF on ilmainen ja avointa lähdekoodia, ja se esikatselee G-coden avaamatta viipalointiohjelmaa: paina välilyöntiä .gcode-, .bgcode- tai .gcode.3mf-tiedoston kohdalla Finderissa, niin näet tulosteen 3D:nä ja voit selata sitä kerros kerrokselta. Se on katseluohjelma viipaloidun tiedoston tarkistamiseen, ei editori eikä viipalointiohjelma: se ei muuta G-codea eikä lähetä sitä tulostimelle." }
+      },
+      {
+        "@type": "Question",
+        "name": "Minkä viipalointiohjelmien kanssa Preview3MF toimii?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Bambu Studion, OrcaSlicerin ja PrusaSlicerin projektitiedostot (.3mf) näkyvät esikatselussa filamenttiväreineen, alustoineen ja tulostusasetuksineen, ja minkä tahansa muun ohjelman standardinmukaiset 3MF-tiedostot näkyvät tavallisina malleina. PrusaSlicerin, Bambu Studion, OrcaSlicerin ja Curan G-code näkyy esikatselussa tulosteena, mukaan lukien PrusaSlicerin binäärinen .bgcode ja Bambu Studion viipaloitu .gcode.3mf." }
+      },
+      {
+        "@type": "Question",
+        "name": "Näenkö tiedoston tulostusajan ja filamentin avaamatta viipalointiohjelmaa?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Kyllä, kunhan tiedosto on viipaloitu. G-code-tiedostosta tai Bambu Studion tai OrcaSlicerin projektista, jossa on viipaloituja alustoja, esikatselun tietorivi näyttää viipalointiohjelman laskeman arvioidun tulostusajan ja filamentin painon sekä tulostimen, suuttimen, kerroskorkeuden, materiaalin ja täytön. Viipaloimattomasta mallista ei ole arviota näytettäväksi, ainoastaan koko ja tulostusasetukset." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mikä on .3mf-tiedosto?",
+        "acceptedAnswer": { "@type": "Answer", "text": "3MF (3D Manufacturing Format) on moderni 3D-tulostuksen tiedostomuoto – XML:ää sisältävä ZIP-arkisto, johon tallentuvat verkon lisäksi värit, materiaalit ja tulostuksen metatiedot. Se on Bambu Studion ja PrusaSlicerin kaltaisten viipalointiohjelmien oletusprojektimuoto, ja toisin kuin .stl, se voi sisältää useita kappaleita, värejä ja yksiköitä yhdessä tiedostossa." }
+      },
+      {
+        "@type": "Question",
+        "name": "Onko Preview3MF ilmainen?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Kyllä – se on täysin ilmainen ja avointa lähdekoodia MIT-lisenssillä. Julkaisusivun versiot ovat Applen allekirjoittamia ja notarisoimia, joten Gatekeeper avaa ne ilman varoituksia." }
+      },
+      {
+        "@type": "Question",
+        "name": "Mitä Maceja ja macOS-versioita tuetaan? Toimiiko se macOS Tahoessa?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Preview3MF toimii macOS 13:ssa (Ventura) ja uudemmissa – myös Sonomassa, Sequoiassa ja macOS 26 Tahoessa, jolla sitä aktiivisesti kehitetään. Se toimitetaan universal-binaarina, joten se toimii natiivisti sekä Apple Silicon -Maceissa että Intel-Maceissa." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">Pikakatselu-laajennus (Quick Look) macOS:lle</div>
+      <h1>Esikatsele <code style="font-size:.8em">.3mf</code>-tiedostot hetkessä Macilla</h1>
+      <p class="tagline"><strong>3MF-katseluohjelma Macille</strong>, suoraan Pikakatselussa. Avaa <code>.3mf</code>-tiedosto Macilla painamalla <strong>välilyöntiä</strong>, niin näet mallin 3D-esikatselun – Bambu Studion, OrcaSlicerin ja PrusaSlicerin projekteissa oikeissa <strong>filamenttiväreissä</strong>. Se on myös <strong>G-code-katseluohjelma</strong>: viipaloidut <code>.gcode</code>-, <code>.bgcode</code>- ja <code>.gcode.3mf</code>-tulosteet avautuvat samalla tavalla, kerros kerrokselta. Viipalointiohjelmaa ei tarvita.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ Lataa macOS:lle</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">Näytä GitHubissa</a>
+      </div>
+      <p class="req">Ilmainen, avoin lähdekoodi · Universal (Apple Silicon + Intel) · Allekirjoitettu ja notarisoitu · macOS 13+</p>
+      <div class="shot">
+        <picture>
+          <source srcset="../preview.webp" type="image/webp">
+          <img src="../preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="Preview3MF näyttää monivärisen neulotun poron alustan ruudukolla Pikakatselussa">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Kaikki, mitä tarvitset tulosteen vilkaisemiseen</h2>
+      <p class="section-sub">Kunnollinen 3D-esikatselu suoraan Finderissa ja Pikakatselussa – sellainen, joka ymmärtää viipalointiohjelmien projektit eikä pelkkiä raakaverkkoja – sekä <strong>3MF-esikatselukuva</strong> jokaisessa Finderin symbolissa.</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🔎</div><h3>Toimii Pikakatselussa</h3><p>Paina Finderissa välilyöntiä – malli tulee näkyviin, eikä mitään appia tarvitse avata.</p></div>
+        <div class="feature"><div class="ico">🧊</div><h3>Aito 3D-renderöinti</h3><p>SceneKit kunnollisella valaistuksella, varjostuksella ja materiaaleilla.</p></div>
+        <div class="feature"><div class="ico">🌀</div><h3>Pyörii automaattisesti</h3><p>Malli pyörii pystyakselinsa ympäri, joten näet sen joka puolelta.</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>Ohjaa itse</h3><p>Kierrä ja zoomaa esikatselua hiirellä tai ohjauslevyllä.</p></div>
+        <div class="feature"><div class="ico">🎨</div><h3>Omat filamenttivärisi</h3><p>Lukee väripaletin Bambu Studion, OrcaSlicerin ja PrusaSlicerin projekteista – sekä osakohtaiset että maalatut värit – joten monivärinen malli näyttää tulosteelta eikä harmaalta möykyltä. Myös 3MF-standardin väriryhmät toimivat.</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>Mallin tiedot esikatselussa</h3><p>Mitat, kolmioiden ja kappaleiden määrät sekä viipaloiduissa Bambu Studion ja OrcaSlicerin projekteissa arvioitu tulostusaika ja filamentin paino alustakohtaisesti.</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>Esikatselukuvat Finderissa</h3><p>Renderöidyt symbolit <code>.3mf</code>-, <code>.gcode</code>- ja <code>.bgcode</code>-tiedostoille. Jos viipalointiohjelma on upottanut tiedostoon esikatselukuvan, käytetään sitä.</p></div>
+        <div class="feature"><div class="ico">🧵</div><h3>G-code-esikatselut</h3><p>Paina välilyöntiä <code>.gcode</code>-tiedoston, binäärisen <code>.bgcode</code>-tiedoston tai viipaloidun <code>.gcode.3mf</code>-tiedoston kohdalla, niin näet jokaisen tulostetun viivan tyypin mukaan väritettynä, kuten viipalointiohjelmassasi, ja voit selata tulostetta kerros kerrokselta.</p></div>
+        <div class="feature"><div class="ico">🧩</div><h3>Useat kappaleet ja kokoonpanot</h3><p>Käsittelee Bambu Studion ja PrusaSlicerin tiedostot sekä komponenttikokoonpanot.</p></div>
+        <div class="feature"><div class="ico">🗂️</div><h3>Alusta kerrallaan</h3><p>Kolmen alustan projektista näkyy yksi alusta kerrallaan, sillä nimellä jonka sille annoit – eivätkä kaikki alustat yhtä aikaa levällään tulostusalustalla.</p></div>
+        <div class="feature"><div class="ico">🌗</div><h3>Tumma tila ja oma kielesi</h3><p>Mukautuu Macisi ulkoasuun ja kieleen: englanti, saksa, hollanti, ranska, espanja, italia, portugali, venäjä, turkki, suomi, afrikaans ja kiina.</p></div>
+        <div class="feature"><div class="ico">⬆️</div><h3>Automaattiset päivitykset</h3><p>Uudet versiot tulevat itsestään, ja niiden allekirjoitus tarkistetaan ennen asennusta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcode">
+    <div class="wrap">
+      <h2>G-code-katseluohjelma Macille, suoraan Pikakatselussa</h2>
+      <p class="section-sub">Tarkista viipaloitu tuloste ennen kuin se lähtee tulostimelle – avaamatta viipalointiohjelmaa uudelleen.</p>
+      <div class="shot" style="margin: 0 auto 44px">
+        <picture>
+          <source srcset="../gcode-preview.webp" type="image/webp">
+          <img src="../gcode-preview.png" width="1844" height="1510" loading="lazy" decoding="async"
+               alt="Preview3MF näyttää Pikakatselussa .gcode.3mf-tiedostosta viipaloidun 3DBenchyn sekä kerrosliukusäätimen, alustojen selauksen ja tulosteen tiedot">
+        </picture>
+      </div>
+      <div class="how">
+        <p><strong>Paina välilyöntiä tulosteen kohdalla.</strong> Valitse <code>.gcode</code>-tiedosto Finderissa ja paina välilyöntiä. Preview3MF piirtää jokaisen pursotuksen muovivanana tulostimen omalle tulostusalustalle ja värittää sen tyypin mukaan – seinät, täyttö, tuet, yläpinnat – samaan tapaan kuin viipalointiohjelmasi esikatselu.</p>
+        <p><strong>Selaa kerroksia.</strong> Vedä kerrosliukusäädintä tai vieritä sen päällä, niin näet tulosteen sellaisena kuin se on minkä tahansa kerroksen kohdalla. Kerroksen numero ja korkeus näkyvät vieressä.</p>
+        <p><strong>Olennaiset luvut.</strong> Tietorivillä näkyvät arvioitu tulostusaika ja filamentti, tulostin, suutin, kerroskorkeus, materiaali ja täyttö sekä kerrosten määrä ja tulosteen koko – luettuna siitä, mitä viipalointiohjelma kirjoitti tiedostoon.</p>
+        <p><strong>PrusaSlicerin binäärinen G-code.</strong> <code>.bgcode</code>-tiedostot, jotka ovat MK4:n ja CORE Onen oletusmuoto, puretaan ja esikatsellaan kuten tavallinen G-code.</p>
+        <p><strong>Bambu Studion ja OrcaSlicerin viipaloidut tiedostot.</strong> <code>.gcode.3mf</code> – tiedosto, joka lähetetään tulostimelle ja säilyy sen SD-kortilla – sisältää tulosteen mutta ei mallia. Preview3MF näyttää tulosteen ja antaa selata alustoja, kun tiedostossa on niitä useita.</p>
+        <p><strong>Finderin symbolit ja appin ikkuna.</strong> G-code-tiedostot saavat Finderissa esikatselukuvan, ja voit vetää tiedoston Preview3MF:n ikkunaan ja katsella sitä siellä. Hyvin suuria tulosteita harvennetaan, jotta esikatselu pysyy nopeana, ja esikatselu kertoo, mitä jätettiin pois.</p>
+        <p><strong>Käyttämistäsi viipalointiohjelmista.</strong> Toimii PrusaSlicerin, Bambu Studion, OrcaSlicerin ja Curan G-coden kanssa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>Asennus</h2>
+        <p class="section-sub">Vie noin minuutin.</p>
+        <ol class="steps">
+          <li>Lataa uusin julkaisu, pura se ja siirrä <strong>Preview3MF.app</strong> kansioon <code>/Applications</code>. Tai Homebrew'lla: <code>brew install --cask cavoco/tap/preview3mf</code></li>
+          <li>Avaa appi kerran – näin Pikakatselu-laajennukset rekisteröityvät.</li>
+          <li>Avaa <strong>Järjestelmäasetukset → Yleiset → Kirjautumiskohteet ja laajennukset</strong>, klikkaa kohdan <strong>Preview3MF</strong> vieressä olevaa ⓘ-symbolia ja ota käyttöön sekä <strong>PreviewExtension</strong> että <strong>ThumbnailExtension</strong>. macOS 13:ssa ja 14:ssä ne löytyvät kohdasta <strong>Tietosuoja ja suojaus → Laajennukset → Pikakatselu</strong>.</li>
+          <li>Valmista – valitse mikä tahansa <code>.3mf</code>- tai G-code-tiedosto Finderissa ja paina välilyöntiä.</li>
+        </ol>
+        <p class="tip">💡 Jos Pikakatselu ei huomaa laajennusta heti, tyhjennä Pikakatselun välimuisti suorittamalla Päätteessä <code>qlmanage -r</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Näin se toimii</h2>
+      <p class="section-sub"><code>.3mf</code>-tiedosto on ZIP-arkisto, joka sisältää mallin tiedot XML-muodossa.</p>
+      <div class="how">
+        <p><strong>Moderni Pikakatselu-laajennus.</strong> Preview3MF toimitetaan Pikakatselun <em>appilaajennuksena</em> – sellaisena, jota macOS 13 ja uudemmat käyttävät – eikä vanhentuneena <code>.qlgenerator</code>-pakettina. Siksi se asennetaan avaamalla appi kerran eikä pudottamalla tiedostoa <code>Library/QuickLook</code>-kansioon.</p>
+        <p><strong>Purku ja jäsennys.</strong> Preview3MF poimii arkistosta <code>.model</code>-tiedostot ja lukee niistä kärkipisteet, kolmiot, koontikohteet, materiaalit ja metatiedot.</p>
+        <p><strong>Kokoonpanojen avaaminen.</strong> Komponenttiviittaukset avataan, jolloin kokoonpanokappaleista tulee osiensa verkkoja, joiden muunnokset on yhdistetty.</p>
+        <p><strong>Viipalointiohjelman omat metatiedot.</strong> Bambu Studio ja OrcaSlicer tallentavat filamenttipaletin, alustojen asettelun ja tiedon siitä, mitkä osat ovat boolean-leikkaustyökaluja, omiin tiedostoihinsa mallin rinnalle. Preview3MF lukee ne, joten kappaleet näkyvät oikean värisinä, alusta kerrallaan ja ilman negatiivisia osia, joita ei ollut tarkoituskaan tulostaa.</p>
+        <p><strong>Renderöinti.</strong> Se rakentaa SceneKit-geometrian, jossa on pintakohtaiset normaalit tasavarjostusta varten, alustan ruudukko, kolmipistevalaistus ja automaattisesti rajautuva kamera.</p>
+        <p><strong>Esikatselukuvat.</strong> Viipalointiohjelmat upottavat pakettiin yleensä valmiiksi renderöidyn PNG-kuvan – esikatselukuvalaajennus käyttää sitä oikotienä ja turvautuu SceneKitiin vain, jos kuvaa ei ole.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Usein kysytyt kysymykset</h2>
+      <p class="section-sub">Kaikki <code>.3mf</code>- ja G-code-tiedostojen esikatselusta ja avaamisesta Macilla.</p>
+      <div class="faq">
+        <details>
+          <summary>Näkyvätkö Bambu Studion tai OrcaSlicerin projektini värit?</summary>
+          <div class="answer">
+            <p>Kyllä. Bambu Studio ja OrcaSlicer tallentavat filamenttipaletin ja kunkin kappaleen filamenttipaikan omiin tiedostoihinsa <code>.3mf</code>-tiedoston sisälle, erilleen mallin tiedoista. Preview3MF lukee ne, joten monivärinen malli näkyy esikatselussa valitsemissasi väreissä eikä tasaisen harmaana. Myös tiedostot, jotka käyttävät 3MF-standardin Materials &amp; Properties -laajennusta, toimivat.</p>
+            <p>Myös siveltimellä maalatut värit näkyvät, samoin PrusaSlicerin osakohtaiset ja maalatut värit.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Miten esikatselen .3mf-tiedostoa Macilla?</summary>
+          <div class="answer">
+            <p>Asenna Preview3MF, valitse sitten mikä tahansa <code>.3mf</code>-tiedosto Finderissa ja paina <strong>välilyöntiä</strong>. Pikakatselu avaa mallista aidon 3D-esikatselun, jota voit kiertää ja zoomata – ilman viipalointiohjelmaa ja ilman erikseen avattavaa appia.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Miksi .3mf-tiedostoissani ei näy esikatselukuvia Finderissa?</summary>
+          <div class="answer">
+            <p>macOS ei oletuksena osaa renderöidä <code>.3mf</code>-tiedostoja, joten niissä näkyy vain yleinen symboli. Preview3MF lisää esikatselukuvalaajennuksen, joka piirtää Finderiin kunnollisen <strong>3MF-esikatselukuvan</strong> – se käyttää viipalointiohjelman upottamaa esikatselukuvaa, jos sellainen on, ja renderöi verkon itse, jos ei ole.</p>
+            <p>Jos symbolit eivät päivity heti, tyhjennä Pikakatselun välimuisti suorittamalla Päätteessä <code>qlmanage -r</code>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Tarvitsenko Bambu Studion tai PrusaSlicerin .3mf-tiedoston avaamiseen?</summary>
+          <div class="answer">
+            <p>Et. Preview3MF lukee <code>.3mf</code>-tiedostot suoraan, joten voit avata mallin ja tutkia sitä käynnistämättä Bambu Studiota, PrusaSliceria tai Orcaa. Se käsittelee niiden kaikkien viemät tiedostot, myös usean kappaleen alustat ja komponenttikokoonpanot.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Voiko G-codea esikatsella Macilla?</summary>
+          <div class="answer">
+            <p>Kyllä. Valitse PrusaSlicerin, Bambu Studion, OrcaSlicerin tai Curan <code>.gcode</code>-tiedosto Finderissa ja paina <strong>välilyöntiä</strong>: Preview3MF piirtää tulostusradan tulostettuina viivoina tyypin mukaan väritettynä. Liukusäätimellä voit selata tulostetta kerros kerrokselta, ja lisäksi näet arvioidun tulostusajan, filamentin ja tulostusprofiilin.</p>
+            <p>PrusaSlicerin binääriset <code>.bgcode</code>-tiedostot ja Bambu Studion viipaloidut <code>.gcode.3mf</code>-tiedostot toimivat samalla tavalla. Finder näyttää niillekin esikatselukuvan – viipalointiohjelman upottaman, jos sellainen on – ja voit vetää minkä tahansa niistä Preview3MF:n ikkunaan.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mikä on .gcode.3mf-tiedosto, ja miten sen saa auki Macilla?</summary>
+          <div class="answer">
+            <p><code>.gcode.3mf</code> on Bambu Studiolla tai OrcaSlicerilla viipaloitu tuloste: tiedosto, joka lähetetään tulostimelle ja säilyy sen SD-kortilla. Se sisältää kunkin viipaloidun alustan G-coden mutta ei 3D-mallia, joten useimmat 3MF-katseluohjelmat eivät näytä mitään.</p>
+            <p>Kun Preview3MF on asennettu, paina tiedoston kohdalla Finderissa <strong>välilyöntiä</strong>, niin näet itse tulosteen, voit selata sen kerroksia ja vaihtaa alustaa, jos niitä on useampi.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Miten avaan .bgcode-tiedoston Macilla?</summary>
+          <div class="answer">
+            <p><code>.bgcode</code>-tiedosto on PrusaSlicerin binääristä G-codea, joka on oletusmuoto esimerkiksi MK4- ja CORE One -tulostimissa. Se on pakattu, joten tekstieditorissa ei näy mitään luettavaa.</p>
+            <p>Preview3MF purkaa sen: paina <strong>välilyöntiä</strong> <code>.bgcode</code>-tiedoston kohdalla Finderissa, niin näet tulostusradan 3D:nä ja kerrosliukusäätimen, aivan kuten tavallisessa <code>.gcode</code>-tiedostossa.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Onko Macille ilmaista G-code-katseluohjelmaa?</summary>
+          <div class="answer">
+            <p>On. Preview3MF on ilmainen ja avointa lähdekoodia, ja se esikatselee G-coden avaamatta viipalointiohjelmaa: paina <strong>välilyöntiä</strong> <code>.gcode</code>-, <code>.bgcode</code>- tai <code>.gcode.3mf</code>-tiedoston kohdalla Finderissa, niin näet tulosteen 3D:nä ja voit selata sitä kerros kerrokselta.</p>
+            <p>Se on katseluohjelma viipaloidun tiedoston tarkistamiseen, ei editori eikä viipalointiohjelma: se ei muuta G-codea eikä lähetä sitä tulostimelle.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Minkä viipalointiohjelmien kanssa Preview3MF toimii?</summary>
+          <div class="answer">
+            <p>Bambu Studion, OrcaSlicerin ja PrusaSlicerin projektitiedostot (<code>.3mf</code>) näkyvät esikatselussa filamenttiväreineen, alustoineen ja tulostusasetuksineen, ja minkä tahansa muun ohjelman standardinmukaiset 3MF-tiedostot näkyvät tavallisina malleina.</p>
+            <p>PrusaSlicerin, Bambu Studion, OrcaSlicerin ja Curan G-code näkyy esikatselussa tulosteena, mukaan lukien PrusaSlicerin binäärinen <code>.bgcode</code> ja Bambu Studion viipaloitu <code>.gcode.3mf</code>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Näenkö tiedoston tulostusajan ja filamentin avaamatta viipalointiohjelmaa?</summary>
+          <div class="answer">
+            <p>Kyllä, kunhan tiedosto on viipaloitu. G-code-tiedostosta tai Bambu Studion tai OrcaSlicerin projektista, jossa on viipaloituja alustoja, esikatselun tietorivi näyttää viipalointiohjelman laskeman arvioidun tulostusajan ja filamentin painon sekä tulostimen, suuttimen, kerroskorkeuden, materiaalin ja täytön.</p>
+            <p>Viipaloimattomasta mallista ei ole arviota näytettäväksi, ainoastaan koko ja tulostusasetukset.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mikä on .3mf-tiedosto?</summary>
+          <div class="answer">
+            <p>3MF (3D Manufacturing Format) on moderni 3D-tulostuksen tiedostomuoto – XML:ää sisältävä ZIP-arkisto, johon tallentuvat verkon lisäksi värit, materiaalit ja tulostuksen metatiedot. Se on Bambu Studion ja PrusaSlicerin kaltaisten viipalointiohjelmien oletusprojektimuoto, ja toisin kuin <code>.stl</code>, se voi sisältää useita kappaleita, värejä ja yksiköitä yhdessä tiedostossa.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Onko Preview3MF ilmainen?</summary>
+          <div class="answer">
+            <p>Kyllä – se on täysin ilmainen ja avointa lähdekoodia MIT-lisenssillä. Julkaisusivun versiot ovat Applen allekirjoittamia ja notarisoimia, joten Gatekeeper avaa ne ilman varoituksia.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mitä Maceja ja macOS-versioita tuetaan? Toimiiko se macOS Tahoessa?</summary>
+          <div class="answer">
+            <p>Preview3MF toimii <strong>macOS 13:ssa (Ventura) ja uudemmissa</strong> – myös Sonomassa, Sequoiassa ja <strong>macOS 26 Tahoessa</strong>, jolla sitä aktiivisesti kehitetään. Se toimitetaan universal-binaarina, joten se toimii natiivisti sekä Apple Silicon -Maceissa että Intel-Maceissa.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Preview3MF on ilmainen ja avointa lähdekoodia, ja se on julkaistu MIT-lisenssillä.</p>
+      <p><a href="https://github.com/cavoco/Preview3MF">GitHub</a> · <a href="https://github.com/cavoco/Preview3MF/releases/latest">Julkaisut</a> · <a href="https://github.com/cavoco/Preview3MF/issues">Ilmoita ongelmasta</a></p>
+      <p class="langs"><a href="/Preview3MF/" hreflang="en" lang="en">English</a> <a href="/Preview3MF/de/" hreflang="de" lang="de">Deutsch</a> <a href="/Preview3MF/es/" hreflang="es" lang="es">Español</a> <a href="/Preview3MF/fr/" hreflang="fr" lang="fr">Français</a> <a href="/Preview3MF/it/" hreflang="it" lang="it">Italiano</a> <a href="/Preview3MF/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/Preview3MF/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/Preview3MF/pt-pt/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <strong>Suomi</strong> <a href="/Preview3MF/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/Preview3MF/af/" hreflang="af" lang="af">Afrikaans</a> <a href="/Preview3MF/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/Preview3MF/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    </div>
+  </footer>
+</body>
+</html>
