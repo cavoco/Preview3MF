@@ -46,6 +46,12 @@
             "value" : "%@ vulling"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de preenchimento"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -115,6 +121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "lagen van %@ mm"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "camadas de %@ mm"
           }
         },
         "pt-PT" : {
@@ -188,6 +200,12 @@
             "value" : "nozzle van %@ mm"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bico de %@ mm"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -257,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ driehoeken"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ triângulos"
           }
         },
         "pt-PT" : {
@@ -427,6 +451,24 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld lagen"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld camada"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld camadas"
                 }
               }
             }
@@ -659,6 +701,24 @@
             }
           }
         },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld objeto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld objetos"
+                }
+              }
+            }
+          }
+        },
         "pt-PT" : {
           "variations" : {
             "plural" : {
@@ -784,6 +844,12 @@
             "value" : "%1$lld u %2$lld min"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld h %2$lld min"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -850,6 +916,12 @@
           }
         },
         "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min"
@@ -926,6 +998,12 @@
             "value" : "1 op %lld lagen"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 em cada %lld camadas"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -995,6 +1073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 op %lld lijnen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 em cada %lld linhas"
           }
         },
         "pt-PT" : {
@@ -1068,6 +1152,12 @@
             "value" : "3D/3dmodel.model niet gevonden in het archief"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D/3dmodel.model não encontrado no arquivo"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1134,6 +1224,12 @@
           }
         },
         "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 min"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "<1 min"
@@ -1210,6 +1306,12 @@
             "value" : "door %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "por %@"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1279,6 +1381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kan het .3mf-archief niet openen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível abrir o arquivo .3mf"
           }
         },
         "pt-PT" : {
@@ -1352,6 +1460,12 @@
             "value" : "Info inklappen"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recolher as informações"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1421,6 +1535,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modelinfo verbergen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar informações do modelo"
           }
         },
         "pt-PT" : {
@@ -1494,6 +1614,12 @@
             "value" : "Laag"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camada"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1563,6 +1689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volgende plaat"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próxima placa"
           }
         },
         "pt-PT" : {
@@ -1636,6 +1768,12 @@
             "value" : "geen vulling"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem preenchimento"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1705,6 +1843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "geen binnenwanden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem paredes internas"
           }
         },
         "pt-PT" : {
@@ -1778,6 +1922,12 @@
             "value" : "Draaien pauzeren"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar a rotação"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1847,6 +1997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plaat %1$lld/%2$lld"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placa %1$lld/%2$lld"
           }
         },
         "pt-PT" : {
@@ -1920,6 +2076,12 @@
             "value" : "Vorige plaat"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placa anterior"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1989,6 +2151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Draaien hervatten"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar a rotação"
           }
         },
         "pt-PT" : {
@@ -2062,6 +2230,12 @@
             "value" : "Alle info tonen"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar todas as informações"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2131,6 +2305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modelinfo tonen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar informações do modelo"
           }
         },
         "pt-PT" : {
@@ -2204,6 +2384,12 @@
             "value" : "vereenvoudigd: %@"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "simplificado: %@"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2275,6 +2461,12 @@
             "value" : "Supports"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suportes"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2344,6 +2536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "XML-verwerking mislukt: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falha ao analisar o XML: %@"
           }
         },
         "pt-PT" : {

@@ -46,6 +46,12 @@
             "value" : "3D-productieformaat (.3mf)"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de manufatura 3D (.3mf)"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -118,6 +124,12 @@
           }
         },
         "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF"
+          }
+        },
+        "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preview3MF"
@@ -200,6 +212,12 @@
             "value" : "Preview3MF"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview3MF"
+          }
+        },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
@@ -269,6 +287,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "G-code-printbestand (.gcode)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivo G-code (.gcode)"
           }
         },
         "pt-PT" : {
