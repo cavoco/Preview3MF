@@ -247,4 +247,11 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://cavoco.github.io/Preview3MF/ru/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/"/>
   </url>
+  <url>
+    <loc>https://cavoco.github.io/Preview3MF/gcode-viewer-mac/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/gcode-viewer-mac/"/>
+  </url>
 </urlset>

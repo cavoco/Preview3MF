@@ -163,6 +163,8 @@ and built from `site/`:
 - `site/template.html` is the page, with a `{{key}}` wherever there is text
 - `site/i18n/en.json` holds the English text, and `site/i18n/<language>.json` each translation
 - `scripts/build_site.py` writes `docs/index.html`, `docs/<language>/index.html` and the sitemap
+- further pages, such as the G-code viewer page, have a template in `site/` and their own folder of text
+  under `site/i18n/`; the script builds one in each language that has a file there
 
 Edit the template or the JSON, never the pages in `docs/`, then run `scripts/build_site.py`.
 Text a language hasn't translated yet is shown in English, and the script lists it.

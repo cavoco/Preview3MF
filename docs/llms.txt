@@ -32,6 +32,7 @@
 ## Links
 
 - [Website](https://cavoco.github.io/Preview3MF/): features, installation and frequently asked questions
+- [G-code viewer for Mac](https://cavoco.github.io/Preview3MF/gcode-viewer-mac/): what the G-code preview shows, the file types it opens, and questions about it
 - [Source code and README](https://github.com/cavoco/Preview3MF)
 - [Releases and changelog](https://github.com/cavoco/Preview3MF/releases)
 - [Report a problem](https://github.com/cavoco/Preview3MF/issues)

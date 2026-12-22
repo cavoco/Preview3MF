@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{g_title}}</title>
+  <meta name="description" content="{{g_description}}">
+  <meta property="og:title" content="{{g_title}}">
+  <meta property="og:description" content="{{g_og_description}}">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/gcode-preview.png">
+  <meta property="og:image:alt" content="{{g_shot_alt}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{g_title}}">
+  <meta name="twitter:description" content="{{g_og_description}}">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/gcode-preview.png">
+  <link rel="canonical" href="{{CANONICAL}}">
+{{HREFLANG}}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="{{ROOT}}gcode-preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": "G-code viewer for Mac",
+    "description": {{json:g_app_description}},
+    "inLanguage": "{{LANG}}",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/gcode-preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/gcode-preview.png",
+    "url": "{{HOME}}",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+{{FAQ_JSONLD}}
+{{STYLE}}
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">{{g_badge}}</div>
+      <h1>{{g_h1}}</h1>
+      <p class="tagline">{{g_tagline}}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">{{u004}}</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">{{u005}}</a>
+      </div>
+      <p class="req">{{u006}}</p>
+      <div class="shot">
+        <picture>
+          <source srcset="{{ROOT}}gcode-preview.webp" type="image/webp">
+          <img src="{{ROOT}}gcode-preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="{{g_shot_alt}}">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>{{g_see_h2}}</h2>
+      <p class="section-sub">{{g_see_sub}}</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🧵</div><h3>{{g_see_1_h}}</h3><p>{{g_see_1_p}}</p></div>
+        <div class="feature"><div class="ico">🥞</div><h3>{{g_see_2_h}}</h3><p>{{g_see_2_p}}</p></div>
+        <div class="feature"><div class="ico">⏱️</div><h3>{{g_see_3_h}}</h3><p>{{g_see_3_p}}</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>{{g_see_4_h}}</h3><p>{{g_see_4_p}}</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>{{g_see_5_h}}</h3><p>{{g_see_5_p}}</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>{{g_see_6_h}}</h3><p>{{g_see_6_p}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{{g_files_h2}}</h2>
+      <p class="section-sub">{{g_files_sub}}</p>
+      <div class="how">
+        <p>{{g_files_1}}</p>
+        <p>{{g_files_2}}</p>
+        <p>{{g_files_3}}</p>
+        <p>{{g_files_4}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{{g_why_h2}}</h2>
+      <div class="how" style="margin-top: 36px">
+        <p>{{g_why_1}}</p>
+        <p>{{g_why_2}}</p>
+        <p>{{g_why_3}}</p>
+        <p>{{g_why_4}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>{{u044}}</h2>
+        <p class="section-sub">{{u045}}</p>
+        <ol class="steps">
+          <li>{{u046}}</li>
+          <li>{{u047}}</li>
+          <li>{{u048}}</li>
+          <li>{{u049}}</li>
+        </ol>
+        <p class="tip">{{u050}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{{g_faq_h2}}</h2>
+      <div class="faq" style="margin-top: 36px">
+        <details>
+          <summary>{{g_q1}}</summary>
+          <div class="answer">
+            <p>{{g_a1}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{g_q2}}</summary>
+          <div class="answer">
+            <p>{{g_a2}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{g_q3}}</summary>
+          <div class="answer">
+            <p>{{g_a3}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{g_q4}}</summary>
+          <div class="answer">
+            <p>{{g_a4}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{g_q5}}</summary>
+          <div class="answer">
+            <p>{{g_a5}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{g_q6}}</summary>
+          <div class="answer">
+            <p>{{g_a6}}</p>
+          </div>
+        </details>
+      </div>
+      <p class="section-sub" style="margin: 40px auto 0">{{g_home_link}}</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>{{u095}}</p>
+      <p>{{u096}}</p>
+      {{SWITCHER}}
+    </div>
+  </footer>
+</body>
+</html>
