@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="m9sMwKGgnUYRvpNPA6xim8i6-lfr7zzsQnmdZpkmvWY">
-  <title>Preview3MF — 3MF Quick Look &amp; Finder Thumbnails on macOS</title>
-  <meta name="description" content="A free 3MF QuickLook plugin for Mac. Press Space in Finder to see a 3D preview of any .3mf file — in full color for Bambu Studio and OrcaSlicer projects — plus real 3MF thumbnails on every icon. No slicer needed.">
-  <meta property="og:title" content="Preview3MF — 3MF Quick Look &amp; Finder Thumbnails on macOS">
-  <meta property="og:description" content="Press Space on any .3mf file in Finder to see a 3D preview, in full color for Bambu and Orca projects — no slicer needed.">
+  <title>Preview3MF — 3MF &amp; G-code Quick Look and Finder Thumbnails on macOS</title>
+  <meta name="description" content="A free 3MF and G-code QuickLook plugin for Mac. Press Space in Finder to see a 3D preview of any .3mf model in its filament colors, or of a sliced .gcode, .bgcode or .gcode.3mf print layer by layer — plus real thumbnails on every icon. No slicer needed.">
+  <meta property="og:title" content="Preview3MF — 3MF &amp; G-code Quick Look and Finder Thumbnails on macOS">
+  <meta property="og:description" content="Press Space on any .3mf or G-code file in Finder to see a 3D preview: models in full color for Bambu, Orca and Prusa projects, prints layer by layer — no slicer needed.">
   <meta property="og:image" content="https://cavoco.github.io/Preview3MF/preview.png">
   <meta property="og:image:alt" content="Preview3MF showing a 3D model on a build-plate grid in Quick Look">
   <meta property="og:url" content="https://cavoco.github.io/Preview3MF/">
   <meta property="og:site_name" content="Preview3MF">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Preview3MF — 3MF Quick Look &amp; Finder Thumbnails on macOS">
-  <meta name="twitter:description" content="Press Space on any .3mf file in Finder to see a 3D preview, in full color for Bambu and Orca projects — no slicer needed.">
+  <meta name="twitter:title" content="Preview3MF — 3MF &amp; G-code Quick Look and Finder Thumbnails on macOS">
+  <meta name="twitter:description" content="Press Space on any .3mf or G-code file in Finder to see a 3D preview: models in full color for Bambu, Orca and Prusa projects, prints layer by layer — no slicer needed.">
   <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/preview.png">
   <link rel="canonical" href="https://cavoco.github.io/Preview3MF/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
@@ -25,8 +25,8 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Preview3MF",
-    "alternateName": "3MF QuickLook plugin for Mac",
-    "description": "A macOS Quick Look extension for .3mf files. Press Space in Finder to see a 3D preview of any model — rendered in your filament colors for Bambu Studio and OrcaSlicer projects — plus real 3MF thumbnails on every Finder icon. No slicer needed.",
+    "alternateName": ["3MF QuickLook plugin for Mac", "G-code viewer for Mac"],
+    "description": "A macOS Quick Look extension for .3mf files and sliced G-code. Press Space in Finder to see a 3D preview of any model — rendered in your filament colors for Bambu Studio, OrcaSlicer and PrusaSlicer projects — or of a .gcode, .bgcode or .gcode.3mf print, layer by layer. Real thumbnails on every Finder icon. No slicer needed.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
     "screenshot": "https://cavoco.github.io/Preview3MF/preview.png",
@@ -50,7 +50,7 @@
       {
         "@type": "Question",
         "name": "Does it show the colors from my Bambu Studio or OrcaSlicer project?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bambu Studio and OrcaSlicer store the filament palette and each object's filament slot in their own files inside the .3mf, separately from the model data. Preview3MF reads those, so a multi-color model previews in the colors you assigned rather than a flat gray. Files using the standard 3MF Materials & Properties extension work too. One limit: color painted onto part of a single mesh with the paint brush is not read yet — colors assigned per object are." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bambu Studio and OrcaSlicer store the filament palette and each object's filament slot in their own files inside the .3mf, separately from the model data. Preview3MF reads those, so a multi-color model previews in the colors you assigned rather than a flat gray. Files using the standard 3MF Materials & Properties extension work too. Colors painted on with the paint brush show too, and so do PrusaSlicer's part and painted colors." }
       },
       {
         "@type": "Question",
@@ -70,7 +70,17 @@
       {
         "@type": "Question",
         "name": "Can I preview G-code on a Mac?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select a .gcode or .bgcode file from PrusaSlicer, Bambu Studio, OrcaSlicer or Cura in Finder and press Space: Preview3MF draws the toolpath as printed lines, coloured by feature, with a slider to step through the print layer by layer, plus the estimated print time, filament and print profile. Finder shows a thumbnail for G-code files too, using the slicer's embedded preview when there is one. PrusaSlicer's binary .bgcode files work too." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select a .gcode file from PrusaSlicer, Bambu Studio, OrcaSlicer or Cura in Finder and press Space: Preview3MF draws the toolpath as printed lines, colored by feature, with a slider to step through the print layer by layer, plus the estimated print time, filament and print profile. PrusaSlicer's binary .bgcode files and Bambu Studio's sliced .gcode.3mf files work the same way. Finder shows a thumbnail for them too, using the slicer's embedded preview when there is one, and you can drop any of them onto the Preview3MF window." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a .gcode.3mf file, and how do I open one on a Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A .gcode.3mf is a sliced print from Bambu Studio or OrcaSlicer: the file that is sent to the printer and kept on its SD card. It holds the G-code for each sliced plate and no 3D model, so most 3MF viewers show nothing. With Preview3MF installed, press Space on it in Finder to see the print itself, step through its layers, and page between plates when there is more than one." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I open a .bgcode file on a Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A .bgcode file is PrusaSlicer's binary G-code, the default for printers like the MK4 and CORE One. It is compressed, so a text editor shows nothing readable. Preview3MF decodes it: press Space on a .bgcode file in Finder to see the toolpath in 3D with a layer slider, the same as a plain .gcode file." }
       },
       {
         "@type": "Question",
@@ -224,7 +234,7 @@
     <div class="wrap">
       <div class="badge">macOS Quick Look extension</div>
       <h1>Preview <code style="font-size:.8em">.3mf</code> files instantly on Mac</h1>
-      <p class="tagline">A <strong>3MF viewer for Mac</strong> built into Quick Look. Press <strong>Space</strong> to open a <code>.3mf</code> file on Mac and see a 3D preview of the model — in your actual <strong>filament colors</strong> for Bambu Studio and OrcaSlicer projects. No slicer needed.</p>
+      <p class="tagline">A <strong>3MF viewer for Mac</strong> built into Quick Look. Press <strong>Space</strong> to open a <code>.3mf</code> file on Mac and see a 3D preview of the model — in your actual <strong>filament colors</strong> for Bambu Studio, OrcaSlicer and PrusaSlicer projects. It's a <strong>G-code viewer</strong> too: sliced <code>.gcode</code>, <code>.bgcode</code> and <code>.gcode.3mf</code> prints open the same way, layer by layer. No slicer needed.</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ Download for macOS</a>
         <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">View on GitHub</a>
@@ -251,12 +261,28 @@
         <div class="feature"><div class="ico">🖱️</div><h3>Interactive controls</h3><p>Orbit and zoom with your mouse or trackpad in the preview.</p></div>
         <div class="feature"><div class="ico">🎨</div><h3>Your filament colors</h3><p>Reads the palette out of Bambu Studio, OrcaSlicer and PrusaSlicer projects — per part and painted — so a multi-color model looks like the print, not a gray blob. Standard 3MF color groups too.</p></div>
         <div class="feature"><div class="ico">📐</div><h3>Model info overlay</h3><p>Dimensions, triangle and object counts, and for sliced Bambu Studio and OrcaSlicer projects, estimated print time and filament weight per plate.</p></div>
-        <div class="feature"><div class="ico">🖼️</div><h3>Finder thumbnails</h3><p>Rendered icons for <code>.3mf</code> and <code>.gcode</code> files, reusing the slicer's embedded preview when available.</p></div>
-        <div class="feature"><div class="ico">🧵</div><h3>G-code previews</h3><p>Press Space on a <code>.gcode</code> or binary <code>.bgcode</code> file to see every printed line, coloured by feature like your slicer shows it, and scrub through it layer by layer.</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>Finder thumbnails</h3><p>Rendered icons for <code>.3mf</code>, <code>.gcode</code> and <code>.bgcode</code> files, reusing the slicer's embedded preview when available.</p></div>
+        <div class="feature"><div class="ico">🧵</div><h3>G-code previews</h3><p>Press Space on a <code>.gcode</code>, binary <code>.bgcode</code> or sliced <code>.gcode.3mf</code> file to see every printed line, colored by feature like your slicer shows it, and scrub through it layer by layer.</p></div>
         <div class="feature"><div class="ico">🧩</div><h3>Multi-object &amp; assemblies</h3><p>Handles Bambu Studio, PrusaSlicer, and component assemblies.</p></div>
         <div class="feature"><div class="ico">🗂️</div><h3>Plate by plate</h3><p>A three-plate project shows one plate at a time, named as you named it — not every plate scattered across the bed at once.</p></div>
         <div class="feature"><div class="ico">🌗</div><h3>Dark mode &amp; your language</h3><p>Follows your Mac's appearance and language: English, German, Dutch, French, Spanish, Italian, Portuguese, Russian, Turkish, Finnish, Afrikaans and Chinese.</p></div>
         <div class="feature"><div class="ico">⬆️</div><h3>Automatic updates</h3><p>New versions arrive on their own, signature-verified before installing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcode">
+    <div class="wrap">
+      <h2>A G-code viewer for Mac, in Quick Look</h2>
+      <p class="section-sub">Check a sliced print before it goes to the printer — without opening the slicer again.</p>
+      <div class="how">
+        <p><strong>Press Space on a print.</strong> Select a <code>.gcode</code> file in Finder and press Space. Preview3MF draws every extrusion as a bead of plastic on the printer's own bed, colored by feature — walls, infill, supports, top surfaces — the way your slicer's preview shows it.</p>
+        <p><strong>Step through the layers.</strong> Drag the layer slider, or scroll over it, to see the print as it stands at any layer, with the layer number and height beside it.</p>
+        <p><strong>The numbers that matter.</strong> The info line gives the estimated print time and filament, the printer, nozzle, layer height, material and infill, the layer count and the print's size, read from what the slicer wrote into the file.</p>
+        <p><strong>PrusaSlicer binary G-code.</strong> <code>.bgcode</code> files, the default for the MK4 and CORE One, are decoded and previewed like plain G-code.</p>
+        <p><strong>Bambu Studio and OrcaSlicer sliced files.</strong> A <code>.gcode.3mf</code> — the file sent to the printer and kept on its SD card — holds the print and no model. Preview3MF shows the print, and pages through the plates when the file has several.</p>
+        <p><strong>Finder icons and the app window.</strong> G-code files get a thumbnail in Finder, and you can drop one onto the Preview3MF window to look at it there. Very large prints are thinned to stay quick, and the preview says what was left out.</p>
+        <p><strong>From the slicers you use.</strong> Works with G-code from PrusaSlicer, Bambu Studio, OrcaSlicer and Cura.</p>
       </div>
     </div>
   </section>
@@ -270,7 +296,7 @@
           <li>Download the latest release, unzip it, and move <strong>Preview3MF.app</strong> to <code>/Applications</code>. Or, with Homebrew: <code>brew install --cask cavoco/tap/preview3mf</code></li>
           <li>Launch it once — this registers the Quick Look extensions.</li>
           <li>Go to <strong>System Settings → Privacy &amp; Security → Extensions → Quick Look</strong> and enable both <strong>PreviewExtension</strong> and <strong>ThumbnailExtension</strong>.</li>
-          <li>That's it — press Space on any <code>.3mf</code> file in Finder.</li>
+          <li>That's it — press Space on any <code>.3mf</code> or G-code file in Finder.</li>
         </ol>
         <p class="tip">💡 If Quick Look doesn't pick it up immediately, run <code>qlmanage -r</code> in Terminal to reset the Quick Look cache.</p>
       </div>
@@ -295,13 +321,13 @@
   <section>
     <div class="wrap">
       <h2>Frequently asked questions</h2>
-      <p class="section-sub">Everything about previewing and opening <code>.3mf</code> files on a Mac.</p>
+      <p class="section-sub">Everything about previewing and opening <code>.3mf</code> and G-code files on a Mac.</p>
       <div class="faq">
         <details>
           <summary>Does it show the colors from my Bambu Studio or OrcaSlicer project?</summary>
           <div class="answer">
             <p>Yes. Bambu Studio and OrcaSlicer store the filament palette and each object's filament slot in their own files inside the <code>.3mf</code>, separately from the model data. Preview3MF reads those, so a multi-color model previews in the colors you assigned rather than a flat gray. Files using the standard 3MF Materials &amp; Properties extension work too.</p>
-            <p>One limit: color painted onto part of a single mesh with the paint brush isn't read yet — colors assigned per object are.</p>
+            <p>Colors painted on with the paint brush show too, and so do PrusaSlicer's part and painted colors.</p>
           </div>
         </details>
         <details>
@@ -326,7 +352,22 @@
         <details>
           <summary>Can I preview G-code on a Mac?</summary>
           <div class="answer">
-            <p>Yes. Select a <code>.gcode</code> or <code>.bgcode</code> file from PrusaSlicer, Bambu Studio, OrcaSlicer or Cura in Finder and press Space: Preview3MF draws the toolpath as printed lines, coloured by feature, with a slider to step through the print layer by layer, plus the estimated print time, filament and print profile. Finder shows a thumbnail for G-code files too, using the slicer's embedded preview when there is one. PrusaSlicer's binary <code>.bgcode</code> files work too.</p>
+            <p>Yes. Select a <code>.gcode</code> file from PrusaSlicer, Bambu Studio, OrcaSlicer or Cura in Finder and press <strong>Space</strong>: Preview3MF draws the toolpath as printed lines, colored by feature, with a slider to step through the print layer by layer, plus the estimated print time, filament and print profile.</p>
+            <p>PrusaSlicer's binary <code>.bgcode</code> files and Bambu Studio's sliced <code>.gcode.3mf</code> files work the same way. Finder shows a thumbnail for them too, using the slicer's embedded preview when there is one, and you can drop any of them onto the Preview3MF window.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is a .gcode.3mf file, and how do I open one on a Mac?</summary>
+          <div class="answer">
+            <p>A <code>.gcode.3mf</code> is a sliced print from Bambu Studio or OrcaSlicer: the file that is sent to the printer and kept on its SD card. It holds the G-code for each sliced plate and no 3D model, so most 3MF viewers show nothing.</p>
+            <p>With Preview3MF installed, press <strong>Space</strong> on it in Finder to see the print itself, step through its layers, and page between plates when there is more than one.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I open a .bgcode file on a Mac?</summary>
+          <div class="answer">
+            <p>A <code>.bgcode</code> file is PrusaSlicer's binary G-code, the default for printers like the MK4 and CORE One. It is compressed, so a text editor shows nothing readable.</p>
+            <p>Preview3MF decodes it: press <strong>Space</strong> on a <code>.bgcode</code> file in Finder to see the toolpath in 3D with a layer slider, the same as a plain <code>.gcode</code> file.</p>
           </div>
         </details>
         <details>

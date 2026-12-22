@@ -3,7 +3,7 @@
 [![Download](https://img.shields.io/github/v/release/cavoco/Preview3MF?label=Download&sort=semver)](https://github.com/cavoco/Preview3MF/releases/latest)
 [![Website](https://img.shields.io/badge/Website-cavoco.github.io%2FPreview3MF-blue)](https://cavoco.github.io/Preview3MF/)
 
-A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sliced **G-code**. Press Space on any `.3mf` or `.gcode` file in Finder to see a 3D preview of the model or the print — no slicer needed.
+A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sliced **G-code** (`.gcode`, PrusaSlicer's `.bgcode`, Bambu Studio's `.gcode.3mf`). Press Space on one in Finder to see a 3D preview of the model, or of the print layer by layer — no slicer needed.
 
 <p align="center">
   <img src="docs/preview.png" alt="Preview3MF showing a multi-colour knitted reindeer on a build-plate grid in Quick Look" width="700">
