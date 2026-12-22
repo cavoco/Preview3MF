@@ -58,7 +58,7 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   host app for inline preview, with the same layer slider and plate paging
 - **Info on or off** — the ⓘ button, or **View → Hide Model Info** (⌘I) in the app; the app's choice
   also decides whether Space-bar previews open with the info showing
-- **Languages** — English, German, Dutch, French, Spanish, Italian, Portuguese (Portugal), Russian, Turkish,
+- **Languages** — English, German, Dutch, French, Spanish, Italian, Portuguese (Portugal and Brazil), Russian, Turkish,
   Finnish, Afrikaans and Simplified Chinese, following your Mac's language
 - **Automatic updates** — signed updates delivered through Sparkle
 - **Help links** — star the project or report a problem from the Help menu or the foot of the
@@ -170,6 +170,7 @@ Text a language hasn't translated yet is shown in English, and the script lists 
 
 Full history and downloads are on the [Releases page](https://github.com/cavoco/Preview3MF/releases). Recent highlights:
 
+- **v1.2.3** — Brazilian Portuguese
 - **v1.2.2** — G-code opens in the app window too, with the layer slider and plate paging; every sliced `.gcode.3mf` gets a Finder icon
 - **v1.2.1** — Bambu Studio's sliced `.gcode.3mf` files, with plate paging; Russian and Turkish; translucent filaments no longer draw invisible
 - **v1.2.0** — binary G-code (`.bgcode`); PrusaSlicer parts in their own filament colours; View → Hide Model Info (⌘I); eight new languages

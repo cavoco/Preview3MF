@@ -20,7 +20,7 @@
 
 - macOS 13 Ventura or later, including Sonoma, Sequoia and macOS 26 Tahoe. Universal: Apple Silicon and Intel.
 - Free and open source under the MIT License. Signed and notarized by Apple. Updates itself.
-- Available in English, German, Dutch, French, Spanish, Italian, Portuguese, Russian, Turkish, Finnish, Afrikaans and Simplified Chinese.
+- Available in English, German, Dutch, French, Spanish, Italian, Portuguese (Portugal and Brazil), Russian, Turkish, Finnish, Afrikaans and Simplified Chinese.
 
 ## Install
 
