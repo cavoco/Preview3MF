@@ -31,6 +31,7 @@ LANGUAGES = {
     "es": ("es", "es_ES", "Español"),
     "fr": ("fr", "fr_FR", "Français"),
     "pt-BR": ("pt-br", "pt_BR", "Português (Brasil)"),
+    "pt-PT": ("pt-pt", "pt_PT", "Português (Portugal)"),
 }
 
 

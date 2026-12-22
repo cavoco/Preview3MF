@@ -10,6 +10,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/"/>
   </url>
   <url>
     <loc>https://cavoco.github.io/Preview3MF/de/</loc>
@@ -21,6 +22,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/"/>
   </url>
   <url>
     <loc>https://cavoco.github.io/Preview3MF/es/</loc>
@@ -32,6 +34,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/"/>
   </url>
   <url>
     <loc>https://cavoco.github.io/Preview3MF/fr/</loc>
@@ -43,6 +46,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/"/>
   </url>
   <url>
     <loc>https://cavoco.github.io/Preview3MF/pt-br/</loc>
@@ -54,5 +58,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/"/>
+  </url>
+  <url>
+    <loc>https://cavoco.github.io/Preview3MF/pt-pt/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/"/>
   </url>
 </urlset>
