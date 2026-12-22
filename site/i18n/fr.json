@@ -53,7 +53,7 @@
   "u045": "Environ une minute suffit.",
   "u046": "Téléchargez la dernière version, décompressez-la et déplacez <strong>Preview3MF.app</strong> dans <code>/Applications</code>. Ou, avec Homebrew : <code>brew install --cask cavoco/tap/preview3mf</code>",
   "u047": "Lancez l’app une fois : cela enregistre les extensions Coup d’œil.",
-  "u048": "Ouvrez <strong>Réglages Système → Général → Ouverture et extensions → Coup d’œil</strong> et activez <strong>PreviewExtension</strong> ainsi que <strong>ThumbnailExtension</strong>. Sous macOS 13 et 14, elles se trouvent dans <strong>Confidentialité et sécurité → Extensions → Coup d’œil</strong>.",
+  "u048": "Ouvrez <strong>Réglages Système → Général → Ouverture et extensions</strong>, cliquez sur le ⓘ à côté de <strong>Preview3MF</strong> et activez <strong>PreviewExtension</strong> ainsi que <strong>ThumbnailExtension</strong>. Sous macOS 13 et 14, elles se trouvent dans <strong>Confidentialité et sécurité → Extensions → Coup d’œil</strong>.",
   "u049": "C’est tout : sélectionnez un fichier <code>.3mf</code> ou G-code dans le Finder et appuyez sur la barre d’espace.",
   "u050": "💡 Si Coup d’œil ne prend pas l’extension en compte tout de suite, exécutez <code>qlmanage -r</code> dans le Terminal pour réinitialiser le cache de Coup d’œil.",
   "u051": "Comment ça marche",

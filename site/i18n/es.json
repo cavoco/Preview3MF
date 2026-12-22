@@ -53,7 +53,7 @@
   "u045": "Se tarda más o menos un minuto.",
   "u046": "Descarga la última versión, descomprímela y mueve <strong>Preview3MF.app</strong> a <code>/Applications</code>. O bien, con Homebrew: <code>brew install --cask cavoco/tap/preview3mf</code>",
   "u047": "Ábrela una vez: así se registran las extensiones de Vista rápida.",
-  "u048": "Ve a <strong>Ajustes del Sistema → General → Ítems de inicio y extensiones → Vista rápida</strong> y activa tanto <strong>PreviewExtension</strong> como <strong>ThumbnailExtension</strong>. En macOS 13 y 14 está en <strong>Privacidad y seguridad → Extensiones → Vista rápida</strong>.",
+  "u048": "Ve a <strong>Ajustes del Sistema → General → Ítems de inicio y extensiones</strong>, haz clic en la ⓘ junto a <strong>Preview3MF</strong> y activa tanto <strong>PreviewExtension</strong> como <strong>ThumbnailExtension</strong>. En macOS 13 y 14 está en <strong>Privacidad y seguridad → Extensiones → Vista rápida</strong>.",
   "u049": "Listo: pulsa la barra espaciadora sobre cualquier archivo <code>.3mf</code> o G-code en el Finder.",
   "u050": "💡 Si Vista rápida no lo detecta enseguida, ejecuta <code>qlmanage -r</code> en Terminal para restablecer la caché de Vista rápida.",
   "u051": "Cómo funciona",

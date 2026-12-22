@@ -26,7 +26,7 @@
 
 1. Download the latest release from https://github.com/cavoco/Preview3MF/releases/latest and move Preview3MF.app to /Applications. Or with Homebrew: `brew install --cask cavoco/tap/preview3mf`
 2. Launch it once.
-3. In System Settings → General → Login Items & Extensions → Quick Look (on macOS 13 and 14: Privacy & Security → Extensions → Quick Look), enable PreviewExtension and ThumbnailExtension.
+3. In System Settings → General → Login Items & Extensions, click the ⓘ next to Preview3MF (on macOS 13 and 14: Privacy & Security → Extensions → Quick Look) and enable PreviewExtension and ThumbnailExtension.
 4. Press Space on a .3mf or G-code file in Finder.
 
 ## Links
