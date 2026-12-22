@@ -166,7 +166,8 @@ and built from `site/`:
 - further pages, such as the G-code viewer page, have a template in `site/` and their own folder of text
   under `site/i18n/`; the script builds one in each language that has a file there
 
-Edit the template or the JSON, never the pages in `docs/`, then run `scripts/build_site.py`.
+Edit the template or the JSON, never the pages in `docs/`, then run `scripts/build_site.py`. Once the change
+is pushed and live, `scripts/indexnow.py` tells Bing and Yandex which pages to read again.
 Text a language hasn't translated yet is shown in English, and the script lists it.
 
 ## Changelog
