@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="m9sMwKGgnUYRvpNPA6xim8i6-lfr7zzsQnmdZpkmvWY">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{og_description}}">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <meta property="og:image:alt" content="{{og_image_alt}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{og_description}}">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <link rel="canonical" href="{{CANONICAL}}">
+{{HREFLANG}}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="{{ROOT}}preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": [{{json:app_alt_1}}, {{json:app_alt_2}}],
+    "description": {{json:app_description}},
+    "inLanguage": "{{LANG}}",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/preview.png",
+    "url": "{{CANONICAL}}",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+{{FAQ_JSONLD}}
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">{{u001}}</div>
+      <h1>{{u002}}</h1>
+      <p class="tagline">{{u003}}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">{{u004}}</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">{{u005}}</a>
+      </div>
+      <p class="req">{{u006}}</p>
+      <div class="shot">
+        <picture>
+          <source srcset="{{ROOT}}preview.webp" type="image/webp">
+          <img src="{{ROOT}}preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="{{u007}}">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>{{u008}}</h2>
+      <p class="section-sub">{{u009}}</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🔎</div><h3>{{u010}}</h3><p>{{u011}}</p></div>
+        <div class="feature"><div class="ico">🧊</div><h3>{{u012}}</h3><p>{{u013}}</p></div>
+        <div class="feature"><div class="ico">🌀</div><h3>{{u014}}</h3><p>{{u015}}</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>{{u016}}</h3><p>{{u017}}</p></div>
+        <div class="feature"><div class="ico">🎨</div><h3>{{u018}}</h3><p>{{u019}}</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>{{u020}}</h3><p>{{u021}}</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>{{u022}}</h3><p>{{u023}}</p></div>
+        <div class="feature"><div class="ico">🧵</div><h3>{{u024}}</h3><p>{{u025}}</p></div>
+        <div class="feature"><div class="ico">🧩</div><h3>{{u026}}</h3><p>{{u027}}</p></div>
+        <div class="feature"><div class="ico">🗂️</div><h3>{{u028}}</h3><p>{{u029}}</p></div>
+        <div class="feature"><div class="ico">🌗</div><h3>{{u030}}</h3><p>{{u031}}</p></div>
+        <div class="feature"><div class="ico">⬆️</div><h3>{{u032}}</h3><p>{{u033}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcode">
+    <div class="wrap">
+      <h2>{{u034}}</h2>
+      <p class="section-sub">{{u035}}</p>
+      <div class="shot" style="margin: 0 auto 44px">
+        <picture>
+          <source srcset="{{ROOT}}gcode-preview.webp" type="image/webp">
+          <img src="{{ROOT}}gcode-preview.png" width="1844" height="1510" loading="lazy" decoding="async"
+               alt="{{u036}}">
+        </picture>
+      </div>
+      <div class="how">
+        <p>{{u037}}</p>
+        <p>{{u038}}</p>
+        <p>{{u039}}</p>
+        <p>{{u040}}</p>
+        <p>{{u041}}</p>
+        <p>{{u042}}</p>
+        <p>{{u043}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>{{u044}}</h2>
+        <p class="section-sub">{{u045}}</p>
+        <ol class="steps">
+          <li>{{u046}}</li>
+          <li>{{u047}}</li>
+          <li>{{u048}}</li>
+          <li>{{u049}}</li>
+        </ol>
+        <p class="tip">{{u050}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{{u051}}</h2>
+      <p class="section-sub">{{u052}}</p>
+      <div class="how">
+        <p>{{u053}}</p>
+        <p>{{u054}}</p>
+        <p>{{u055}}</p>
+        <p>{{u056}}</p>
+        <p>{{u057}}</p>
+        <p>{{u058}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>{{u059}}</h2>
+      <p class="section-sub">{{u060}}</p>
+      <div class="faq">
+        <details>
+          <summary>{{u061}}</summary>
+          <div class="answer">
+            <p>{{u062}}</p>
+            <p>{{u063}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u064}}</summary>
+          <div class="answer">
+            <p>{{u065}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u066}}</summary>
+          <div class="answer">
+            <p>{{u067}}</p>
+            <p>{{u068}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u069}}</summary>
+          <div class="answer">
+            <p>{{u070}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u071}}</summary>
+          <div class="answer">
+            <p>{{u072}}</p>
+            <p>{{u073}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u074}}</summary>
+          <div class="answer">
+            <p>{{u075}}</p>
+            <p>{{u076}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u077}}</summary>
+          <div class="answer">
+            <p>{{u078}}</p>
+            <p>{{u079}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u080}}</summary>
+          <div class="answer">
+            <p>{{u081}}</p>
+            <p>{{u082}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u083}}</summary>
+          <div class="answer">
+            <p>{{u084}}</p>
+            <p>{{u085}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u086}}</summary>
+          <div class="answer">
+            <p>{{u087}}</p>
+            <p>{{u088}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u089}}</summary>
+          <div class="answer">
+            <p>{{u090}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u091}}</summary>
+          <div class="answer">
+            <p>{{u092}}</p>
+          </div>
+        </details>
+        <details>
+          <summary>{{u093}}</summary>
+          <div class="answer">
+            <p>{{u094}}</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>{{u095}}</p>
+      <p>{{u096}}</p>
+      {{SWITCHER}}
+    </div>
+  </footer>
+</body>
+</html>

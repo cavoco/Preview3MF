@@ -154,6 +154,18 @@ the slicer embeds at the top of the file, and draw the toolpath when there isn't
     └── SceneBuilder.swift   # Mesh → SCNScene with lighting and build-plate grid
 ```
 
+## Landing Page
+
+The [website](https://cavoco.github.io/Preview3MF/) is served from `docs/`, in several languages,
+and built from `site/`:
+
+- `site/template.html` is the page, with a `{{key}}` wherever there is text
+- `site/i18n/en.json` holds the English text, and `site/i18n/<language>.json` each translation
+- `scripts/build_site.py` writes `docs/index.html`, `docs/<language>/index.html` and the sitemap
+
+Edit the template or the JSON, never the pages in `docs/`, then run `scripts/build_site.py`.
+Text a language hasn't translated yet is shown in English, and the script lists it.
+
 ## Changelog
 
 Full history and downloads are on the [Releases page](https://github.com/cavoco/Preview3MF/releases). Recent highlights:
