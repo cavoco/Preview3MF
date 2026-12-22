@@ -1053,6 +1053,38 @@ final class ThreeMFParserTests: XCTestCase {
         XCTAssertNil(ThreeMFParser.slicedPlateNumber("Metadata/plate_1.png"))
     }
 
+    func testSlicedPackageOpensOnItsFirstPrintAndPagesPastEmptyPlates() throws {
+        let print = Data("G1 X1 Y1 E1\nG1 X2 Y1 E2\n".utf8)
+        let nothing = Data("G28\n".utf8)   // homes, and lays down no plastic
+        let url = try writeTempFile(makeSlicedArchive(plates: [1: nothing, 2: print, 3: nothing, 5: print]))
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        let opened = try XCTUnwrap(ThreeMFParser.SlicedPackage.open(fileAt: url, segmentLimit: .max))
+        XCTAssertEqual(opened.package.plates, [1, 2, 3, 5])
+        XCTAssertEqual(opened.package.index, 1, "plate 1 prints nothing, so plate 2 is the one on show")
+        XCTAssertGreaterThan(opened.path.segmentCount, 0)
+
+        // Forward from plate 2: plate 3 is passed over for plate 5.
+        XCTAssertEqual(opened.package.toolpath(at: 2, stepping: 1, segmentLimit: .max)?.index, 3)
+        // Back from plate 2: plate 1 is passed over, wrapping round to plate 5.
+        XCTAssertEqual(opened.package.toolpath(at: 0, stepping: -1, segmentLimit: .max)?.index, 3)
+
+        // With nowhere else to go, paging stays where it is.
+        var alone = opened.package
+        alone.index = 3
+        XCTAssertEqual(alone.toolpath(at: 0, stepping: 1, segmentLimit: .max)?.index, 1)
+        let single = try writeTempFile(makeSlicedArchive(plates: [1: nothing, 2: print]))
+        defer { try? FileManager.default.removeItem(at: single) }
+        let only = try XCTUnwrap(ThreeMFParser.SlicedPackage.open(fileAt: single, segmentLimit: .max))
+        XCTAssertNil(only.package.toolpath(at: 0, stepping: 1, segmentLimit: .max))
+    }
+
+    func testSlicedPackageWithNoPrintsIsNotOne() throws {
+        let url = try writeTempFile(makeSlicedArchive(plates: [1: Data("G28\n".utf8)]))
+        defer { try? FileManager.default.removeItem(at: url) }
+        XCTAssertNil(try ThreeMFParser.SlicedPackage.open(fileAt: url, segmentLimit: .max))
+    }
+
     func testSlicedPackageOfALaterPlateUsesThatPlatesPicture() throws {
         let model = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
             + "<model unit=\"millimeter\" xmlns=\"http://schemas.microsoft.com/3dmanufacturing/core/2015/02\">"

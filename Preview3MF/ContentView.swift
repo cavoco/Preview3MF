@@ -7,6 +7,12 @@ struct ContentView: View {
     @State private var droppedFileURL: URL?
     @State private var scene: SCNScene?
     @State private var parseResult: ParseResult?
+    /// The print on show and its drawn toolpath, when the file is G-code or a sliced package.
+    @State private var toolpath: GCodeToolpath?
+    @State private var toolpathModel: ToolpathGeometry.Model?
+    /// The layer the print is drawn up to, from the layer slider.
+    @State private var layer = 0.0
+    @State private var sliced: ThreeMFParser.SlicedPackage?
     @State private var errorMessage: String?
     @State private var isSpinning = true
     @AppStorage(SharedPreferences.autoRotateByDefaultKey, store: SharedPreferences.defaults)
@@ -75,11 +81,24 @@ struct ContentView: View {
                             .padding(12)
                     }
                     .overlay(alignment: .topTrailing) {
-                        if let result = parseResult, populatedPlateCount(result) > 1 {
-                            PlateSwitcher(result: result, index: targetPlate ?? result.plateIndex,
-                                          step: stepPlate)
-                                .padding(12)
+                        // The layer slider sits under the plate control when a sliced
+                        // package has both.
+                        VStack(alignment: .trailing, spacing: 8) {
+                            if let result = parseResult, populatedPlateCount(result) > 1 {
+                                PlateSwitcher(label: Self.plateLabel(result, index: targetPlate ?? result.plateIndex),
+                                              step: stepPlate)
+                            } else if let sliced, sliced.plates.count > 1 {
+                                PlateSwitcher(label: Self.plateLabel(sliced, index: targetPlate ?? sliced.index),
+                                              step: stepPlate)
+                            }
+                            if let toolpath, toolpathModel != nil, toolpath.layers.count > 1 {
+                                LayerControl(toolpath: toolpath, layer: $layer)
+                            }
                         }
+                        .padding(12)
+                    }
+                    .onChange(of: layer) { newValue in
+                        toolpathModel?.show(throughLayer: Int(newValue.rounded()))
                     }
                     .overlay {
                         if isLoadingPlate {
@@ -107,6 +126,8 @@ struct ContentView: View {
 
             if showModelInfo, let result = parseResult {
                 ModelInfoView(result: result)
+            } else if showModelInfo, let toolpath {
+                PrintInfoView(path: toolpath, omissions: toolpathModel?.plan.omissions ?? [])
             }
 
             if let errorMessage = errorMessage {
@@ -132,7 +153,8 @@ struct ContentView: View {
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
             guard let provider = providers.first else { return false }
             _ = provider.loadObject(ofClass: URL.self) { url, _ in
-                guard let url = url, url.pathExtension.lowercased() == "3mf" else { return }
+                guard let url = url,
+                      url.pathExtension.lowercased() == "3mf" || GCodeParser.isGCode(url) else { return }
                 DispatchQueue.main.async {
                     loadFile(at: url)
                 }
@@ -145,8 +167,83 @@ struct ContentView: View {
         result.plates.filter { $0.hasGeometry }.count
     }
 
+    private static func plateLabel(_ result: ParseResult, index: Int?) -> String {
+        guard let index else { return "" }
+        let counter = String(localized: "Plate \(index + 1)/\(result.plateCount)")
+        if let name = result.plates[index].name, !name.isEmpty {
+            return "\(counter) · \(name)"
+        }
+        return counter
+    }
+
+    /// A sliced package's plates keep the slicer's numbers, so one it left unsliced shows as
+    /// a gap, the way an empty plate does in a project.
+    private static func plateLabel(_ sliced: ThreeMFParser.SlicedPackage, index: Int) -> String {
+        let number = sliced.plates[index]
+        return String(localized: "Plate \(number)/\(sliced.plates.last ?? number)")
+    }
+
+    /// Page a sliced package to its next print, wrapping at the ends.
+    private func stepSlicedPlate(_ delta: Int, in sliced: ThreeMFParser.SlicedPackage) {
+        let count = sliced.plates.count
+        guard count > 1 else { return }
+        pagingDirection = delta
+        targetPlate = ((targetPlate ?? sliced.index) + delta + count) % count
+        showTargetSlicedPlate()
+    }
+
+    /// Parse the print on `targetPlate` off the main thread and show it. As with a project's
+    /// plates, steps taken mid-load only move the target.
+    private func showTargetSlicedPlate() {
+        guard !isLoadingPlate, let sliced, let target = targetPlate else { return }
+        guard target != sliced.index else {
+            targetPlate = nil
+            return
+        }
+
+        isLoadingPlate = true
+        let generation = fileGeneration
+        let step = pagingDirection
+        DispatchQueue.global(qos: .userInitiated).async {
+            let found = sliced.toolpath(at: target, stepping: step,
+                                        segmentLimit: GCodeParser.previewSegmentLimit)
+            DispatchQueue.main.async {
+                guard generation == fileGeneration else { return }
+                isLoadingPlate = false
+                guard let found else {
+                    targetPlate = nil
+                    return
+                }
+                let movedOn = targetPlate != target
+                if !movedOn { targetPlate = nil }
+                self.sliced?.index = found.index
+                show(found.path, settling: false)
+                if movedOn { showTargetSlicedPlate() }
+            }
+        }
+    }
+
+    /// Put a print on show: a G-code file, or one plate of a sliced package.
+    private func show(_ path: GCodeToolpath, settling: Bool = true) {
+        let appearance: SceneBuilder.Appearance = colorScheme == .dark ? .dark : .light
+        let (newScene, model) = SceneBuilder.buildToolpathScene(from: path, appearance: appearance)
+        if settling {
+            newScene.isPaused = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { newScene.isPaused = false }
+        }
+        scene = newScene
+        parseResult = nil
+        toolpath = path
+        toolpathModel = model
+        layer = Double(max(path.layers.count - 1, 0))
+    }
+
     /// Page to the next plate holding geometry, wrapping at the ends.
     private func stepPlate(_ delta: Int) {
+        if let sliced {
+            stepSlicedPlate(delta, in: sliced)
+            return
+        }
         guard let current = parseResult, let index = targetPlate ?? current.plateIndex,
               let next = Self.plate(after: index, step: delta, in: current) else { return }
         pagingDirection = delta
@@ -210,8 +307,31 @@ struct ContentView: View {
         targetPlate = nil
         isLoadingPlate = false
         isSpinning = autoRotateByDefault
+        sliced = nil
         do {
-            let result = try ThreeMFParser.parse(fileAt: url)
+            if GCodeParser.isGCode(url) {
+                let path = try GCodeParser.parse(fileAt: url, segmentLimit: GCodeParser.previewSegmentLimit)
+                guard path.segmentCount > 0 else { throw GCodeParser.ParseError.nothingPrinted }
+                show(path)
+                return
+            }
+            // A sliced package (.gcode.3mf) has no mesh; its print is what there is to show.
+            let result: ParseResult
+            do {
+                result = try ThreeMFParser.parse(fileAt: url)
+            } catch {
+                guard let opened = try ThreeMFParser.SlicedPackage.open(
+                    fileAt: url, segmentLimit: GCodeParser.previewSegmentLimit) else { throw error }
+                sliced = opened.package
+                show(opened.path)
+                return
+            }
+            if result.items.isEmpty, let opened = try ThreeMFParser.SlicedPackage.open(
+                fileAt: url, segmentLimit: GCodeParser.previewSegmentLimit) {
+                sliced = opened.package
+                show(opened.path)
+                return
+            }
             let appearance: SceneBuilder.Appearance = colorScheme == .dark ? .dark : .light
             let newScene = SceneBuilder.buildScene(from: result.items, appearance: appearance,
                                                    bedSize: result.printSettings?.bedSize)
@@ -220,12 +340,16 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { newScene.isPaused = false }
             scene = newScene
             parseResult = result
+            toolpath = nil
+            toolpathModel = nil
             pagingDirection = 1
             prefetchNextPlate(result)
         } catch {
             errorMessage = error.localizedDescription
             scene = nil
             parseResult = nil
+            toolpath = nil
+            toolpathModel = nil
         }
     }
 }
@@ -342,11 +466,131 @@ struct ViewControls: View {
     }
 }
 
-/// Pages between the build plates of a multi-plate slicer project.
+/// A print's details: what printing it takes, then the toolpath and how it was drawn.
+struct PrintInfoView: View {
+    let path: GCodeToolpath
+    /// What was left out of a print thinned to stay quick.
+    let omissions: [String]
+
+    var body: some View {
+        let settings = path.printSettings?.summary ?? []
+        let estimate = path.estimate?.summary ?? []
+        VStack(alignment: .leading, spacing: 8) {
+            if !settings.isEmpty {
+                LabeledContent("Print", value: settings.joined(separator: " · "))
+            }
+            if !estimate.isEmpty {
+                LabeledContent("Estimate", value: estimate.joined(separator: " · "))
+            }
+            if !settings.isEmpty || !estimate.isEmpty {
+                Divider()
+            }
+            Text(verbatim: details.joined(separator: "  ·  "))
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .font(.caption)
+        .padding(12)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    private var details: [String] {
+        var items = [String(localized: "\(path.layers.count) layers")]
+        if let (lower, upper) = path.bounds {
+            let size = upper - lower
+            items.append("\(Self.formatDim(size.x)) x \(Self.formatDim(size.y)) x \(Self.formatDim(upper.z)) mm")
+        }
+        if let slicer = path.slicer { items.append(slicer) }
+        if !omissions.isEmpty {
+            let list = omissions.joined(separator: ", ")
+            items.append(String(localized: "simplified: \(list)"))
+        }
+        return items
+    }
+
+    private static func formatDim(_ v: Float) -> String {
+        if v >= 100 { return String(format: "%.0f", v) }
+        return String(format: "%.1f", v)
+    }
+}
+
+/// Drag down to see the print as it stood at an earlier layer, as in the slicers' previews.
+struct LayerControl: View {
+    let toolpath: GCodeToolpath
+    @Binding var layer: Double
+
+    var body: some View {
+        let top = toolpath.layers.count - 1
+        let index = min(max(Int(layer.rounded()), 0), top)
+        VStack(spacing: 6) {
+            Text(verbatim: "\(index + 1)/\(top + 1)\n" + String(format: "%.2f mm", toolpath.layers[index].z))
+                .font(.caption.weight(.medium))
+                .monospacedDigit()
+                .multilineTextAlignment(.center)
+            VerticalSlider(value: $layer, maxValue: Double(top))
+                .frame(width: 22)
+                .frame(maxHeight: .infinity)
+                .accessibilityLabel(String(localized: "Layer"))
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 8)
+        .padding(.bottom, 10)
+        .frame(minWidth: 64)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+/// SwiftUI's `Slider` only runs sideways.
+struct VerticalSlider: NSViewRepresentable {
+    @Binding var value: Double
+    let maxValue: Double
+
+    func makeCoordinator() -> Coordinator { Coordinator(value: $value) }
+
+    func makeNSView(context: Context) -> NSSlider {
+        let slider = ScrollSteppingSlider(value: value, minValue: 0, maxValue: maxValue,
+                                          target: context.coordinator,
+                                          action: #selector(Coordinator.moved(_:)))
+        slider.isVertical = true
+        slider.isContinuous = true
+        slider.controlSize = .small
+        return slider
+    }
+
+    func updateNSView(_ slider: NSSlider, context: Context) {
+        context.coordinator.value = $value
+        if slider.maxValue != maxValue { slider.maxValue = maxValue }
+        if slider.doubleValue != value { slider.doubleValue = value }
+    }
+
+    final class Coordinator: NSObject {
+        var value: Binding<Double>
+        init(value: Binding<Double>) { self.value = value }
+        @objc func moved(_ sender: NSSlider) { value.wrappedValue = sender.doubleValue.rounded() }
+    }
+}
+
+/// Scrolling over the slider steps a layer at a time, for finer control than dragging over
+/// a print of hundreds of layers.
+final class ScrollSteppingSlider: NSSlider {
+    /// Scroll not yet amounting to a whole step.
+    private var pendingSteps: CGFloat = 0
+
+    override func scrollWheel(with event: NSEvent) {
+        pendingSteps += event.hasPreciseScrollingDeltas ? event.scrollingDeltaY / 4 : event.scrollingDeltaY
+        let steps = pendingSteps.rounded(.towardZero)
+        guard steps != 0 else { return }
+        pendingSteps -= steps
+        let newValue = min(max(doubleValue + Double(steps), minValue), maxValue)
+        guard newValue != doubleValue else { return }
+        doubleValue = newValue
+        sendAction(action, to: target)
+    }
+}
+
+/// Pages between the build plates of a multi-plate slicer project or sliced package.
 struct PlateSwitcher: View {
-    let result: ParseResult
-    /// The plate to name — the one being paged to, while it loads.
-    let index: Int?
+    /// Names the plate on show, or the one being paged to while it loads.
+    let label: String
     let step: (Int) -> Void
 
     var body: some View {
@@ -371,15 +615,6 @@ struct PlateSwitcher: View {
         .padding(.horizontal, 12)
         .frame(height: 32)
         .background(.regularMaterial, in: Capsule())
-    }
-
-    private var label: String {
-        guard let index else { return "" }
-        let counter = String(localized: "Plate \(index + 1)/\(result.plateCount)")
-        if let name = result.plates[index].name, !name.isEmpty {
-            return "\(counter) · \(name)"
-        }
-        return counter
     }
 }
 

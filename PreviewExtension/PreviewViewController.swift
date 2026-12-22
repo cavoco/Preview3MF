@@ -31,15 +31,8 @@ class PreviewViewController: NSViewController, QLPreviewingController {
     private var lastGCodePath: GCodeToolpath?
     private var lastGCodeOmissions: [String] = []
     private var result: ParseResult?
-    /// A sliced package on show: a print a plate and no mesh, each parsed when paged to.
-    private struct SlicedPackage {
-        let url: URL
-        /// The plates that carry a print, by the slicer's number for them, in order.
-        let plates: [Int]
-        /// Where in `plates` the print on show is.
-        var index: Int
-    }
-    private var sliced: SlicedPackage?
+    /// A sliced package on show, when that is what the file is.
+    private var sliced: ThreeMFParser.SlicedPackage?
     /// Survives paging, which swaps in a freshly built (spinning) scene.
     private var isSpinning = SharedPreferences.autoRotateByDefault()
     private var showModelInfo = SharedPreferences.showModelInfo()
@@ -435,7 +428,7 @@ class PreviewViewController: NSViewController, QLPreviewingController {
     }
 
     /// Page a sliced package to its next print, wrapping at the ends.
-    private func stepSlicedPlate(_ delta: Int, in sliced: SlicedPackage) {
+    private func stepSlicedPlate(_ delta: Int, in sliced: ThreeMFParser.SlicedPackage) {
         let count = sliced.plates.count
         guard count > 1 else { return }
         pagingDirection = delta
@@ -460,33 +453,22 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         let generation = fileGeneration
         let step = pagingDirection
         plateLoadQueue.async { [weak self] in
-            // A plate whose print can't be drawn is passed over for the next one that way,
-            // ending back on the plate already on show if none can.
-            let count = sliced.plates.count
-            var index = target
-            var path: GCodeToolpath?
-            while index != sliced.index {
-                if let parsed = try? ThreeMFParser.slicedToolpath(
-                    fileAt: sliced.url, plate: sliced.plates[index],
-                    segmentLimit: GCodeParser.previewSegmentLimit), parsed.segmentCount > 0 {
-                    path = parsed
-                    break
-                }
-                index = (index + step + count) % count
-            }
+            // A plate whose print can't be drawn is passed over for the next one that way.
+            let found = sliced.toolpath(at: target, stepping: step,
+                                        segmentLimit: GCodeParser.previewSegmentLimit)
             DispatchQueue.main.async {
                 guard let self, generation == self.fileGeneration else { return }
                 self.isLoadingPlate = false
                 self.setViewportLoading(false)
-                guard let path else {
+                guard let found else {
                     self.targetPlate = nil
                     self.plateLabel.stringValue = self.plateLabelText(sliced)
                     return
                 }
                 let movedOn = self.targetPlate != target
                 if !movedOn { self.targetPlate = nil }
-                self.sliced?.index = index
-                self.render(path)
+                self.sliced?.index = found.index
+                self.render(found.path)
                 if movedOn { self.showTargetSlicedPlate() }
             }
         }
@@ -522,14 +504,16 @@ class PreviewViewController: NSViewController, QLPreviewingController {
             do {
                 result = try ThreeMFParser.parse(fileAt: url)
             } catch {
-                guard let (package, path) = try slicedPrint(url) else { throw error }
+                guard let (package, path) = try ThreeMFParser.SlicedPackage.open(
+                    fileAt: url, segmentLimit: GCodeParser.previewSegmentLimit) else { throw error }
                 self.result = nil
                 sliced = package
                 render(path)
                 handler(nil)
                 return
             }
-            if result.items.isEmpty, let (package, path) = try slicedPrint(url) {
+            if result.items.isEmpty, let (package, path) = try ThreeMFParser.SlicedPackage.open(
+                fileAt: url, segmentLimit: GCodeParser.previewSegmentLimit) {
                 self.result = nil
                 sliced = package
                 render(path)
@@ -544,29 +528,6 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         } catch {
             handler(error)
         }
-    }
-
-    /// A sliced package and the first of its prints that can be drawn, for a package with
-    /// no mesh to show. Nil when it carries none; if the only thing wrong is that its prints
-    /// are too big to preview, that still throws.
-    private func slicedPrint(_ url: URL) throws -> (SlicedPackage, GCodeToolpath)? {
-        guard let plates = try? ThreeMFParser.slicedPlates(fileAt: url) else { return nil }
-        var tooLarge = false
-        for (index, plate) in plates.enumerated() {
-            do {
-                let path = try ThreeMFParser.slicedToolpath(
-                    fileAt: url, plate: plate, segmentLimit: GCodeParser.previewSegmentLimit)
-                if path.segmentCount > 0 {
-                    return (SlicedPackage(url: url, plates: plates, index: index), path)
-                }
-            } catch GCodeParser.ParseError.tooLarge {
-                tooLarge = true
-            } catch {
-                continue
-            }
-        }
-        if tooLarge { throw GCodeParser.ParseError.tooLarge }
-        return nil
     }
 
     private func setViewportLoading(_ loading: Bool) {
@@ -733,7 +694,7 @@ class PreviewViewController: NSViewController, QLPreviewingController {
 
     /// A sliced package's plates keep the slicer's numbers, so one it left unsliced shows as
     /// a gap, the way an empty plate does in a project.
-    private func plateLabelText(_ sliced: SlicedPackage, index: Int? = nil) -> String {
+    private func plateLabelText(_ sliced: ThreeMFParser.SlicedPackage, index: Int? = nil) -> String {
         let number = sliced.plates[index ?? sliced.index]
         let total = sliced.plates.last ?? number
         let width = view.bounds.width

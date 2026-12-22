@@ -308,6 +308,59 @@ final class ThreeMFParser {
         }
     }
 
+    /// A sliced package being looked at: a print a plate and no mesh, each print parsed when
+    /// it is reached rather than all up front.
+    struct SlicedPackage {
+        let url: URL
+        /// The plates that carry a print, by the slicer's number for them, in order.
+        let plates: [Int]
+        /// Where in `plates` the print on show is.
+        var index: Int
+
+        /// The package at `url` with the first of its prints that can be drawn, for a file
+        /// with no mesh to show. Nil when it carries none; if the only thing wrong is that
+        /// its prints are too big, that still throws.
+        static func open(fileAt url: URL,
+                         segmentLimit: Int) throws -> (package: SlicedPackage, path: GCodeToolpath)? {
+            guard let plates = try? ThreeMFParser.slicedPlates(fileAt: url) else { return nil }
+            var tooLarge = false
+            for (index, plate) in plates.enumerated() {
+                do {
+                    let path = try ThreeMFParser.slicedToolpath(
+                        fileAt: url, plate: plate, segmentLimit: segmentLimit)
+                    if path.segmentCount > 0 {
+                        return (SlicedPackage(url: url, plates: plates, index: index), path)
+                    }
+                } catch GCodeParser.ParseError.tooLarge {
+                    tooLarge = true
+                } catch {
+                    continue
+                }
+            }
+            if tooLarge { throw GCodeParser.ParseError.tooLarge }
+            return nil
+        }
+
+        /// The print on the plate at `target`. One that can't be drawn is passed over for
+        /// the next plate `step` away, wrapping at the ends; nil when that comes back round
+        /// to the plate already on show.
+        func toolpath(at target: Int, stepping step: Int,
+                      segmentLimit: Int) -> (index: Int, path: GCodeToolpath)? {
+            let count = plates.count
+            guard count > 0, step != 0, plates.indices.contains(target) else { return nil }
+            var position = target
+            for _ in 0..<count where position != index {
+                if let path = try? ThreeMFParser.slicedToolpath(
+                    fileAt: url, plate: plates[position], segmentLimit: segmentLimit),
+                   path.segmentCount > 0 {
+                    return (position, path)
+                }
+                position = ((position + step) % count + count) % count
+            }
+            return nil
+        }
+    }
+
     fileprivate static func openArchive(fileAt url: URL) throws -> Archive {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }

@@ -61,14 +61,8 @@ class ThumbnailProvider: QLThumbnailProvider {
 
     /// The first print in a sliced package that can be drawn within a thumbnail's limits.
     private func slicedPrint(_ url: URL) -> GCodeToolpath? {
-        for plate in (try? ThreeMFParser.slicedPlates(fileAt: url)) ?? [] {
-            if let path = try? ThreeMFParser.slicedToolpath(
-                fileAt: url, plate: plate, segmentLimit: Self.thumbnailSegmentLimit),
-               path.segmentCount > 0 {
-                return path
-            }
-        }
-        return nil
+        (try? ThreeMFParser.SlicedPackage.open(
+            fileAt: url, segmentLimit: Self.thumbnailSegmentLimit))?.path
     }
 
     /// A still of the scene on a white card.
