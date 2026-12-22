@@ -58,7 +58,15 @@ struct ContentView: View {
                 .font(.callout)
 
                 Button("Open Quick Look Extensions in System Settings") {
-                    if let url = URL(string: "x-apple.systempreferences:com.apple.preferences.extensions?Quick Look") {
+                    // macOS 15 moved extensions out of Privacy & Security into General →
+                    // Login Items & Extensions, and the old address no longer lands there.
+                    let address: String
+                    if #available(macOS 15, *) {
+                        address = "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?ExtensionItems"
+                    } else {
+                        address = "x-apple.systempreferences:com.apple.preferences.extensions?Quick Look"
+                    }
+                    if let url = URL(string: address) {
                         NSWorkspace.shared.open(url)
                     }
                 }
