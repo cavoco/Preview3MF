@@ -53,7 +53,7 @@
   "u045": "Dauert etwa eine Minute.",
   "u046": "Lade die neueste Version herunter, entpacke sie und bewege <strong>Preview3MF.app</strong> nach <code>/Applications</code> (den Ordner „Programme“). Oder mit Homebrew: <code>brew install --cask cavoco/tap/preview3mf</code>",
   "u047": "Starte die App einmal – dabei werden die Übersicht-Erweiterungen registriert.",
-  "u048": "Öffne <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit → Erweiterungen → Übersicht</strong> und aktiviere sowohl <strong>PreviewExtension</strong> als auch <strong>ThumbnailExtension</strong>.",
+  "u048": "Öffne <strong>Systemeinstellungen → Allgemein → Anmeldeobjekte &amp; Erweiterungen → Übersicht</strong> und aktiviere sowohl <strong>PreviewExtension</strong> als auch <strong>ThumbnailExtension</strong>. Unter macOS 13 und 14 findest du sie unter <strong>Datenschutz &amp; Sicherheit → Erweiterungen → Übersicht</strong>.",
   "u049": "Das war’s – drücke im Finder die Leertaste auf einer beliebigen <code>.3mf</code>- oder G-Code-Datei.",
   "u050": "💡 Falls die Übersicht die Erweiterungen nicht sofort erkennt, führe im Terminal <code>qlmanage -r</code> aus, um den Cache der Übersicht zurückzusetzen.",
   "u051": "So funktioniert’s",

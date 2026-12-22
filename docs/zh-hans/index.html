@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="m9sMwKGgnUYRvpNPA6xim8i6-lfr7zzsQnmdZpkmvWY">
+  <title>Preview3MF — Mac 3MF 与 G-code 预览：快速查看（Quick Look）插件及访达缩略图</title>
+  <meta name="description" content="免费的 Mac 3MF 与 G-code 快速查看（Quick Look）预览插件。在访达（Finder）中按空格键，即可用 3D 预览任意 .3mf 模型并还原耗材颜色，也能逐层查看切片后的 .gcode、.bgcode 或 .gcode.3mf 打印文件，每个图标还会显示真实缩略图。无需打开切片软件。">
+  <meta property="og:title" content="Preview3MF — Mac 3MF 与 G-code 预览：快速查看（Quick Look）插件及访达缩略图">
+  <meta property="og:description" content="在访达（Finder）中选中任意 .3mf 或 G-code 文件按空格键，即可看到 3D 预览：Bambu、Orca 和 Prusa 项目的模型以完整颜色显示，打印文件可逐层查看，无需打开切片软件。">
+  <meta property="og:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <meta property="og:image:alt" content="Preview3MF 在快速查看中显示打印板网格上的 3D 模型">
+  <meta property="og:url" content="https://cavoco.github.io/Preview3MF/zh-hans/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Preview3MF">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preview3MF — Mac 3MF 与 G-code 预览：快速查看（Quick Look）插件及访达缩略图">
+  <meta name="twitter:description" content="在访达（Finder）中选中任意 .3mf 或 G-code 文件按空格键，即可看到 3D 预览：Bambu、Orca 和 Prusa 项目的模型以完整颜色显示，打印文件可逐层查看，无需打开切片软件。">
+  <meta name="twitter:image" content="https://cavoco.github.io/Preview3MF/preview.png">
+  <link rel="canonical" href="https://cavoco.github.io/Preview3MF/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="alternate" hreflang="de" href="https://cavoco.github.io/Preview3MF/de/">
+  <link rel="alternate" hreflang="es" href="https://cavoco.github.io/Preview3MF/es/">
+  <link rel="alternate" hreflang="fr" href="https://cavoco.github.io/Preview3MF/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://cavoco.github.io/Preview3MF/pt-br/">
+  <link rel="alternate" hreflang="pt-PT" href="https://cavoco.github.io/Preview3MF/pt-pt/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cavoco.github.io/Preview3MF/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://cavoco.github.io/Preview3MF/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+  <link rel="preload" as="image" href="../preview.webp" type="image/webp" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Preview3MF",
+    "alternateName": ["Mac 3MF 快速查看（Quick Look）预览插件", "Mac G-code 查看器"],
+    "description": "适用于 .3mf 文件和已切片 G-code 的 macOS 快速查看（Quick Look）扩展。在访达（Finder）中按空格键，即可用 3D 预览任意模型（Bambu Studio、OrcaSlicer 和 PrusaSlicer 项目会按你的耗材颜色渲染），也可以逐层查看 .gcode、.bgcode 或 .gcode.3mf 打印文件。访达中的每个图标都会显示真实缩略图。无需打开切片软件。",
+    "inLanguage": "zh-Hans",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 13 Ventura, macOS 14 Sonoma, macOS 15 Sequoia, macOS 26 Tahoe",
+    "screenshot": "https://cavoco.github.io/Preview3MF/preview.png",
+    "image": "https://cavoco.github.io/Preview3MF/preview.png",
+    "url": "https://cavoco.github.io/Preview3MF/zh-hans/",
+    "downloadUrl": "https://github.com/cavoco/Preview3MF/releases/latest",
+    "license": "https://github.com/cavoco/Preview3MF/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "cavoco" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "能显示我在 Bambu Studio 或 OrcaSlicer 项目里设置的颜色吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "能。Bambu Studio 和 OrcaSlicer 把耗材配色以及每个对象使用的耗材槽位，存放在 .3mf 内部它们自己的文件里，与模型数据分开。Preview3MF 会读取这些文件，所以多色模型会按你指定的颜色预览，而不是一片灰色。使用标准 3MF 材料与属性扩展（Materials & Properties）的文件同样支持。 用上色画笔涂上的颜色也会显示，PrusaSlicer 的零件颜色和涂色同样支持。" }
+      },
+      {
+        "@type": "Question",
+        "name": "怎样在 Mac 上预览 .3mf 文件？",
+        "acceptedAnswer": { "@type": "Answer", "text": "安装 Preview3MF，然后在访达中选中任意 .3mf 文件，按空格键。快速查看会打开模型的真实 3D 预览，可以旋转和缩放，不需要切片软件，也不用另外打开 App。" }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么我的 .3mf 文件在访达里不显示缩略图？",
+        "acceptedAnswer": { "@type": "Answer", "text": "macOS 默认并不知道怎么渲染 .3mf 文件，所以只能显示通用图标。Preview3MF 增加了一个缩略图扩展，可以在访达中绘制像样的 3MF 缩略图：文件里有切片软件嵌入的预览图时直接使用，没有时就自己渲染网格。 如果图标没有马上刷新，在终端中运行 qlmanage -r 重置快速查看缓存。" }
+      },
+      {
+        "@type": "Question",
+        "name": "打开 .3mf 文件需要安装 Bambu Studio 或 PrusaSlicer 吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "不需要。Preview3MF 直接读取 .3mf 文件，不用启动 Bambu Studio、PrusaSlicer 或 Orca 就能打开并查看模型。这几款软件导出的文件它都能处理，包括多对象的盘和由组件构成的装配体。" }
+      },
+      {
+        "@type": "Question",
+        "name": "能在 Mac 上预览 G-code 吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "能。在访达中选中 PrusaSlicer、Bambu Studio、OrcaSlicer 或 Cura 生成的 .gcode 文件，按空格键：Preview3MF 会把打印路径画成一条条打印出的线，按线型着色，并提供滑块逐层查看，同时显示预计打印时间、耗材用量和打印配置。 PrusaSlicer 的二进制 .bgcode 文件和 Bambu Studio 切片后的 .gcode.3mf 文件也是一样。访达同样会为它们显示缩略图（有切片软件嵌入的预览图时直接使用），你也可以把这些文件拖到 Preview3MF 窗口里。" }
+      },
+      {
+        "@type": "Question",
+        "name": ".gcode.3mf 是什么文件？在 Mac 上怎么打开？",
+        "acceptedAnswer": { "@type": "Answer", "text": ".gcode.3mf 是 Bambu Studio 或 OrcaSlicer 切片后的打印文件，也就是发送给打印机并保存在其 SD 卡上的那个文件。里面是每个已切片的盘的 G-code，没有 3D 模型，所以大多数 3MF 查看器什么都显示不出来。 安装 Preview3MF 后，在访达中选中它按空格键，就能看到打印内容本身，逐层查看，有多个盘时还可以逐盘翻看。" }
+      },
+      {
+        "@type": "Question",
+        "name": "在 Mac 上怎么打开 .bgcode 文件？",
+        "acceptedAnswer": { "@type": "Answer", "text": ".bgcode 是 PrusaSlicer 的二进制 G-code，是 MK4、CORE One 等打印机的默认格式。它经过压缩，用文本编辑器打开看不到可读的内容。 Preview3MF 可以将它解码：在访达中选中 .bgcode 文件按空格键，就能看到 3D 打印路径和层滑块，和普通的 .gcode 文件一样。" }
+      },
+      {
+        "@type": "Question",
+        "name": "Mac 上有免费的 G-code 查看器吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "有。Preview3MF 免费且开源，不用打开切片软件就能预览 G-code：在访达中选中 .gcode、.bgcode 或 .gcode.3mf 文件按空格键，就能看到 3D 的打印内容并逐层查看。 它是用来检查切片文件的查看器，不是编辑器，也不是切片软件：它不会修改 G-code，也不会把文件发送给打印机。" }
+      },
+      {
+        "@type": "Question",
+        "name": "Preview3MF 支持哪些切片软件？",
+        "acceptedAnswer": { "@type": "Answer", "text": "Bambu Studio、OrcaSlicer 和 PrusaSlicer 的项目文件（.3mf）预览时会带上耗材颜色、分盘和打印配置；其他软件生成的标准 3MF 文件则显示为普通模型。 PrusaSlicer、Bambu Studio、OrcaSlicer 和 Cura 生成的 G-code 会按打印内容预览，包括 PrusaSlicer 的二进制 .bgcode 和 Bambu Studio 切片后的 .gcode.3mf。" }
+      },
+      {
+        "@type": "Question",
+        "name": "不打开切片软件，能看到文件的打印时间和耗材用量吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "能，前提是文件已经切片。对于 G-code 文件，或包含已切片盘的 Bambu Studio、OrcaSlicer 项目，预览的信息栏会显示切片软件算出的预计打印时间和耗材重量，旁边还有打印机、喷嘴、层高、材料和填充。 还没切片的模型没有预计数据可显示，只有尺寸和打印配置。" }
+      },
+      {
+        "@type": "Question",
+        "name": ".3mf 是什么文件？",
+        "acceptedAnswer": { "@type": "Answer", "text": "3MF（3D Manufacturing Format）是一种面向 3D 打印的现代文件格式：一个由 XML 组成的 ZIP 压缩包，除了网格，还保存颜色、材料和打印元数据。它是 Bambu Studio、PrusaSlicer 等切片软件的默认项目格式；与 .stl 不同，一个文件里就能包含多个对象、颜色和单位信息。" }
+      },
+      {
+        "@type": "Question",
+        "name": "Preview3MF 是免费的吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "是的，完全免费，并以 MIT 许可证开源。发布页面上的版本均已签名并通过 Apple 公证，所以 Gatekeeper 打开时不会弹出警告。" }
+      },
+      {
+        "@type": "Question",
+        "name": "支持哪些 Mac 和 macOS 版本？能在 macOS Tahoe 上用吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "Preview3MF 可在 macOS 13 (Ventura) 及更高版本上运行，包括 Sonoma、Sequoia 和 macOS 26 Tahoe，日常开发就是在 Tahoe 上进行的。它以通用二进制形式发布，在 Apple 芯片和 Intel 的 Mac 上都能原生运行。" }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --fg: #1d1d1f;
+      --fg-soft: #565660;
+      --border: #e2e2e7;
+      --accent: #0a84ff;
+      --accent-fg: #ffffff;
+      --card: #ffffff;
+      --shadow: 0 12px 40px rgba(0,0,0,.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0f;
+        --bg-soft: #16161c;
+        --fg: #f5f5f7;
+        --fg-soft: #a1a1aa;
+        --border: #26262e;
+        --accent: #0a84ff;
+        --accent-fg: #ffffff;
+        --card: #16161c;
+        --shadow: 0 12px 40px rgba(0,0,0,.5);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header { padding: 72px 0 40px; text-align: center; }
+    .badge {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--fg-soft); background: var(--bg-soft);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(38px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .tagline { font-size: clamp(17px, 3vw, 21px); color: var(--fg-soft); max-width: 620px; margin: 0 auto 32px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 600; padding: 13px 26px; border-radius: 12px;
+      border: 1px solid transparent; transition: transform .08s ease, opacity .2s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-secondary { background: var(--bg-soft); color: var(--fg); border-color: var(--border); }
+    .req { margin-top: 14px; font-size: 13px; color: var(--fg-soft); }
+
+    /* Screenshot */
+    .shot { margin: 48px auto 0; max-width: 780px; }
+    .shot picture { display: block; }
+    .shot img {
+      width: 100%; height: auto; display: block;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
+    .section-sub { text-align: center; color: var(--fg-soft); margin: 0 auto 44px; max-width: 560px; }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .feature .ico { font-size: 26px; margin-bottom: 12px; }
+    .feature h3 { margin: 0 0 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--fg-soft); font-size: 15px; }
+
+    /* Install */
+    .install { background: var(--bg-soft); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; max-width: 660px; margin-inline: auto; }
+    ol.steps li {
+      counter-increment: step; position: relative; padding: 0 0 22px 46px; font-size: 16px;
+    }
+    ol.steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-fg);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+    }
+    ol.steps li:last-child { padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px;
+    }
+    .tip { margin-top: 26px; font-size: 14px; color: var(--fg-soft); border-top: 1px solid var(--border); padding-top: 20px; }
+
+    /* How it works */
+    .how { max-width: 680px; margin: 0 auto; color: var(--fg-soft); }
+    .how p { margin: 0 0 16px; }
+    .how strong { color: var(--fg); }
+
+    /* FAQ */
+    .faq { max-width: 720px; margin: 0 auto; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+      padding: 0 22px; margin-bottom: 12px;
+    }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-size: 17px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--fg-soft); font-weight: 400; font-size: 22px; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details[open] summary { border-bottom: 1px solid var(--border); }
+    .faq .answer { padding: 16px 0 22px; color: var(--fg-soft); font-size: 15.5px; }
+    .faq .answer p { margin: 0 0 12px; }
+    .faq .answer p:last-child { margin: 0; }
+
+    footer { text-align: center; padding: 48px 0 60px; color: var(--fg-soft); font-size: 14px; border-top: 1px solid var(--border); }
+    footer a { color: var(--fg-soft); text-decoration: underline; }
+    .langs { margin-top: 18px; font-size: 13px; }
+    .langs a, .langs strong { margin: 0 6px; white-space: nowrap; }
+  </style>
+  <!-- Cloudflare Web Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c3be6fbdf7f44085a4efe9ffec44e50d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge">macOS 快速查看（Quick Look）扩展</div>
+      <h1>在 Mac 上即时预览 <code style="font-size:.8em">.3mf</code> 文件</h1>
+      <p class="tagline">一款内置于快速查看的 <strong>Mac 3MF 查看器</strong>。在访达（Finder）中按<strong>空格键</strong>就能在 Mac 上打开 <code>.3mf</code> 文件，看到模型的 3D 预览；Bambu Studio、OrcaSlicer 和 PrusaSlicer 项目还会按你实际使用的<strong>耗材颜色</strong>显示。它同时也是一款 <strong>G-code 查看器</strong>：切片后的 <code>.gcode</code>、<code>.bgcode</code> 和 <code>.gcode.3mf</code> 打印文件用同样的方式打开，可逐层查看。无需打开切片软件。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/cavoco/Preview3MF/releases/latest">↓ 下载 macOS 版</a>
+        <a class="btn btn-secondary" href="https://github.com/cavoco/Preview3MF">在 GitHub 上查看</a>
+      </div>
+      <p class="req">免费开源 · 通用版本（Apple 芯片 + Intel）· 已签名并公证 · macOS 13+</p>
+      <div class="shot">
+        <picture>
+          <source srcset="../preview.webp" type="image/webp">
+          <img src="../preview.png" width="1844" height="1510" fetchpriority="high" decoding="async"
+               alt="Preview3MF 在快速查看中显示打印板网格上的多色针织驯鹿模型">
+        </picture>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>打印前想看一眼，有它就够了</h2>
+      <p class="section-sub">直接在访达和快速查看里看到像样的 3D 预览：它读得懂切片软件的项目文件，而不只是原始网格。访达中的每个图标还会显示 <strong>3MF 缩略图</strong>。</p>
+      <div class="features">
+        <div class="feature"><div class="ico">🔎</div><h3>集成快速查看</h3><p>在访达中按空格键，模型立刻出现，不用打开任何 App。</p></div>
+        <div class="feature"><div class="ico">🧊</div><h3>真正的 3D 渲染</h3><p>基于 SceneKit，光照、着色和材质一应俱全。</p></div>
+        <div class="feature"><div class="ico">🌀</div><h3>自动旋转</h3><p>模型绕竖直轴旋转，每一面都看得到。</p></div>
+        <div class="feature"><div class="ico">🖱️</div><h3>交互操作</h3><p>在预览中用鼠标或触控板旋转和缩放。</p></div>
+        <div class="feature"><div class="ico">🎨</div><h3>你的耗材颜色</h3><p>从 Bambu Studio、OrcaSlicer 和 PrusaSlicer 项目中读取配色，包括按零件指定的颜色和涂上去的颜色，多色模型看起来就是打印成品的样子，而不是灰扑扑的一团。也支持标准 3MF 颜色组。</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>模型信息浮层</h3><p>显示尺寸、三角面数和对象数；对于已切片的 Bambu Studio 和 OrcaSlicer 项目，还会显示每一盘的预计打印时间和耗材重量。</p></div>
+        <div class="feature"><div class="ico">🖼️</div><h3>访达缩略图</h3><p>为 <code>.3mf</code>、<code>.gcode</code> 和 <code>.bgcode</code> 文件渲染图标，文件里有切片软件嵌入的预览图时会直接使用。</p></div>
+        <div class="feature"><div class="ico">🧵</div><h3>G-code 预览</h3><p>选中 <code>.gcode</code>、二进制 <code>.bgcode</code> 或已切片的 <code>.gcode.3mf</code> 文件按空格键，就能看到打印出的每一条线，像切片软件那样按线型着色，还可以逐层拖动查看。</p></div>
+        <div class="feature"><div class="ico">🧩</div><h3>多对象与装配体</h3><p>支持 Bambu Studio、PrusaSlicer 以及由组件构成的装配体。</p></div>
+        <div class="feature"><div class="ico">🗂️</div><h3>逐盘显示</h3><p>三盘的项目一次只显示一盘，并沿用你起的名字，而不是把所有盘的内容一股脑儿摊在热床上。</p></div>
+        <div class="feature"><div class="ico">🌗</div><h3>深色模式与你的语言</h3><p>跟随 Mac 的外观和语言设置：英语、德语、荷兰语、法语、西班牙语、意大利语、葡萄牙语、俄语、土耳其语、芬兰语、南非荷兰语和中文。</p></div>
+        <div class="feature"><div class="ico">⬆️</div><h3>自动更新</h3><p>新版本会自动送达，安装前先验证签名。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gcode">
+    <div class="wrap">
+      <h2>快速查看里的 Mac G-code 查看器</h2>
+      <p class="section-sub">把切片文件发给打印机之前先检查一遍，不用再打开切片软件。</p>
+      <div class="shot" style="margin: 0 auto 44px">
+        <picture>
+          <source srcset="../gcode-preview.webp" type="image/webp">
+          <img src="../gcode-preview.png" width="1844" height="1510" loading="lazy" decoding="async"
+               alt="Preview3MF 在快速查看中显示 .gcode.3mf 文件里已切片的 3DBenchy，带有层滑块、分盘翻页和打印信息">
+        </picture>
+      </div>
+      <div class="how">
+        <p><strong>选中打印文件，按空格键。</strong>在访达中选中一个 <code>.gcode</code> 文件并按空格键。Preview3MF 会在打印机对应的热床上，把每一段挤出画成一道道塑料线条，并按线型着色（墙壁、填充、支撑、顶面），和切片软件的预览一样。</p>
+        <p><strong>逐层查看。</strong>拖动层滑块，或在滑块上滚动，就能看到打印到任意一层时的样子，旁边会显示层号和高度。</p>
+        <p><strong>关键数据一目了然。</strong>信息栏会列出预计打印时间和耗材用量、打印机、喷嘴、层高、材料和填充、层数以及打印件的尺寸，这些都读取自切片软件写入文件的内容。</p>
+        <p><strong>PrusaSlicer 二进制 G-code。</strong><code>.bgcode</code> 是 MK4 和 CORE One 的默认格式，Preview3MF 会将其解码，像普通 G-code 一样预览。</p>
+        <p><strong>Bambu Studio 和 OrcaSlicer 的切片文件。</strong><code>.gcode.3mf</code> 是发送给打印机并保存在其 SD 卡上的文件，里面只有打印数据，没有模型。Preview3MF 会显示打印内容，文件包含多个盘时还可以逐盘翻看。</p>
+        <p><strong>访达图标与 App 窗口。</strong>G-code 文件在访达中会显示缩略图，你也可以把文件拖到 Preview3MF 窗口里查看。特别大的打印文件会经过简化以保持流畅，预览中会注明省略了哪些内容。</p>
+        <p><strong>支持你在用的切片软件。</strong>可预览 PrusaSlicer、Bambu Studio、OrcaSlicer 和 Cura 生成的 G-code。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="install">
+        <h2>安装</h2>
+        <p class="section-sub">大约一分钟就能装好。</p>
+        <ol class="steps">
+          <li>下载最新版本并解压，把 <strong>Preview3MF.app</strong> 移到 <code>/Applications</code>。也可以用 Homebrew 安装：<code>brew install --cask cavoco/tap/preview3mf</code></li>
+          <li>打开一次 App，这样就会注册快速查看扩展。</li>
+          <li>前往<strong>系统设置 → 通用 → 登录项与扩展 → 快速查看</strong>，启用 <strong>PreviewExtension</strong> 和 <strong>ThumbnailExtension</strong> 两项。在 macOS 13 和 14 上，位置是<strong>隐私与安全性 → 扩展 → 快速查看</strong>。</li>
+          <li>搞定！在访达中选中任意 <code>.3mf</code> 或 G-code 文件，按空格键即可。</li>
+        </ol>
+        <p class="tip">💡 如果快速查看没有立即生效，在终端中运行 <code>qlmanage -r</code> 重置快速查看缓存。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>工作原理</h2>
+      <p class="section-sub"><code>.3mf</code> 文件其实是一个装着 XML 模型数据的 ZIP 压缩包。</p>
+      <div class="how">
+        <p><strong>新式的快速查看插件。</strong>Preview3MF 以快速查看 <em>App 扩展</em>的形式提供，也就是 macOS 13 及更高版本采用的那种，而不是旧式的 <code>.qlgenerator</code> 包。所以安装时只需打开一次 App，而不用把文件放进 <code>Library/QuickLook</code> 文件夹。</p>
+        <p><strong>解压与解析。</strong>Preview3MF 从压缩包中取出 <code>.model</code> 文件，读取顶点、三角面、构建项、材料和元数据。</p>
+        <p><strong>解析装配体。</strong>展开组件引用，把装配体对象还原成各个零件的网格，并叠加相应的变换。</p>
+        <p><strong>读取切片软件自己的元数据。</strong>Bambu Studio 和 OrcaSlicer 把耗材配色、分盘布局以及哪些零件是用于布尔切割的工具，单独存放在模型之外的文件里。Preview3MF 会读取这些文件，所以对象颜色正确、一次显示一盘，也不会出现那些本来就不打算打印的负零件。</p>
+        <p><strong>渲染。</strong>用逐面法线构建 SceneKit 几何体以实现平直着色，再加上打印板网格、三点布光和自动取景的相机。</p>
+        <p><strong>缩略图。</strong>切片软件通常会在文件包里存一张渲染好的 PNG，缩略图扩展会优先直接使用它，只有没有这张图时才改用 SceneKit 渲染。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <p class="section-sub">关于在 Mac 上预览和打开 <code>.3mf</code> 与 G-code 文件的各种问题。</p>
+      <div class="faq">
+        <details>
+          <summary>能显示我在 Bambu Studio 或 OrcaSlicer 项目里设置的颜色吗？</summary>
+          <div class="answer">
+            <p>能。Bambu Studio 和 OrcaSlicer 把耗材配色以及每个对象使用的耗材槽位，存放在 <code>.3mf</code> 内部它们自己的文件里，与模型数据分开。Preview3MF 会读取这些文件，所以多色模型会按你指定的颜色预览，而不是一片灰色。使用标准 3MF 材料与属性扩展（Materials &amp; Properties）的文件同样支持。</p>
+            <p>用上色画笔涂上的颜色也会显示，PrusaSlicer 的零件颜色和涂色同样支持。</p>
+          </div>
+        </details>
+        <details>
+          <summary>怎样在 Mac 上预览 .3mf 文件？</summary>
+          <div class="answer">
+            <p>安装 Preview3MF，然后在访达中选中任意 <code>.3mf</code> 文件，按<strong>空格键</strong>。快速查看会打开模型的真实 3D 预览，可以旋转和缩放，不需要切片软件，也不用另外打开 App。</p>
+          </div>
+        </details>
+        <details>
+          <summary>为什么我的 .3mf 文件在访达里不显示缩略图？</summary>
+          <div class="answer">
+            <p>macOS 默认并不知道怎么渲染 <code>.3mf</code> 文件，所以只能显示通用图标。Preview3MF 增加了一个缩略图扩展，可以在访达中绘制像样的 <strong>3MF 缩略图</strong>：文件里有切片软件嵌入的预览图时直接使用，没有时就自己渲染网格。</p>
+            <p>如果图标没有马上刷新，在终端中运行 <code>qlmanage -r</code> 重置快速查看缓存。</p>
+          </div>
+        </details>
+        <details>
+          <summary>打开 .3mf 文件需要安装 Bambu Studio 或 PrusaSlicer 吗？</summary>
+          <div class="answer">
+            <p>不需要。Preview3MF 直接读取 <code>.3mf</code> 文件，不用启动 Bambu Studio、PrusaSlicer 或 Orca 就能打开并查看模型。这几款软件导出的文件它都能处理，包括多对象的盘和由组件构成的装配体。</p>
+          </div>
+        </details>
+        <details>
+          <summary>能在 Mac 上预览 G-code 吗？</summary>
+          <div class="answer">
+            <p>能。在访达中选中 PrusaSlicer、Bambu Studio、OrcaSlicer 或 Cura 生成的 <code>.gcode</code> 文件，按<strong>空格键</strong>：Preview3MF 会把打印路径画成一条条打印出的线，按线型着色，并提供滑块逐层查看，同时显示预计打印时间、耗材用量和打印配置。</p>
+            <p>PrusaSlicer 的二进制 <code>.bgcode</code> 文件和 Bambu Studio 切片后的 <code>.gcode.3mf</code> 文件也是一样。访达同样会为它们显示缩略图（有切片软件嵌入的预览图时直接使用），你也可以把这些文件拖到 Preview3MF 窗口里。</p>
+          </div>
+        </details>
+        <details>
+          <summary>.gcode.3mf 是什么文件？在 Mac 上怎么打开？</summary>
+          <div class="answer">
+            <p><code>.gcode.3mf</code> 是 Bambu Studio 或 OrcaSlicer 切片后的打印文件，也就是发送给打印机并保存在其 SD 卡上的那个文件。里面是每个已切片的盘的 G-code，没有 3D 模型，所以大多数 3MF 查看器什么都显示不出来。</p>
+            <p>安装 Preview3MF 后，在访达中选中它按<strong>空格键</strong>，就能看到打印内容本身，逐层查看，有多个盘时还可以逐盘翻看。</p>
+          </div>
+        </details>
+        <details>
+          <summary>在 Mac 上怎么打开 .bgcode 文件？</summary>
+          <div class="answer">
+            <p><code>.bgcode</code> 是 PrusaSlicer 的二进制 G-code，是 MK4、CORE One 等打印机的默认格式。它经过压缩，用文本编辑器打开看不到可读的内容。</p>
+            <p>Preview3MF 可以将它解码：在访达中选中 <code>.bgcode</code> 文件按<strong>空格键</strong>，就能看到 3D 打印路径和层滑块，和普通的 <code>.gcode</code> 文件一样。</p>
+          </div>
+        </details>
+        <details>
+          <summary>Mac 上有免费的 G-code 查看器吗？</summary>
+          <div class="answer">
+            <p>有。Preview3MF 免费且开源，不用打开切片软件就能预览 G-code：在访达中选中 <code>.gcode</code>、<code>.bgcode</code> 或 <code>.gcode.3mf</code> 文件按<strong>空格键</strong>，就能看到 3D 的打印内容并逐层查看。</p>
+            <p>它是用来检查切片文件的查看器，不是编辑器，也不是切片软件：它不会修改 G-code，也不会把文件发送给打印机。</p>
+          </div>
+        </details>
+        <details>
+          <summary>Preview3MF 支持哪些切片软件？</summary>
+          <div class="answer">
+            <p>Bambu Studio、OrcaSlicer 和 PrusaSlicer 的项目文件（<code>.3mf</code>）预览时会带上耗材颜色、分盘和打印配置；其他软件生成的标准 3MF 文件则显示为普通模型。</p>
+            <p>PrusaSlicer、Bambu Studio、OrcaSlicer 和 Cura 生成的 G-code 会按打印内容预览，包括 PrusaSlicer 的二进制 <code>.bgcode</code> 和 Bambu Studio 切片后的 <code>.gcode.3mf</code>。</p>
+          </div>
+        </details>
+        <details>
+          <summary>不打开切片软件，能看到文件的打印时间和耗材用量吗？</summary>
+          <div class="answer">
+            <p>能，前提是文件已经切片。对于 G-code 文件，或包含已切片盘的 Bambu Studio、OrcaSlicer 项目，预览的信息栏会显示切片软件算出的预计打印时间和耗材重量，旁边还有打印机、喷嘴、层高、材料和填充。</p>
+            <p>还没切片的模型没有预计数据可显示，只有尺寸和打印配置。</p>
+          </div>
+        </details>
+        <details>
+          <summary>.3mf 是什么文件？</summary>
+          <div class="answer">
+            <p>3MF（3D Manufacturing Format）是一种面向 3D 打印的现代文件格式：一个由 XML 组成的 ZIP 压缩包，除了网格，还保存颜色、材料和打印元数据。它是 Bambu Studio、PrusaSlicer 等切片软件的默认项目格式；与 <code>.stl</code> 不同，一个文件里就能包含多个对象、颜色和单位信息。</p>
+          </div>
+        </details>
+        <details>
+          <summary>Preview3MF 是免费的吗？</summary>
+          <div class="answer">
+            <p>是的，完全免费，并以 MIT 许可证开源。发布页面上的版本均已签名并通过 Apple 公证，所以 Gatekeeper 打开时不会弹出警告。</p>
+          </div>
+        </details>
+        <details>
+          <summary>支持哪些 Mac 和 macOS 版本？能在 macOS Tahoe 上用吗？</summary>
+          <div class="answer">
+            <p>Preview3MF 可在 <strong>macOS 13 (Ventura) 及更高版本</strong>上运行，包括 Sonoma、Sequoia 和 <strong>macOS 26 Tahoe</strong>，日常开发就是在 Tahoe 上进行的。它以通用二进制形式发布，在 Apple 芯片和 Intel 的 Mac 上都能原生运行。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Preview3MF 免费且开源，以 MIT 许可证发布。</p>
+      <p><a href="https://github.com/cavoco/Preview3MF">GitHub</a> · <a href="https://github.com/cavoco/Preview3MF/releases/latest">发布版本</a> · <a href="https://github.com/cavoco/Preview3MF/issues">反馈问题</a></p>
+      <p class="langs"><a href="/Preview3MF/" hreflang="en" lang="en">English</a> <a href="/Preview3MF/de/" hreflang="de" lang="de">Deutsch</a> <a href="/Preview3MF/es/" hreflang="es" lang="es">Español</a> <a href="/Preview3MF/fr/" hreflang="fr" lang="fr">Français</a> <a href="/Preview3MF/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a> <a href="/Preview3MF/pt-pt/" hreflang="pt-PT" lang="pt-PT">Português (Portugal)</a> <strong>简体中文</strong></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -32,6 +32,7 @@ LANGUAGES = {
     "fr": ("fr", "fr_FR", "Français"),
     "pt-BR": ("pt-br", "pt_BR", "Português (Brasil)"),
     "pt-PT": ("pt-pt", "pt_PT", "Português (Portugal)"),
+    "zh-Hans": ("zh-hans", "zh_CN", "简体中文"),
 }
 
 

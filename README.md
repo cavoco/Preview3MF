@@ -70,7 +70,8 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
    `/Applications` — or, with [Homebrew](https://brew.sh), run
    `brew install --cask cavoco/tap/preview3mf`
 2. Launch it once — this registers the Quick Look extensions
-3. Go to **System Settings → Privacy & Security → Extensions → Quick Look** and make sure **both** are enabled:
+3. Go to **System Settings → General → Login Items & Extensions → Quick Look** (on macOS 13 and 14:
+   **Privacy & Security → Extensions → Quick Look**) and make sure **both** are enabled:
    - **PreviewExtension** — the 3D preview shown when you press Space
    - **ThumbnailExtension** — the rendered icon shown in Finder
 4. That's it — press Space on any `.3mf` file in Finder, or just look at the icons
