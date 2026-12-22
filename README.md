@@ -9,6 +9,10 @@ A macOS Quick Look extension for **.3mf files** (3D Manufacturing Format) and sl
   <img src="docs/preview.png" alt="Preview3MF showing a multi-colour knitted reindeer on a build-plate grid in Quick Look" width="700">
 </p>
 
+<p align="center">
+  <img src="docs/gcode-preview.png" alt="Preview3MF showing a sliced 3DBenchy from a .gcode.3mf file in Quick Look, with the layer slider, plate paging and print details" width="700">
+</p>
+
 ## Features
 
 - **Quick Look integration** — press Space in Finder to preview `.3mf` files
