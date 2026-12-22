@@ -1,0 +1,37 @@
+# Preview3MF
+
+> Preview3MF is a free, open-source macOS Quick Look extension for 3D-printing files. Press Space on a file in Finder to see a 3D preview: a .3mf model in its filament colors, or a sliced G-code print (.gcode, .bgcode, .gcode.3mf) layer by layer. It also draws real thumbnails on Finder icons. No slicer needs to be open.
+
+## What it opens
+
+- `.3mf` models and slicer projects from Bambu Studio, OrcaSlicer and PrusaSlicer, and standard 3MF files from any app. Multi-color models show in their filament colors, including per-part and painted colors. Multi-plate projects show one plate at a time.
+- `.gcode` text G-code from PrusaSlicer, Bambu Studio, OrcaSlicer and Cura: the toolpath is drawn in 3D, colored by feature, with a layer slider.
+- `.bgcode`, PrusaSlicer's binary G-code (the default for the Prusa MK4 and CORE One).
+- `.gcode.3mf`, the sliced file Bambu Studio and OrcaSlicer send to the printer. It holds the print and no model; Preview3MF shows the print and pages between plates.
+
+## What it shows
+
+- An interactive 3D view you can orbit and zoom, on the printer's own bed size.
+- Estimated print time and filament weight when the file has been sliced, and the print profile: printer, nozzle, layer height, material, infill, supports.
+- Model size, object and triangle counts, title and designer.
+- Finder thumbnails for all of the file types above.
+
+## Requirements and price
+
+- macOS 13 Ventura or later, including Sonoma, Sequoia and macOS 26 Tahoe. Universal: Apple Silicon and Intel.
+- Free and open source under the MIT License. Signed and notarized by Apple. Updates itself.
+- Available in English, German, Dutch, French, Spanish, Italian, Portuguese, Russian, Turkish, Finnish, Afrikaans and Simplified Chinese.
+
+## Install
+
+1. Download the latest release from https://github.com/cavoco/Preview3MF/releases/latest and move Preview3MF.app to /Applications. Or with Homebrew: `brew install --cask cavoco/tap/preview3mf`
+2. Launch it once.
+3. In System Settings → Privacy & Security → Extensions → Quick Look, enable PreviewExtension and ThumbnailExtension.
+4. Press Space on a .3mf or G-code file in Finder.
+
+## Links
+
+- [Website](https://cavoco.github.io/Preview3MF/): features, installation and frequently asked questions
+- [Source code and README](https://github.com/cavoco/Preview3MF)
+- [Releases and changelog](https://github.com/cavoco/Preview3MF/releases)
+- [Report a problem](https://github.com/cavoco/Preview3MF/issues)

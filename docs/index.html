@@ -84,6 +84,21 @@
       },
       {
         "@type": "Question",
+        "name": "Is there a free G-code viewer for Mac?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Preview3MF is free and open source, and it previews G-code without opening a slicer: press Space on a .gcode, .bgcode or .gcode.3mf file in Finder to see the print in 3D and step through it layer by layer. It's a viewer for checking a sliced file, not an editor or a slicer: it doesn't change the G-code or send it to a printer." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which slicers does Preview3MF work with?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Project files (.3mf) from Bambu Studio, OrcaSlicer and PrusaSlicer preview with their filament colors, plates and print settings, and standard 3MF files from any other app show as plain models. G-code from PrusaSlicer, Bambu Studio, OrcaSlicer and Cura previews as the print, including PrusaSlicer's binary .bgcode and Bambu Studio's sliced .gcode.3mf." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I see a file's print time and filament without opening the slicer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, once it has been sliced. For a G-code file, or a Bambu Studio or OrcaSlicer project with sliced plates, the preview's info line shows the estimated print time and filament weight the slicer worked out, next to the printer, nozzle, layer height, material and infill. A model that hasn't been sliced has no estimate to show, only its size and print settings." }
+      },
+      {
+        "@type": "Question",
         "name": "What is a .3mf file?",
         "acceptedAnswer": { "@type": "Answer", "text": "3MF (3D Manufacturing Format) is a modern file format for 3D printing — a ZIP archive of XML that stores the mesh along with colors, materials, and print metadata. It's the default project format for slicers like Bambu Studio and PrusaSlicer, and unlike .stl it can carry multiple objects, colors, and units in a single file." }
       },
@@ -375,6 +390,27 @@
           <div class="answer">
             <p>A <code>.bgcode</code> file is PrusaSlicer's binary G-code, the default for printers like the MK4 and CORE One. It is compressed, so a text editor shows nothing readable.</p>
             <p>Preview3MF decodes it: press <strong>Space</strong> on a <code>.bgcode</code> file in Finder to see the toolpath in 3D with a layer slider, the same as a plain <code>.gcode</code> file.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is there a free G-code viewer for Mac?</summary>
+          <div class="answer">
+            <p>Yes. Preview3MF is free and open source, and it previews G-code without opening a slicer: press <strong>Space</strong> on a <code>.gcode</code>, <code>.bgcode</code> or <code>.gcode.3mf</code> file in Finder to see the print in 3D and step through it layer by layer.</p>
+            <p>It's a viewer for checking a sliced file, not an editor or a slicer: it doesn't change the G-code or send it to a printer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Which slicers does Preview3MF work with?</summary>
+          <div class="answer">
+            <p>Project files (<code>.3mf</code>) from Bambu Studio, OrcaSlicer and PrusaSlicer preview with their filament colors, plates and print settings, and standard 3MF files from any other app show as plain models.</p>
+            <p>G-code from PrusaSlicer, Bambu Studio, OrcaSlicer and Cura previews as the print, including PrusaSlicer's binary <code>.bgcode</code> and Bambu Studio's sliced <code>.gcode.3mf</code>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can I see a file's print time and filament without opening the slicer?</summary>
+          <div class="answer">
+            <p>Yes, once it has been sliced. For a G-code file, or a Bambu Studio or OrcaSlicer project with sliced plates, the preview's info line shows the estimated print time and filament weight the slicer worked out, next to the printer, nozzle, layer height, material and infill.</p>
+            <p>A model that hasn't been sliced has no estimate to show, only its size and print settings.</p>
           </div>
         </details>
         <details>
