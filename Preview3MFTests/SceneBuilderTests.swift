@@ -39,10 +39,11 @@ final class SceneBuilderTests: XCTestCase {
     }
 
     private func findContainerNode(in scene: SCNScene) throws -> SCNNode {
-        let pivotNode = try XCTUnwrap(
-            scene.rootNode.childNodes.first { !$0.childNodes.isEmpty && $0.camera == nil && $0.light == nil },
-            "Should have a pivot node"
+        let tiltNode = try XCTUnwrap(
+            scene.rootNode.childNode(withName: SceneBuilder.turntableNodeName, recursively: false),
+            "Should have a turntable node"
         )
+        let pivotNode = try XCTUnwrap(tiltNode.childNodes.first, "Turntable should hold the pivot node")
         let containerNode = try XCTUnwrap(
             pivotNode.childNodes.first { !$0.childNodes.isEmpty || $0.geometry != nil },
             "Pivot should contain a container node"
@@ -95,6 +96,28 @@ final class SceneBuilderTests: XCTestCase {
         let scene = SceneBuilder.buildScene(from: makeTriangleItems())
         let cameraNodes = scene.rootNode.childNodes.filter { $0.camera != nil }
         XCTAssertEqual(cameraNodes.count, 1, "Scene should have exactly one camera")
+    }
+
+    func testSetTumbleStartsAndStopsThePitch() throws {
+        let scene = SceneBuilder.buildScene(from: makeCubeItems())
+        let tilt = try XCTUnwrap(
+            scene.rootNode.childNode(withName: SceneBuilder.turntableNodeName, recursively: false))
+        SceneBuilder.setTumble(true, in: scene)
+        XCTAssertTrue(tilt.hasActions, "Tumble on runs the pitch")
+        SceneBuilder.setTumble(false, in: scene)
+        XCTAssertFalse(tilt.hasActions, "Tumble off stops the pitch")
+        XCTAssertEqual(tilt.childNodes.first?.hasActions, true, "The spin keeps going")
+    }
+
+    func testSetViewAnglesKeepsTheDistance() throws {
+        let scene = SceneBuilder.buildScene(from: makeCubeItems())
+        let camera = try XCTUnwrap(
+            scene.rootNode.childNode(withName: SceneBuilder.cameraNodeName, recursively: false))
+        let before = simd_length(camera.simdWorldPosition)
+        SceneBuilder.setViewAngles(side: 0, height: 60, camera: camera)
+        XCTAssertEqual(simd_length(camera.simdWorldPosition), before, accuracy: 1e-3)
+        XCTAssertEqual(camera.simdWorldPosition.x, 0, accuracy: 1e-3, "Side 0 is straight in front")
+        XCTAssertEqual(camera.simdWorldPosition.y, before * sin(Float.pi / 3), accuracy: 1e-3)
     }
 
     func testSetSpinningPausesOnlyTheTurntable() throws {
