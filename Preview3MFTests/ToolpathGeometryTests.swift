@@ -355,6 +355,7 @@ final class ToolpathGeometryTests: XCTestCase {
         let scene = SceneBuilder.buildScene(from: path)
         let turntable = try XCTUnwrap(scene.rootNode.childNode(withName: SceneBuilder.turntableNodeName,
                                                                recursively: false))
-        XCTAssertEqual(turntable.childNodes.count, 2, "model and bed")
+        let pivot = try XCTUnwrap(turntable.childNodes.first, "turntable holds the pivot")
+        XCTAssertEqual(pivot.childNodes.count, 2, "model and bed")
     }
 }

@@ -16,6 +16,16 @@ class PreviewViewController: NSViewController, QLPreviewingController {
     private var viewControl: NSStackView!
     private var spinButton: NSButton!
     private var infoButton: NSButton!
+    private var tumbleButton: NSButton!
+    private var angleButton: NSButton!
+    /// Under the top-left buttons: sliders for where the camera starts.
+    private var anglePanel: NSStackView!
+    private var sideSlider: NSSlider!
+    private var heightSlider: NSSlider!
+    private var sideValueLabel: NSTextField!
+    private var heightValueLabel: NSTextField!
+    private var angleLabels: [NSTextField] = []
+    private var angleResetButton: NSButton!
     private var layerControl: NSStackView!
     private var layerSlider: NSSlider!
     private var layerLabel: NSTextField!
@@ -115,11 +125,21 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         // Top-left, mirroring the plate control.
         spinButton = overlayButton("pause.fill", String(localized: "Pause rotation"), #selector(toggleSpin))
         infoButton = overlayButton("info.circle.fill", String(localized: "Hide model info"), #selector(toggleInfo))
-        viewControl = NSStackView(views: [spinButton, infoButton])
+        tumbleButton = overlayButton("rotate.3d", String(localized: "Stop tumbling"), #selector(toggleTumble))
+        angleButton = overlayButton("camera", String(localized: "Show view angles"), #selector(toggleAnglePanel))
+        viewControl = NSStackView(views: [spinButton, infoButton, tumbleButton, angleButton])
         styleOverlay(viewControl)
         view.addSubview(viewControl)
         applySpinState()
         applyInfoVisibility()
+        applyTumbleState()
+        buildAnglePanel()
+        view.addSubview(anglePanel)
+        // Line the sliders up whatever the label lengths are in the current language. Only
+        // once both rows share the panel: a constraint across unrelated views throws.
+        if let first = angleLabels.first, let last = angleLabels.last {
+            first.widthAnchor.constraint(equalTo: last.widthAnchor).isActive = true
+        }
 
         // Right edge, under the top corner, as in the slicers' previews: drag down to see
         // the print as it stood at an earlier layer.
@@ -186,6 +206,8 @@ class PreviewViewController: NSViewController, QLPreviewingController {
             viewControl.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 12),
             viewControl.topAnchor.constraint(equalTo: view.topAnchor, constant: 12),
             viewControl.heightAnchor.constraint(greaterThanOrEqualToConstant: 32),
+            anglePanel.leadingAnchor.constraint(equalTo: viewControl.leadingAnchor),
+            anglePanel.topAnchor.constraint(equalTo: viewControl.bottomAnchor, constant: 8),
         ])
 
         sceneView.onHorizontalArrow = { [weak self] delta in self?.stepPlate(delta) }
@@ -272,6 +294,101 @@ class PreviewViewController: NSViewController, QLPreviewingController {
                                        accessibilityDescription: label)
         spinButton.setAccessibilityLabel(label)
         spinButton.toolTip = label
+    }
+
+    /// Tumble is saved in the extension's own defaults, so it holds for every file opened
+    /// after, and changes the model on show at once.
+    @objc private func toggleTumble() {
+        let tumble = !SharedPreferences.tumble()
+        SharedPreferences.viewStore.set(tumble, forKey: SharedPreferences.tumbleKey)
+        if let scene = sceneView.scene {
+            SceneBuilder.setTumble(tumble, in: scene)
+        }
+        applyTumbleState()
+    }
+
+    private func applyTumbleState() {
+        let tumble = SharedPreferences.tumble()
+        let label = tumble ? String(localized: "Stop tumbling") : String(localized: "Tumble while rotating")
+        tumbleButton.image = symbolImage(tumble ? "rotate.3d.fill" : "rotate.3d",
+                                         accessibilityDescription: label)
+        tumbleButton.setAccessibilityLabel(label)
+        tumbleButton.toolTip = label
+    }
+
+    private func buildAnglePanel() {
+        func row(_ title: String, max: Double, value: Double) -> (NSStackView, NSSlider, NSTextField) {
+            let label = NSTextField(labelWithString: title)
+            label.font = .systemFont(ofSize: 11, weight: .medium)
+            angleLabels.append(label)
+            let slider = FirstMouseSlider(value: value, minValue: 0, maxValue: max,
+                                          target: self, action: #selector(angleChanged))
+            slider.controlSize = .small
+            slider.isContinuous = true
+            slider.widthAnchor.constraint(equalToConstant: 120).isActive = true
+            let readout = NSTextField(labelWithString: "")
+            readout.font = .monospacedDigitSystemFont(ofSize: 11, weight: .medium)
+            readout.alignment = .right
+            readout.widthAnchor.constraint(equalToConstant: 30).isActive = true
+            let stack = NSStackView(views: [label, slider, readout])
+            stack.orientation = .horizontal
+            stack.spacing = 6
+            return (stack, slider, readout)
+        }
+        let (sideRow, side, sideReadout) = row(String(localized: "Side"), max: 45,
+                                               value: SharedPreferences.startSideAngle())
+        let (heightRow, height, heightReadout) = row(String(localized: "Height"), max: 80,
+                                                     value: SharedPreferences.startHeightAngle())
+        sideSlider = side; sideValueLabel = sideReadout
+        heightSlider = height; heightValueLabel = heightReadout
+        angleResetButton = FirstMouseButton(title: String(localized: "Reset"), target: self,
+                                            action: #selector(resetAngles))
+        angleResetButton.controlSize = .small
+        angleResetButton.bezelStyle = .inline
+        anglePanel = NSStackView(views: [sideRow, heightRow, angleResetButton])
+        anglePanel.orientation = .vertical
+        anglePanel.alignment = .leading
+        anglePanel.spacing = 6
+        anglePanel.edgeInsets = NSEdgeInsets(top: 8, left: 12, bottom: 8, right: 12)
+        anglePanel.wantsLayer = true
+        anglePanel.layer?.cornerRadius = 12
+        anglePanel.translatesAutoresizingMaskIntoConstraints = false
+        anglePanel.isHidden = true
+        updateAngleReadouts()
+    }
+
+    @objc private func toggleAnglePanel() {
+        anglePanel.isHidden.toggle()
+        let label = anglePanel.isHidden
+            ? String(localized: "Show view angles")
+            : String(localized: "Hide view angles")
+        angleButton.image = symbolImage(anglePanel.isHidden ? "camera" : "camera.fill",
+                                        accessibilityDescription: label)
+        angleButton.setAccessibilityLabel(label)
+        angleButton.toolTip = label
+    }
+
+    /// Saves the angles for every file opened after, and moves the camera now.
+    @objc private func angleChanged() {
+        let side = sideSlider.doubleValue.rounded()
+        let height = heightSlider.doubleValue.rounded()
+        SharedPreferences.viewStore.set(side, forKey: SharedPreferences.startSideAngleKey)
+        SharedPreferences.viewStore.set(height, forKey: SharedPreferences.startHeightAngleKey)
+        updateAngleReadouts()
+        if let camera = sceneView.pointOfView {
+            SceneBuilder.setViewAngles(side: side, height: height, camera: camera)
+        }
+    }
+
+    @objc private func resetAngles() {
+        sideSlider.doubleValue = SharedPreferences.defaultStartSideAngle
+        heightSlider.doubleValue = SharedPreferences.defaultStartHeightAngle
+        angleChanged()
+    }
+
+    private func updateAngleReadouts() {
+        sideValueLabel.stringValue = "\(Int(sideSlider.doubleValue.rounded()))°"
+        heightValueLabel.stringValue = "\(Int(heightSlider.doubleValue.rounded()))°"
     }
 
     @objc private func toggleInfo() {
@@ -552,6 +669,13 @@ class PreviewViewController: NSViewController, QLPreviewingController {
         infoContainer.layer?.backgroundColor = overlayBackground.cgColor
         plateControl.layer?.backgroundColor = overlayBackground.cgColor
         viewControl.layer?.backgroundColor = overlayBackground.cgColor
+        anglePanel.layer?.backgroundColor = overlayBackground.cgColor
+        for label in angleLabels { label.textColor = foreground }
+        sideValueLabel.textColor = foreground
+        heightValueLabel.textColor = foreground
+        angleResetButton.contentTintColor = foreground
+        tumbleButton.contentTintColor = foreground
+        angleButton.contentTintColor = foreground
         viewportSpinner.layer?.backgroundColor = overlayBackground.cgColor
         layerControl.layer?.backgroundColor = overlayBackground.cgColor
         layerLabel.textColor = foreground

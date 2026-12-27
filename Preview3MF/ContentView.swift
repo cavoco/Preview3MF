@@ -85,7 +85,7 @@ struct ContentView: View {
                     .frame(minHeight: 300)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
                     .overlay(alignment: .topLeading) {
-                        ViewControls(isSpinning: $isSpinning, showInfo: $showModelInfo)
+                        ViewControls(isSpinning: $isSpinning, showInfo: $showModelInfo, scene: scene)
                             .padding(12)
                     }
                     .overlay(alignment: .topTrailing) {
@@ -448,6 +448,14 @@ struct FilamentSwatch: View {
 struct ViewControls: View {
     @Binding var isSpinning: Bool
     @Binding var showInfo: Bool
+    let scene: SCNScene
+    @AppStorage(SharedPreferences.tumbleKey, store: SharedPreferences.viewStore)
+    private var tumble = false
+    @AppStorage(SharedPreferences.startSideAngleKey, store: SharedPreferences.viewStore)
+    private var sideAngle = SharedPreferences.defaultStartSideAngle
+    @AppStorage(SharedPreferences.startHeightAngleKey, store: SharedPreferences.viewStore)
+    private var heightAngle = SharedPreferences.defaultStartHeightAngle
+    @State private var showAngles = false
 
     var body: some View {
         HStack(spacing: 6) {
@@ -466,11 +474,66 @@ struct ViewControls: View {
             }
             .help(showInfo ? String(localized: "Hide model info") : String(localized: "Show model info"))
             .accessibilityLabel(showInfo ? String(localized: "Hide model info") : String(localized: "Show model info"))
+
+            Button {
+                tumble.toggle()
+                SceneBuilder.setTumble(tumble, in: scene)
+            } label: {
+                Image(systemName: tumble ? "rotate.3d.fill" : "rotate.3d")
+                    .font(.system(size: 12, weight: .semibold))
+                    .frame(width: 20, height: 20)
+            }
+            .help(tumble ? String(localized: "Stop tumbling") : String(localized: "Tumble while rotating"))
+            .accessibilityLabel(tumble ? String(localized: "Stop tumbling") : String(localized: "Tumble while rotating"))
+
+            Button { showAngles.toggle() } label: {
+                Image(systemName: showAngles ? "camera.fill" : "camera")
+                    .font(.system(size: 12, weight: .semibold))
+                    .frame(width: 20, height: 20)
+            }
+            .help(showAngles ? String(localized: "Hide view angles") : String(localized: "Show view angles"))
+            .accessibilityLabel(showAngles ? String(localized: "Hide view angles") : String(localized: "Show view angles"))
+            .popover(isPresented: $showAngles, arrowEdge: .bottom) {
+                VStack(alignment: .leading, spacing: 8) {
+                    angleRow(String(localized: "Side"), value: $sideAngle, range: 0...45)
+                    angleRow(String(localized: "Height"), value: $heightAngle, range: 0...80)
+                    Button(String(localized: "Reset")) {
+                        sideAngle = SharedPreferences.defaultStartSideAngle
+                        heightAngle = SharedPreferences.defaultStartHeightAngle
+                    }
+                    .controlSize(.small)
+                }
+                .padding(12)
+            }
+            .onChange(of: sideAngle) { _ in moveCamera() }
+            .onChange(of: heightAngle) { _ in moveCamera() }
         }
         .buttonStyle(.borderless)
         .padding(.horizontal, 10)
         .frame(height: 32)
         .background(.regularMaterial, in: Capsule())
+    }
+}
+
+extension ViewControls {
+    private func angleRow(_ title: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
+        HStack(spacing: 6) {
+            Text(title)
+                .font(.system(size: 11, weight: .medium))
+                .frame(width: 44, alignment: .leading)
+            Slider(value: value, in: range, step: 1)
+                .controlSize(.small)
+                .frame(width: 120)
+            Text(verbatim: "\(Int(value.wrappedValue.rounded()))°")
+                .font(.system(size: 11, weight: .medium).monospacedDigit())
+                .frame(width: 30, alignment: .trailing)
+        }
+    }
+
+    private func moveCamera() {
+        if let camera = scene.rootNode.childNode(withName: SceneBuilder.cameraNodeName, recursively: false) {
+            SceneBuilder.setViewAngles(side: sideAngle, height: heightAngle, camera: camera)
+        }
     }
 }
 
