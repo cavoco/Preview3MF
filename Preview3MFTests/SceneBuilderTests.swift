@@ -120,6 +120,25 @@ final class SceneBuilderTests: XCTestCase {
         XCTAssertEqual(camera.simdWorldPosition.y, before * sin(Float.pi / 3), accuracy: 1e-3)
     }
 
+    func testSpreadOutPartsAddOnlyPartOfTheirSpreadToTheFraming() throws {
+        // One 1 mm cube, then the same cube with a second one 10 mm along.
+        let cube = makeCubeItems()[0]
+        var far = cube
+        far.transform = simd_float4x4(columns: (
+            SIMD4(1, 0, 0, 0), SIMD4(0, 1, 0, 0), SIMD4(0, 0, 1, 0), SIMD4(10, 0, 0, 1)))
+        let single = SceneBuilder.buildScene(from: [cube], showBuildPlate: false)
+        let spread = SceneBuilder.buildScene(from: [cube, far], showBuildPlate: false)
+        func cameraDistance(_ scene: SCNScene) throws -> Float {
+            let camera = try XCTUnwrap(
+                scene.rootNode.childNode(withName: SceneBuilder.cameraNodeName, recursively: false))
+            return simd_length(camera.simdWorldPosition)
+        }
+        let ratio = try cameraDistance(spread) / cameraDistance(single)
+        // The layout is 11 mm wide. Counting all of it would put the camera 11 times as far.
+        // The largest part (1) plus 40 percent of the other 10 mm frames 5.
+        XCTAssertEqual(ratio, 5, accuracy: 0.01)
+    }
+
     func testSetSpinningPausesOnlyTheTurntable() throws {
         let scene = SceneBuilder.buildScene(from: makeCubeItems())
         let turntable = try XCTUnwrap(

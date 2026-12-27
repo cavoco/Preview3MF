@@ -80,6 +80,25 @@ final class SceneBuilder {
         return stage(containerNode, appearance: appearance, showBuildPlate: showBuildPlate, bedSize: bedSize)
     }
 
+    /// The largest single part's biggest dimension, measured in the container's space.
+    static func largestPartExtent(in containerNode: SCNNode, fallback: Float) -> Float {
+        var largest: Float = 0
+        for node in containerNode.childNodes {
+            let (lo, hi) = node.boundingBox
+            guard hi.x >= lo.x else { continue }
+            var mn = SIMD3<Float>(repeating: .greatestFiniteMagnitude)
+            var mx = SIMD3<Float>(repeating: -.greatestFiniteMagnitude)
+            for cx in [lo.x, hi.x] { for cy in [lo.y, hi.y] { for cz in [lo.z, hi.z] {
+                let p = node.simdTransform * SIMD4<Float>(Float(cx), Float(cy), Float(cz), 1)
+                mn = simd_min(mn, SIMD3(p.x, p.y, p.z))
+                mx = simd_max(mx, SIMD3(p.x, p.y, p.z))
+            } } }
+            let e = mx - mn
+            largest = max(largest, e.x, e.y, e.z)
+        }
+        return largest > 0 ? min(largest, fallback) : fallback
+    }
+
     /// 3MF and G-code are Z-up; SceneKit is Y-up. Rotating -90° about X lays the build plate
     /// flat in the XZ plane, with the print height running up the screen.
     static let zUpToYUp = simd_float4x4(simd_quatf(angle: -.pi / 2, axis: SIMD3(1, 0, 0)))
@@ -171,13 +190,17 @@ final class SceneBuilder {
         // often far bigger than the print, and framing the whole thing would shrink the model
         // to a speck; past this cap the bed simply runs off the edges of the view.
         let plateExtent = max(plateWidth, plateDepth) * 0.5
-        let viewExtent = max(Float(maxExtent), min(plateExtent, Float(maxExtent) * 1.5))
+        // Parts spread across the plate add only 40 percent of their spread beyond the
+        // largest part, so a layout of a few small parts doesn't push the camera far back.
+        let largestPart = largestPartExtent(in: containerNode, fallback: Float(maxExtent))
+        let frameExtent = largestPart + 0.4 * max(0, Float(maxExtent) - largestPart)
+        let viewExtent = max(frameExtent, min(plateExtent, frameExtent * 1.5))
         let distance = CGFloat(viewExtent) * 1.8
-        // Start view from the side and height settings. The defaults put the camera at
-        // (0.5, 0.5, 1) times the framing distance.
+        // Start view from the side and height settings, about 20 percent closer than the
+        // original (0.5, 0.5, 1) times the framing distance, so the model fills more of it.
         cameraNode.name = cameraNodeName
         cameraNode.position = cameraPosition(
-            radius: Double(distance) * 1.5.squareRoot(),
+            radius: Double(distance) * 1.5.squareRoot() * 0.81,
             side: SharedPreferences.startSideAngle(),
             height: SharedPreferences.startHeightAngle()
         )
