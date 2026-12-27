@@ -17,6 +17,52 @@ final class SceneBuilder {
         scene.rootNode.childNode(withName: turntableNodeName, recursively: false)?.isPaused = !spinning
     }
 
+    static let cameraNodeName = "camera"
+    private static let tumbleActionKey = "tumble"
+
+    /// Starts or stops the tumble on a scene already on show. Stopping it eases the model
+    /// back upright, so the plain spin carries on from a level view.
+    static func setTumble(_ tumble: Bool, in scene: SCNScene) {
+        guard let tiltNode = scene.rootNode.childNode(withName: turntableNodeName, recursively: false)
+        else { return }
+        if tumble {
+            if tiltNode.action(forKey: tumbleActionKey) == nil {
+                tiltNode.runAction(tumbleAction, forKey: tumbleActionKey)
+            }
+        } else {
+            tiltNode.removeAction(forKey: tumbleActionKey)
+            SCNTransaction.begin()
+            SCNTransaction.animationDuration = 0.4
+            tiltNode.simdOrientation = simd_quatf(angle: 0, axis: SIMD3(1, 0, 0))
+            SCNTransaction.commit()
+        }
+    }
+
+    /// One full front-up turn about the side (X) axis, at the spin's speed.
+    private static var tumbleAction: SCNAction {
+        .repeatForever(SCNAction.rotateBy(x: -.pi * 2, y: 0, z: 0, duration: 12))
+    }
+
+    /// Moves a camera to the given angles round the origin, keeping its distance. Pass the
+    /// view's point of view, since orbiting by hand can swap in a camera of SceneKit's own.
+    static func setViewAngles(side: Double, height: Double, camera cameraNode: SCNNode) {
+        let radius = Double(simd_length(cameraNode.simdWorldPosition))
+        cameraNode.position = cameraPosition(radius: radius, side: side, height: height)
+        cameraNode.look(at: SCNVector3Zero)
+    }
+
+    /// A camera position `radius` from the origin, `side` degrees round from the front and
+    /// `height` degrees up.
+    static func cameraPosition(radius: Double, side: Double, height: Double) -> SCNVector3 {
+        let s = side * .pi / 180
+        let h = height * .pi / 180
+        return SCNVector3(
+            CGFloat(radius * cos(h) * sin(s)),
+            CGFloat(radius * sin(h)),
+            CGFloat(radius * cos(h) * cos(s))
+        )
+    }
+
     static func buildScene(
         from items: [BuildItem],
         appearance: Appearance = .light,
@@ -32,6 +78,25 @@ final class SceneBuilder {
             containerNode.addChildNode(node)
         }
         return stage(containerNode, appearance: appearance, showBuildPlate: showBuildPlate, bedSize: bedSize)
+    }
+
+    /// The largest single part's biggest dimension, measured in the container's space.
+    static func largestPartExtent(in containerNode: SCNNode, fallback: Float) -> Float {
+        var largest: Float = 0
+        for node in containerNode.childNodes {
+            let (lo, hi) = node.boundingBox
+            guard hi.x >= lo.x else { continue }
+            var mn = SIMD3<Float>(repeating: .greatestFiniteMagnitude)
+            var mx = SIMD3<Float>(repeating: -.greatestFiniteMagnitude)
+            for cx in [lo.x, hi.x] { for cy in [lo.y, hi.y] { for cz in [lo.z, hi.z] {
+                let p = node.simdTransform * SIMD4<Float>(Float(cx), Float(cy), Float(cz), 1)
+                mn = simd_min(mn, SIMD3(p.x, p.y, p.z))
+                mx = simd_max(mx, SIMD3(p.x, p.y, p.z))
+            } } }
+            let e = mx - mn
+            largest = max(largest, e.x, e.y, e.z)
+        }
+        return largest > 0 ? min(largest, fallback) : fallback
     }
 
     /// 3MF and G-code are Z-up; SceneKit is Y-up. Rotating -90° about X lays the build plate
@@ -65,15 +130,25 @@ final class SceneBuilder {
 
         // Pivot node sits at origin so rotation spins the model around its center
         let pivotNode = SCNNode()
-        pivotNode.name = turntableNodeName
         pivotNode.addChildNode(containerNode)
-        scene.rootNode.addChildNode(pivotNode)
+
+        // Tilt node carries the optional tumble. It holds the turntable name, so pausing
+        // it pauses both the spin and the tumble.
+        let tiltNode = SCNNode()
+        tiltNode.name = turntableNodeName
+        tiltNode.addChildNode(pivotNode)
+        scene.rootNode.addChildNode(tiltNode)
 
         // Continuous rotation around the vertical (Y) axis
         let spin = SCNAction.repeatForever(
             SCNAction.rotateBy(x: 0, y: .pi * 2, z: 0, duration: 12)
         )
         pivotNode.runAction(spin)
+
+        // Optional tumble: continuous pitch around the side (X) axis, same speed
+        if SharedPreferences.tumble() {
+            tiltNode.runAction(tumbleAction, forKey: tumbleActionKey)
+        }
 
         let extents = SCNVector3(
             bbMax.x - bbMin.x,
@@ -115,12 +190,19 @@ final class SceneBuilder {
         // often far bigger than the print, and framing the whole thing would shrink the model
         // to a speck; past this cap the bed simply runs off the edges of the view.
         let plateExtent = max(plateWidth, plateDepth) * 0.5
-        let viewExtent = max(Float(maxExtent), min(plateExtent, Float(maxExtent) * 1.5))
+        // Parts spread across the plate add only 40 percent of their spread beyond the
+        // largest part, so a layout of a few small parts doesn't push the camera far back.
+        let largestPart = largestPartExtent(in: containerNode, fallback: Float(maxExtent))
+        let frameExtent = largestPart + 0.4 * max(0, Float(maxExtent) - largestPart)
+        let viewExtent = max(frameExtent, min(plateExtent, frameExtent * 1.5))
         let distance = CGFloat(viewExtent) * 1.8
-        cameraNode.position = SCNVector3(
-            distance * 0.5,
-            distance * 0.5,
-            distance
+        // Start view from the side and height settings, about 20 percent closer than the
+        // original (0.5, 0.5, 1) times the framing distance, so the model fills more of it.
+        cameraNode.name = cameraNodeName
+        cameraNode.position = cameraPosition(
+            radius: Double(distance) * 1.5.squareRoot() * 0.81,
+            side: SharedPreferences.startSideAngle(),
+            height: SharedPreferences.startHeightAngle()
         )
         cameraNode.look(at: SCNVector3Zero)
         scene.rootNode.addChildNode(cameraNode)

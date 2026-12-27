@@ -39,10 +39,11 @@ final class SceneBuilderTests: XCTestCase {
     }
 
     private func findContainerNode(in scene: SCNScene) throws -> SCNNode {
-        let pivotNode = try XCTUnwrap(
-            scene.rootNode.childNodes.first { !$0.childNodes.isEmpty && $0.camera == nil && $0.light == nil },
-            "Should have a pivot node"
+        let tiltNode = try XCTUnwrap(
+            scene.rootNode.childNode(withName: SceneBuilder.turntableNodeName, recursively: false),
+            "Should have a turntable node"
         )
+        let pivotNode = try XCTUnwrap(tiltNode.childNodes.first, "Turntable should hold the pivot node")
         let containerNode = try XCTUnwrap(
             pivotNode.childNodes.first { !$0.childNodes.isEmpty || $0.geometry != nil },
             "Pivot should contain a container node"
@@ -95,6 +96,47 @@ final class SceneBuilderTests: XCTestCase {
         let scene = SceneBuilder.buildScene(from: makeTriangleItems())
         let cameraNodes = scene.rootNode.childNodes.filter { $0.camera != nil }
         XCTAssertEqual(cameraNodes.count, 1, "Scene should have exactly one camera")
+    }
+
+    func testSetTumbleStartsAndStopsThePitch() throws {
+        let scene = SceneBuilder.buildScene(from: makeCubeItems())
+        let tilt = try XCTUnwrap(
+            scene.rootNode.childNode(withName: SceneBuilder.turntableNodeName, recursively: false))
+        SceneBuilder.setTumble(true, in: scene)
+        XCTAssertTrue(tilt.hasActions, "Tumble on runs the pitch")
+        SceneBuilder.setTumble(false, in: scene)
+        XCTAssertFalse(tilt.hasActions, "Tumble off stops the pitch")
+        XCTAssertEqual(tilt.childNodes.first?.hasActions, true, "The spin keeps going")
+    }
+
+    func testSetViewAnglesKeepsTheDistance() throws {
+        let scene = SceneBuilder.buildScene(from: makeCubeItems())
+        let camera = try XCTUnwrap(
+            scene.rootNode.childNode(withName: SceneBuilder.cameraNodeName, recursively: false))
+        let before = simd_length(camera.simdWorldPosition)
+        SceneBuilder.setViewAngles(side: 0, height: 60, camera: camera)
+        XCTAssertEqual(simd_length(camera.simdWorldPosition), before, accuracy: 1e-3)
+        XCTAssertEqual(camera.simdWorldPosition.x, 0, accuracy: 1e-3, "Side 0 is straight in front")
+        XCTAssertEqual(camera.simdWorldPosition.y, before * sin(Float.pi / 3), accuracy: 1e-3)
+    }
+
+    func testSpreadOutPartsAddOnlyPartOfTheirSpreadToTheFraming() throws {
+        // One 1 mm cube, then the same cube with a second one 10 mm along.
+        let cube = makeCubeItems()[0]
+        var far = cube
+        far.transform = simd_float4x4(columns: (
+            SIMD4(1, 0, 0, 0), SIMD4(0, 1, 0, 0), SIMD4(0, 0, 1, 0), SIMD4(10, 0, 0, 1)))
+        let single = SceneBuilder.buildScene(from: [cube], showBuildPlate: false)
+        let spread = SceneBuilder.buildScene(from: [cube, far], showBuildPlate: false)
+        func cameraDistance(_ scene: SCNScene) throws -> Float {
+            let camera = try XCTUnwrap(
+                scene.rootNode.childNode(withName: SceneBuilder.cameraNodeName, recursively: false))
+            return simd_length(camera.simdWorldPosition)
+        }
+        let ratio = try cameraDistance(spread) / cameraDistance(single)
+        // The layout is 11 mm wide. Counting all of it would put the camera 11 times as far.
+        // The largest part (1) plus 40 percent of the other 10 mm frames 5.
+        XCTAssertEqual(ratio, 5, accuracy: 0.01)
     }
 
     func testSetSpinningPausesOnlyTheTurntable() throws {
